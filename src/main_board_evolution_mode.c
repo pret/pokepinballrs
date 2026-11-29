@@ -7,16 +7,20 @@
 #define EVO_MODE_TIME TICKS_FOR_TIME(2,0)
 #define EVO_SAVER_TIME TICKS_FOR_TIME(1,0)
 
-extern struct SongHeader se_evo_item_appear;
-extern struct SongHeader se_evo_item_finish_appear;
-extern struct SongHeader se_evo_item_collected;
-
-extern const Palette gTimer_Default_Pal;
-extern const u8 *gEvoItemAppear_GfxList[];
+// Rom_1 data
 extern const Palette gEvoItem_Pals[];
+extern const Palette gTimer_Default_Pal;
+
+extern const struct SongHeader se_evo_item_appear;
+extern const struct SongHeader se_evo_item_finish_appear;
+extern const struct SongHeader se_evo_item_collected;
+
+// Rom_2 data
+extern const struct Vector16 gEvoItemPositions[][8];
+extern const u8 *gEvoItemAppear_GfxList[];
+extern const u8 *gEvoItemTilesGfxPtrs[];
 extern const s16 gEvoItemAppearFrameThresholds[];
 extern const u16 gEvoItemAnimOamFramesets[58][15];
-extern const struct Vector16 gEvoItemPositions[][8];
 
 void CleanupEvolutionModeState(void)
 {
@@ -256,7 +260,7 @@ void UpdateEvolutionMode(void)
                     for (i = 0; i <= var0; i++)
                     {
                         for (j = 2; j < 12; j++)
-                            gBG0TilemapBuffer[((j + 15) * 0x20) + i] = 0xC100;
+                            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((j + 15),i)] = 0xC100;
                     }
 
                     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
@@ -268,7 +272,7 @@ void UpdateEvolutionMode(void)
                     for (i = 0; i <= var0; i ++)
                     {
                         for (j = 2; j < 12; j++)
-                            gBG0TilemapBuffer[((j + 15) << 5) + i] = 0x1FF;
+                            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((j + 15),i)] = 0x1FF;
                     }
 
                     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);

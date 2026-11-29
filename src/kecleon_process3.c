@@ -14,7 +14,9 @@ extern void UpdateKecleonScopeVision(void);
 extern void RenderKecleonBoardElements(void);
 extern void SortKecleonSpritesByY(void);
 
-extern const struct SpriteSet *gKecleonSpriteSets[];
+EWRAM_DATA const struct SpriteSet *gKecleonSpriteSets[33];
+extern EWRAM_DATA  u8 gKecleonSpriteGroupOrderMap[24];
+
 
 struct KecleonMoveNode
 {
@@ -27,26 +29,30 @@ struct KecleonSpriteSortEntry
     u8 ySortKey;
     u8 spriteIndex;
 };
+// Rom_1 data
+extern const u8 gKecleonBonusClear_Gfx[SIZE_OF_VRAM_KECLEON_BANNER_TILES];
+extern const Palette gBonusStageObjPal;
+extern const u16 gKecleonScopeOverlayTilemap[MEM_SIZE_OF_TILEMAP_256_BY_256];
+extern const u8 gKecleonStageKecleon_Gfx[][SIZE_OF_VRAM_KECLEON_TILES];
+extern const u8 gKecleonStageKecleonFx_Gfx[][SIZE_OF_VRAM_KECLEON_TRIP_FX_TILES];
 
-extern const u8 gKecleonBonusClear_Gfx[];
-extern const u16 gKecleonScopeOverlayTilemap[];
-extern const u8 gKecleonStageKecleon_Gfx[][0x280];
-extern const u8 gKecleonStageKecleonFx_Gfx[][0x100];
-extern struct SongHeader se_kecleon_side_look;
-extern struct SongHeader se_kecleon_vanish;
-extern struct SongHeader se_kecleon_startled;
-extern struct SongHeader se_kecleon_running;
-extern struct SongHeader se_kecleon_knocked_over;
-extern struct SongHeader se_kecleon_hit_damaged;
-extern struct SongHeader se_kecleon_hits_ground_defeated;
-extern struct SongHeader se_kecleon_seeing_stars;
+extern const struct SongHeader se_kecleon_side_look;
+extern const struct SongHeader se_kecleon_vanish;
+extern const struct SongHeader se_kecleon_startled;
+extern const struct SongHeader se_kecleon_running;
+extern const struct SongHeader se_kecleon_knocked_over;
+extern const struct SongHeader se_kecleon_hit_damaged;
+extern const struct SongHeader se_kecleon_hits_ground_defeated;
+extern const struct SongHeader se_kecleon_seeing_stars;
+
+// Rom_2 data
 extern const u16 gKecleonAnimFramesetTable[][3];
-extern const s16 gKecleonOverlayTileAnimIndices[];
 extern const u16 gKecleonVisibleWalkDirectionMap[];
 extern const u16 gKecleonInvisibleDashDirectionMap[];
 extern const struct KecleonMoveNode gKecleonMovementTargetGraph[];
 extern const struct Vector16 gKecleonScopeFallTargets[];
 extern const u16 *gKecleonOverlayTilemapPointers[];
+extern const s16 gKecleonOverlayTileAnimIndices[];
 extern const s16 gKecleonPlantAnimIndices[];
 extern const struct KecleonSpriteSortEntry gKecleonSpriteYSortData[];
 extern const u16 gKecleonLowerBodyOamData[126][2][3];
@@ -1039,6 +1045,7 @@ void UpdateKecleonScopeVision(void)
             gCurrentPinballGame->kecleonTargetFrameIndex = 0;
     }
 
+    // This section the overlay as it slides in.
     gMain.kecleonOverlayHeight = gCurrentPinballGame->kecleonFrameTimer * 16;
     var0 = gCurrentPinballGame->kecleonFrameTimer * 64;
     var1 = (20 - gCurrentPinballGame->kecleonFrameTimer * 2) * 32;
@@ -1046,9 +1053,9 @@ void UpdateKecleonScopeVision(void)
     var3 = gKecleonOverlayTileAnimIndices[index];
     ptr = gKecleonOverlayTilemapPointers[index];
     for (j = 0; j < var0; j++)
-        gBG0TilemapBuffer[0x400 + j] = ptr[var1 + j];
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32, j)] = ptr[var1 + j];
     for (j = var0; j < 0x280; j++)
-        gBG0TilemapBuffer[0x400 + j] = 0x3FF;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32, j)] = 0x3FF;
 
     index = gCurrentPinballGame->kecleonAnimTimer % 150;
     if (index >= 10 && index < 80)
@@ -1057,6 +1064,7 @@ void UpdateKecleonScopeVision(void)
         {
             for (j = 0; j < 4; j++)
             {
+                // TILEMAP_U16_OUTPUT_ADDR_IX(38 + i, 8 + j)
                 gBG0TilemapBuffer[0x408 + ((i + 6) * 0x20) + j] = gKecleonScopeOverlayTilemap[((i + 21) * 0x20) + (j + var3 * 4)];
             }
         }
@@ -1067,7 +1075,7 @@ void UpdateKecleonScopeVision(void)
 
         for (j = 0; j < var2; j++)
         {
-            gBG0TilemapBuffer[0x4C3 + j] = gKecleonScopeOverlayTilemap[0x2EC + j];
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(38, 3 + j)] = gKecleonScopeOverlayTilemap[0x2EC + j];
         }
     }
 
@@ -1077,6 +1085,7 @@ void UpdateKecleonScopeVision(void)
         {
             for (j = 0; j < 6; j++)
             {
+                //TILEMAP_U16_OUTPUT_ADDR_IX(46 + i, 17+j)
                 gBG0TilemapBuffer[0x411 + ((i + 14) * 0x20) + j] = gKecleonScopeOverlayTilemap[((i + 21) * 0x20) + (j + 0xC + var3 * 6)];
             }
         }
@@ -1087,11 +1096,11 @@ void UpdateKecleonScopeVision(void)
 
         for (j = 0; j < var2; j++)
         {
-            gBG0TilemapBuffer[0x5F7 + j] = gKecleonScopeOverlayTilemap[0x2EC + j];
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(47, 23+j)] = gKecleonScopeOverlayTilemap[0x2EC + j];
         }
     }
 
-    DmaCopy16(3, &gBG0TilemapBuffer[0x400], BG_VRAM_ADDR_KECLEON_SCOPE_OVERLAY_TILEMAP, SIZE_OF_VRAM_KECLEON_SCOPE_OVERLAY_TILEMAP);
+    DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,0)], BG_VRAM_ADDR_KECLEON_SCOPE_OVERLAY_TILEMAP, SIZE_OF_VRAM_KECLEON_SCOPE_OVERLAY_TILEMAP);
 }
 
 void RenderKecleonBoardElements(void)

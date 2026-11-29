@@ -9,23 +9,26 @@
 #define BALL_NORMAL_LAUNCH_SAVER_TIME TICKS_FOR_TIME(0,30)
 #define BONUS_SCORE_TALLY_STEP (200 * SCORE_K)
 
-extern s16 gGameOverLetterXOffsets[];
-extern s16 gGameOverLetterAmplitudes[];
-extern s16 gGameOverLetterYOffsets[];
+EWRAM_DATA s16 gGameOverLetterXOffsets[8];
+EWRAM_DATA s16 gGameOverLetterAmplitudes[8];
+EWRAM_DATA s16 gGameOverLetterYOffsets[8];
 
+// Rom_1 data
 extern const u8 gDebugTextStrings[];
 extern const u8 gDebugMenuValueTemplate[];
-extern u8 gDebugMenuCursorText[];
-extern const u8 gMainBoardBallSave_Gfx[];
-extern const u8 gMainBoardBallSaveLatios_Gfx[];
-extern const u8 gMainBoardBallSaveLatiosArm_Gfx[];
-extern const u8 gMainBoardEndOfBall_Gfx[];
-extern const u8 gEobBonusSummaryCharTiles[][0x20];
-extern const u8 gMainBoardGameOverText_Gfx[];
+extern const u8 gDebugMenuCursorText[];
+extern const u8 gMainBoardBallSave_Gfx[SIZE_OF_VRAM_BALL_SAVER_BANNER_AND_MON_TILES];
+extern const u8 gMainBoardBallSaveLatios_Gfx[SIZE_OF_VRAM_LATIOS_BALL_SAVER_TILES];
+extern const u8 gMainBoardBallSaveLatiosArm_Gfx[SIZE_OF_VRAM_LATIOS_ARM_TILES];
+extern const u8 gMainBoardEndOfBall_Gfx[SIZE_OF_VRAM_END_OF_BALL_BONUS_WINDOW_TILES];
+extern const u8 gEobBonusSummaryCharTiles[][SIZE_OF_VRAM_END_OF_BALL_BONUS_SUMMARY_TEXT_CHAR_TILES];
+extern const u8 gMainBoardGameOverText_Gfx[SIZE_OF_VRAM_GAME_OVER_TEXT_TILES];
 extern const Palette gBallSaver_Ruby_Pal;
 extern const Palette gBallSaver_Sapphire_Pal;
 extern const Palette gEndOfBallBonus_Ruby_Pal;
 extern const Palette gEndOfBallBonus_Sapphire_Pal;
+
+// Rom_2 data
 extern const s8 gBonusSummaryTextTemplates[][EOB_SUMMARY_LINES][EOB_SUMMARY_CHARS_PER_LINE];
 
 // Handle debug system flags
@@ -77,7 +80,7 @@ void DebugMenu_RenderAndHandleInput(void)
     memcpy(str0, gDebugTextStrings, 42);
     memcpy(str1, gDebugMenuValueTemplate, 24);
 
-    for (i = 0x340; i < 0x380; i++)
+    for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
         gBG0TilemapBuffer[i] = 0;
 
     FormatIntToString(gCurrentPinballGame->ball->positionQ0.x, &str1[1], 3, 1);
@@ -116,7 +119,7 @@ void DebugMenu_RenderAndHandleInput(void)
         DrawTextToTilemap(gDebugMenuCursorText, gMain.debugMenuCursorIndex + 26, 0);
     }
 
-    for (i = 0x340; i < 0x380; i++)
+    for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
         gBG0TilemapBuffer[i] += 0xC100;
 
     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_ALL_BOARDS_DEBUG_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);
@@ -502,7 +505,7 @@ void BallSaverAnimation(void)
 void ClearDebugTextDisplay(void)
 {
     int i;
-    for (i = 0x340; i < 0x380; i++)
+    for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
         gBG0TilemapBuffer[i] = 0x1FF;
 
     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_ALL_BOARDS_DEBUG_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);

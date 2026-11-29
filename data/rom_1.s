@@ -6,6 +6,7 @@
 #include "constants/species.h"
 #include "constants/bg_music.h"
 #include "gba/io_reg.h"
+#include "gba/oam_types.h"
 	.include "asm/macros.inc"
 
 .include "data/areas/area_array.inc"
@@ -471,10 +472,10 @@ gSphealNetGfx:: @ 0x084AF9EC
 gSphealNetFrontGfx:: @ 0x084AFFEC
 	.incbin "graphics/stage/spheal/spheal_net_front.4bpp"
 
-gSphealFlyingEnemyVariantSprites:: @ 0x084B046C
+gSphealEntitySprites:: @ 0x084B046C
 	.incbin "graphics/stage/spheal/spheal.4bpp"
 
-gSphealMinionBodySprites:: @ 0x084B47EC
+gSealeoEntitySprites:: @ 0x084B47EC
 	.incbin "graphics/stage/spheal/sealeo.4bpp"
 
 gSphealResultsScreenGfx:: @ 0x084B77EC
