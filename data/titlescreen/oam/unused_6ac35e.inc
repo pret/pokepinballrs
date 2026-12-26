@@ -1,0 +1,21 @@
+gUnusedSpriteSets_6AC35E:: @ 086AC35E
+    packed_sprite_oam x=0x0, y=0x1E, spriteSize=SPRITE_SIZE_8x8, tileNum=0x14, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x5, y=0x1, spriteSize=SPRITE_SIZE_8x8, tileNum=0x2, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x3, y=0x14, spriteSize=SPRITE_SIZE_8x8, tileNum=0x5, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x14, y=0x0, spriteSize=SPRITE_SIZE_8x8, tileNum=0x1, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x2, y=0x5, spriteSize=SPRITE_SIZE_8x8, tileNum=0x14, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x5, y=0x3, spriteSize=SPRITE_SIZE_8x8, tileNum=0x0, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x1, y=0x14, spriteSize=SPRITE_SIZE_8x8, tileNum=0x5, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x14, y=0x2, spriteSize=SPRITE_SIZE_8x8, tileNum=0x3, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x0, y=0x5, spriteSize=SPRITE_SIZE_8x8, tileNum=0x14, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x5, y=0x1, spriteSize=SPRITE_SIZE_8x8, tileNum=0x3, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x1, y=0x5, spriteSize=SPRITE_SIZE_8x8, tileNum=0x4, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x4, y=0x3, spriteSize=SPRITE_SIZE_8x8, tileNum=0x1, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x3, y=0x4, spriteSize=SPRITE_SIZE_8x8, tileNum=0x4, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x1, y=0x4, spriteSize=SPRITE_SIZE_8x8, tileNum=0x5, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x6, y=0x1, spriteSize=SPRITE_SIZE_8x8, tileNum=0x1, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x1, y=0x7, spriteSize=SPRITE_SIZE_8x8, tileNum=0x8, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x9, y=0x1, spriteSize=SPRITE_SIZE_8x8, tileNum=0x1, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x1, y=0xA, spriteSize=SPRITE_SIZE_8x8, tileNum=0xB, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0xC, y=0x1, spriteSize=SPRITE_SIZE_8x8, tileNum=0x1, paletteNum=PAL_IX_0
+    packed_sprite_oam x=0x1, y=0xD, spriteSize=SPRITE_SIZE_8x8, tileNum=0xE, paletteNum=PAL_IX_0

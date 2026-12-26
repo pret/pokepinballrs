@@ -18,7 +18,20 @@ EWRAM_DATA IntrFunc *gVCountIntrFuncPtr;
 extern const s16 gSineTable[];
 
 // Rom_2 data
-extern const IntrFunc gIntrTableTemplate[14];
+CONST_DATA IntrFunc gIntrTableTemplate[14] =
+{
+    SerialIntr, Timer3Intr, VBlankIntr, IntrDummy, VCountIntr,
+    IntrDummy, IntrDummy, IntrDummy, IntrDummy, IntrDummy,
+    IntrDummy, IntrDummy, IntrDummy, IntrDummy
+};
+
+CONST_DATA StateFunc gMainFuncs[12] =
+{
+    IntroMain, TitlescreenMain, PinballGameMain,
+    IdlePinballGameMain, Options_Main, PokedexMain,
+    Main_09BC, EReaderMain, HighScoresMain,
+    IdleHighScoresMain, FieldSelectMain, BonusFieldSelectMain
+};
 
 static void InitGame(void);
 static void InitMainState(void);

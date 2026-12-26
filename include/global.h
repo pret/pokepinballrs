@@ -34,6 +34,12 @@
 #define INCBIN_S32 {0}
 #endif // IDE support
 
+#if MODERN
+#define CONST_DATA const
+#else
+#define CONST_DATA
+#endif //.rodata vs .data marking
+
 #define ARRAY_COUNT(array) (size_t)(sizeof(array) / sizeof((array)[0]))
 
 #define SWAP(a, b, temp)    \

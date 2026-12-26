@@ -1,0 +1,27 @@
+gWailmerSpritesheetOam:: @ 0x086B4A72
+    packed_sprite_oam x=0x0, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=-0x1, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=-0x1, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x1, y=-0x2, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x21, y=-0x2, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=0x2, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x2, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=-0x1, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=-0x1, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=-0x2, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=-0x2, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x2, y=-0x3, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x22, y=-0x3, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x1, y=-0x1, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x21, y=-0x1, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x0, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_32x32, tileNum=0x139, priority=0x3, paletteNum=PAL_IX_WAILMER
+    packed_sprite_oam x=0x20, y=0x0, mosaic=0x1, spriteSize=SPRITE_SIZE_16x32, tileNum=0x149, priority=0x3, paletteNum=PAL_IX_WAILMER

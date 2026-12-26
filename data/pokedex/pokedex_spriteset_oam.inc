@@ -1,0 +1,8 @@
+.include "data/pokedex/oam/hand_cursor.inc"
+.include "data/pokedex/oam/press_select.inc"
+.include "data/pokedex/oam/mon_portrait.inc"
+.include "data/pokedex/oam/catch_sprites.inc"
+.include "data/pokedex/oam/scroll_indicator.inc"
+.include "data/pokedex/oam/transmissions.inc"
+.include "data/pokedex/oam/delete_confirmation.inc"
+.include "data/pokedex/oam/hatch_sprites.inc"

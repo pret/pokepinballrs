@@ -1,0 +1,25 @@
+gRayquazaLightningChargeRingOamData:: @ 0x086B609E
+    packed_sprite_oam x=0x0, y=0x2B, spriteSize=SPRITE_SIZE_32x16, tileNum=0x18a, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x20, y=0x28, spriteSize=SPRITE_SIZE_32x16, tileNum=0x192, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x20, y=0x28, spriteSize=SPRITE_SIZE_32x16, tileNum=0x192, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x2E, spriteSize=SPRITE_SIZE_32x8, tileNum=0x19a, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x20, y=0x29, spriteSize=SPRITE_SIZE_32x8, tileNum=0x19e, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x20, y=0x31, spriteSize=SPRITE_SIZE_16x8, tileNum=0x1a2, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x22, spriteSize=SPRITE_SIZE_32x8, tileNum=0x1a4, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x20, y=0x22, spriteSize=SPRITE_SIZE_32x8, tileNum=0x1ac, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x8, y=0x2A, spriteSize=SPRITE_SIZE_32x8, tileNum=0x1a8, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x13, spriteSize=SPRITE_SIZE_16x16, tileNum=0x1b0, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x10, y=0x1A, spriteSize=SPRITE_SIZE_16x8, tileNum=0x1b4, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x20, y=0x1B, spriteSize=SPRITE_SIZE_32x8, tileNum=0x1b6, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x1, y=0x14, spriteSize=SPRITE_SIZE_32x8, tileNum=0x1ba, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x21, y=0x12, spriteSize=SPRITE_SIZE_16x8, tileNum=0x1be, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x31, y=0x12, spriteSize=SPRITE_SIZE_8x16, tileNum=0x1c0, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x8, spriteSize=SPRITE_SIZE_32x16, tileNum=0x1c2, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x18, y=0x8, spriteSize=SPRITE_SIZE_32x16, tileNum=0x1ca, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x18, y=0x8, spriteSize=SPRITE_SIZE_32x16, tileNum=0x1ca, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0xC, y=0x0, spriteSize=SPRITE_SIZE_32x8, tileNum=0x1d2, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x6, y=0x8, spriteSize=SPRITE_SIZE_16x8, tileNum=0x1d6, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x24, y=0x8, spriteSize=SPRITE_SIZE_16x8, tileNum=0x1d8, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x0, spriteSize=SPRITE_SIZE_8x8, tileNum=0x18c, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x0, spriteSize=SPRITE_SIZE_8x8, tileNum=0x18c, priority=0x1, paletteNum=PAL_IX_12
+    packed_sprite_oam x=0x0, y=0x0, spriteSize=SPRITE_SIZE_8x8, tileNum=0x18c, priority=0x1, paletteNum=PAL_IX_12
