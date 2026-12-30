@@ -177,8 +177,8 @@ void RestoreGameState(u16 arg0)
             gCurrentPinballGame->kickbackFrameId = 0;
             gCurrentPinballGame->pikaChargeTarget = 0;
             gCurrentPinballGame->pikaChargeProgress = 0;
-            gCurrentPinballGame->prevChargeFillValue = 0;
-            gCurrentPinballGame->chargeFillValue = 0;
+            gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_EMPTY;
+            gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_EMPTY;
             gCurrentPinballGame->chargeIndicatorXOffset = 0;
             gCurrentPinballGame->chargeIndicatorYOffset = -4;
             gCurrentPinballGame->chargeIndicatorScaleX = 256;
@@ -519,7 +519,7 @@ void RestoreMainFieldDynamicGraphics(void)
 
     var0 = gCurrentPinballGame->pikachuSpinFrame;
     DmaCopy16(3, gMainBoardPikaSpinner_Gfx[var0 = gCurrentPinballGame->pikachuSpinFrame], OBJ_VRAM_ADDR_PIKA_CHARGE_SPINNER_TILES, SIZE_OF_VRAM_PIKA_CHARGE_SPINNER_TILES);
-    var0 = gCurrentPinballGame->chargeFillValue;
+    var0 = gCurrentPinballGame->chargeFillStage;
     DmaCopy16(3, gChargeFillIndicator_Gfx[var0], OBJ_VRAM_ADDR_CHARGE_INDICATOR_CIRCLE_TILES, SIZE_OF_VRAM_CHARGE_INDICATOR_CIRCLE_TILES);
 
     for (i = 0; i <= 1; i++)

@@ -285,8 +285,8 @@ void ComputeFlipperBounce(struct Vector16* ballPosition, struct Vector16* collis
     struct Vector16 flipperRelativeBallPosition;
     u16 flipperCollisionAngle;
     s16 collisionAngle;
-    s16 sp12;
-    bool32 flag;
+    s16 flipperRelativeDirection; //Flipper direction relative to ball, processed over 2 pieces.
+    bool32 continuedFlipperCollisionDetected;
     s16 i;
     int flipperRelativeBallDistance;
     int xx, yy;
@@ -295,14 +295,22 @@ void ComputeFlipperBounce(struct Vector16* ballPosition, struct Vector16* collis
 
     for (;;)
     {
-        sp12 = gCurrentPinballGame->flipper[flipperIx].position - gCurrentPinballGame->flipper[flipperIx].prevPosition;
+        // flipper moving up (positive) or down(negative). Strength doesn't matter.
+        flipperRelativeDirection = gCurrentPinballGame->flipper[flipperIx].position
+            - gCurrentPinballGame->flipper[flipperIx].prevPosition;
 
-        if ((sp12 *= gCurrentPinballGame->flipper[flipperIx].ballSide) > 0)
+        /*  If the flipper is moving towards the ball (ball on top of flipper, while flipper moves up,
+            or below flipper while flipper moves down) Process as an active collision; flipper bounce force applied.
+
+            Otherwise, process as a passive collision. (basically the same as a normal wall)
+        */
+        if ((flipperRelativeDirection *= gCurrentPinballGame->flipper[flipperIx].ballSide) > 0)
         {
+            // If flipper isn't currently falling
             if (gCurrentPinballGame->flipper[flipperIx].collisionFrameIndex < 7)
                 flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame - 1][0] +  ANGLE_90;
             else
-                flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame + 1][1] + -ANGLE_90; // This changes compilation, apparently
+                flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame + 1][1] + -ANGLE_90; // The 'plus negative' changes compilation, apparently
         }
         else
         {
@@ -328,25 +336,27 @@ void ComputeFlipperBounce(struct Vector16* ballPosition, struct Vector16* collis
         ballPosition_Q7.y += velocity.y;
         ballPosition->x = ballPosition_Q7.x / 128;
         ballPosition->y = ballPosition_Q7.y / 128;
-        flag = FALSE;
+        continuedFlipperCollisionDetected = FALSE;
 
         if (ballPosition->x < 50)
             break;
 
-        for (i = gCurrentPinballGame->gravityStrengthIndex; i < 4; i++)
+        // Check whether the ball is still colliding with the flipper through a given range, (current position, up to a 3 position mapping lookahead)
+        // If ball falls within the collision map, go through a new round of velocity addition/movement.
+        for (i = gCurrentPinballGame->physicsPass; i < 4; i++)
         {
             if (LookupFlipperCollisionMap(*ballPosition, i + 1, &collisionAngle, flipperIx))
             {
-                flag = TRUE;
+                continuedFlipperCollisionDetected = TRUE;
                 break;
             }
         }
 
-        if (!flag)
+        if (!continuedFlipperCollisionDetected)
             break;
     }
 
-    if (sp12 <= 0)
+    if (flipperRelativeDirection <= 0)
     {
         gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PASSIVE_FLIPPER_COLLISION;
     }
@@ -628,13 +638,14 @@ void ApplyBounceBackForce(u16 collisionAngle, struct Vector32 *outputVelocity, u
 u16 PixelWalkCollisionDetection(struct Vector16* ballPosition, struct Vector16 movementDelta) {
     struct Vector16 stepDirection;
 
-    u32 toggleShiftMode;
+    u32 pxWalkXYoscillator; //True = walk Y next, false = walk X next.
     s16 (*boardCollisionFunc)(struct Vector16*, u16*);
     u16 collisionAngle;
 
     stepDirection.x = 1;
     stepDirection.y = 1;
 
+    // Standardize movement deltas to positive values, while tracking a 'negative' direction separately, to be applied later.
     if (movementDelta.x < 0)
     {
         stepDirection.x = -1;
@@ -648,9 +659,9 @@ u16 PixelWalkCollisionDetection(struct Vector16* ballPosition, struct Vector16 m
     }
 
     if (movementDelta.x  > movementDelta.y)
-        toggleShiftMode = FALSE;
+        pxWalkXYoscillator = FALSE;
     else
-        toggleShiftMode = TRUE;
+        pxWalkXYoscillator = TRUE;
 
     gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_NONE;
     gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
@@ -706,19 +717,19 @@ u16 PixelWalkCollisionDetection(struct Vector16* ballPosition, struct Vector16 m
         if (!(movementDelta.x > 0 || movementDelta.y > 0))
             break;
 
-        if (!toggleShiftMode)
+        if (!pxWalkXYoscillator)
         {
             ballPosition->x = stepDirection.x + ballPosition->x;
             movementDelta.x--;
             if (movementDelta.y > 0)
-                toggleShiftMode = TRUE;
+                pxWalkXYoscillator = TRUE;
         }
         else
         {
             ballPosition->y = ballPosition->y + stepDirection.y;
             movementDelta.y--;
             if (movementDelta.x > 0)
-                toggleShiftMode = FALSE;
+                pxWalkXYoscillator = FALSE;
         }
     } while(1);
 
@@ -742,7 +753,7 @@ u16 CheckFlipperCollision(struct Vector16* ballPosition, u16* collisionAngle)
     {
         if (leftFlipperBallRelativePosition.x <= 95 && leftFlipperBallRelativePosition.x >= 0)
         {
-            if(LookupFlipperCollisionMap(leftFlipperBallRelativePosition, gCurrentPinballGame->gravityStrengthIndex + 1, collisionAngle, SIDE_IX_LEFT))
+            if(LookupFlipperCollisionMap(leftFlipperBallRelativePosition, gCurrentPinballGame->physicsPass + 1, collisionAngle, SIDE_IX_LEFT))
             {
                 gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_LEFT_FLIPPER;
                 hasCollisionImpact = TRUE;
@@ -754,7 +765,7 @@ u16 CheckFlipperCollision(struct Vector16* ballPosition, u16* collisionAngle)
             if (rightFlipperBallRelativePosition.x <= 95 && rightFlipperBallRelativePosition.x >= 0)
             {
                 rightFlipperBallRelativePosition.x = 95 - rightFlipperBallRelativePosition.x;
-                if (LookupFlipperCollisionMap(rightFlipperBallRelativePosition, gCurrentPinballGame->gravityStrengthIndex + 1, collisionAngle, SIDE_IX_RIGHT))
+                if (LookupFlipperCollisionMap(rightFlipperBallRelativePosition, gCurrentPinballGame->physicsPass + 1, collisionAngle, SIDE_IX_RIGHT))
                 {
                     gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_RIGHT_FLIPPER;
                     hasCollisionImpact = TRUE;
@@ -867,7 +878,7 @@ void ProcessBonusTrapPhysics(void)
     centerTargetRelativeDistance.y = gCurrentPinballGame->ball->positionQ1.y - 558;
     squaredDistance = (centerTargetRelativeDistance.x * centerTargetRelativeDistance.x) + (centerTargetRelativeDistance.y * centerTargetRelativeDistance.y);
 
-    if (squaredDistance < 1764 && (gCurrentPinballGame->gravityStrengthIndex & 1) == 0)
+    if (squaredDistance < 1764 && (gCurrentPinballGame->physicsPass & 1) == 0)
     {
         angle = ArcTan2(-centerTargetRelativeDistance.x, centerTargetRelativeDistance.y);
         temp_adjust = 30;
@@ -920,11 +931,11 @@ void ProcessBonusTrapPhysics(void)
 
 /**
  * flipperBallRelativePosition: Ball distance from flipper x/y origin
- * gravityStrength: 1 to 4
+ * flipperPassIx: 1 to 4
  * collisionAngle: output value, representing the resulting angle from any collision result.
  * flipperIx: 0=Left, 1=Right
  */
-u16 LookupFlipperCollisionMap(struct Vector16 relPos, s16 gravityStrength, u16 *collisionAngle, s16 flipperIx) {
+u16 LookupFlipperCollisionMap(struct Vector16 relPos, s16 flipperPassIx, u16 *collisionAngle, s16 flipperIx) {
     struct FlipperState* flipper;
     u16 hasCollisionImpact;
     int new_var;
@@ -935,7 +946,7 @@ u16 LookupFlipperCollisionMap(struct Vector16 relPos, s16 gravityStrength, u16 *
     ix = (relPos.y * 96) + relPos.x;
     flipper = &gCurrentPinballGame->flipper[flipperIx];
 
-    flipper->collisionMapFrame = gFlipperCollisionFrameMapping[flipper->collisionFrameIndex][gravityStrength];
+    flipper->collisionMapFrame = gFlipperCollisionFrameMapping[flipper->collisionFrameIndex][flipperPassIx];
 
     if (COLLISION_TYPE_MASK & gBoardConfig.flipperCollisionData[flipper->collisionMapFrame][ix])
     {

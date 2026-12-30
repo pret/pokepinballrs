@@ -87,8 +87,8 @@ void UpdateKickbackLogic(void)
                 {
                     gCurrentPinballGame->pikaChargeTarget = 0;
                     gCurrentPinballGame->pikaChargeProgress = 0;
-                    gCurrentPinballGame->prevChargeFillValue = 0;
-                    gCurrentPinballGame->chargeFillValue = 0;
+                    gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_EMPTY;
+                    gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_EMPTY;
                     gCurrentPinballGame->chargeIndicatorXOffset = 0;
                     gCurrentPinballGame->chargeIndicatorYOffset = -4;
                     gCurrentPinballGame->chargeIndicatorScaleX = 256;

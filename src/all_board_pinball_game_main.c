@@ -7,6 +7,8 @@
 #include "constants/board/sapphire_states.h"
 #include "constants/mem_layout/intro.h"
 
+#define DEFAULT_STARTING_LIVES 2
+#define DEFAULT_STARTING_COINS 10
 
 EWRAM_DATA u32 gReplayFrameCounter;
 
@@ -314,10 +316,10 @@ void InitPinballGameState(void)
         DmaFill16(3, 0, gCurrentPinballGame, sizeof(struct PinballGame));
         if (gMain.eReaderBonuses[EREADER_DX_MODE_CARD])
         {
-            gCurrentPinballGame->pikaChargeTarget = 168;
-            gCurrentPinballGame->pikaChargeProgress = 168;
-            gCurrentPinballGame->prevChargeFillValue = 13;
-            gCurrentPinballGame->chargeFillValue = 13;
+            gCurrentPinballGame->pikaChargeTarget = PIKA_CHARGE_MAX;
+            gCurrentPinballGame->pikaChargeProgress = PIKA_CHARGE_MAX;
+            gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+            gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
             gCurrentPinballGame->fullChargeSlideAnimTimer = 0;
             gCurrentPinballGame->chargeIndicatorXOffset = 0;
             gCurrentPinballGame->chargeIndicatorYOffset = 120;
@@ -328,15 +330,15 @@ void InitPinballGameState(void)
             gCurrentPinballGame->pichuEntranceTimer = 1;
             gCurrentPinballGame->ballUpgradeType = BALL_UPGRADE_TYPE_MASTER_BALL;
             gCurrentPinballGame->ballUpgradeTimer = TICKS_FOR_TIME(1,0);
-            gCurrentPinballGame->numLives = 9;
-            gCurrentPinballGame->coins = 99;
+            gCurrentPinballGame->numLives = MAX_LIVES;
+            gCurrentPinballGame->coins = MAX_COINS;
         }
         else
         {
             gCurrentPinballGame->chargeIndicatorXOffset = 0;
             gCurrentPinballGame->chargeIndicatorYOffset = -4;
-            gCurrentPinballGame->numLives = 2;
-            gCurrentPinballGame->coins = 10;
+            gCurrentPinballGame->numLives = DEFAULT_STARTING_LIVES;
+            gCurrentPinballGame->coins = DEFAULT_STARTING_COINS;
         }
     }
 
@@ -347,7 +349,7 @@ void InitPinballGameState(void)
     gCurrentPinballGame->fadeSubState = 0;
     gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
     gCurrentPinballGame->cameraBall = &gCurrentPinballGame->ballStates[0];
-    gCurrentPinballGame->activeBallIndex = 0;
+    gCurrentPinballGame->unk66 = 0;
 }
 
 void SetBallPositionForBonusReturn(void)
@@ -589,9 +591,9 @@ void MainGameFrameUpdate(void)
         {
             if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_NORMAL)
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
                 }
             }
@@ -604,18 +606,18 @@ void MainGameFrameUpdate(void)
             {
                 if (gCurrentPinballGame->ballPhysicsState != BALL_PHYSICS_FROZEN)
                 {
-                    for (i = 0; i < 4; i++)
+                    for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                     {
-                        gCurrentPinballGame->gravityStrengthIndex = i;
+                        gCurrentPinballGame->physicsPass = i;
                         CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                     }
                 }
             }
             else
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
                 }
@@ -645,9 +647,9 @@ void IdleGameFrameUpdate(void)
         {
             if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_NORMAL)
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
                 }
             }
@@ -660,18 +662,18 @@ void IdleGameFrameUpdate(void)
             {
                 if (gCurrentPinballGame->ballPhysicsState != BALL_PHYSICS_FROZEN)
                 {
-                    for (i = 0; i < 4; i++)
+                    for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                     {
-                        gCurrentPinballGame->gravityStrengthIndex = i;
+                        gCurrentPinballGame->physicsPass = i;
                         CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                     }
                 }
             }
             else
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
                 }
@@ -716,11 +718,11 @@ void BonusFieldFrameUpdate(void)
     {
         if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_NORMAL)
         {
-            for (i = 0; i < 4; i++)
+            for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
             {
-                gCurrentPinballGame->activeBallIndex = 0;
+                gCurrentPinballGame->unk66 = 0;
                 gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                gCurrentPinballGame->gravityStrengthIndex = i;
+                gCurrentPinballGame->physicsPass = i;
                 CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
             }
         }
@@ -733,28 +735,28 @@ void BonusFieldFrameUpdate(void)
         {
             if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_FROZEN)
             {
-                gCurrentPinballGame->activeBallIndex = 0;
+                gCurrentPinballGame->unk66 = 0;
                 gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                gCurrentPinballGame->gravityStrengthIndex = 0;
+                gCurrentPinballGame->physicsPass = 0;
             }
             else
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->activeBallIndex = 0;
+                    gCurrentPinballGame->unk66 = 0;
                     gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                 }
             }
         }
         else
         {
-            for (i = 0; i < 4; i++)
+            for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
             {
-                gCurrentPinballGame->activeBallIndex = 0;
+                gCurrentPinballGame->unk66 = 0;
                 gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                gCurrentPinballGame->gravityStrengthIndex = i;
+                gCurrentPinballGame->physicsPass = i;
                 CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                 CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
             }
@@ -780,11 +782,11 @@ void IdleBonusFieldFrameUpdate(void)
         {
             if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_NORMAL)
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->activeBallIndex = 0;
+                    gCurrentPinballGame->unk66 = 0;
                     gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
                 }
             }
@@ -797,28 +799,28 @@ void IdleBonusFieldFrameUpdate(void)
             {
                 if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_FROZEN)
                 {
-                    gCurrentPinballGame->activeBallIndex = 0;
+                    gCurrentPinballGame->unk66 = 0;
                     gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                    gCurrentPinballGame->gravityStrengthIndex = 0;
+                    gCurrentPinballGame->physicsPass = 0;
                 }
                 else
                 {
-                    for (i = 0; i < 4; i++)
+                    for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                     {
-                        gCurrentPinballGame->activeBallIndex = 0;
+                        gCurrentPinballGame->unk66 = 0;
                         gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                        gCurrentPinballGame->gravityStrengthIndex = i;
+                        gCurrentPinballGame->physicsPass = i;
                         CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                     }
                 }
             }
             else
             {
-                for (i = 0; i < 4; i++)
+                for (i = 0; i < PHYSICS_PASSES_PER_FRAME; i++)
                 {
-                    gCurrentPinballGame->activeBallIndex = 0;
+                    gCurrentPinballGame->unk66 = 0;
                     gCurrentPinballGame->ball = &gCurrentPinballGame->ballStates[0];
-                    gCurrentPinballGame->gravityStrengthIndex = i;
+                    gCurrentPinballGame->physicsPass = i;
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_BALL_MOVEMENT].updateFunc();
                     CurrentBoardProcPairs[PER_FRAME_PROCESS_COLLISION].updateFunc();
                 }

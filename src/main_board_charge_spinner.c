@@ -16,22 +16,23 @@ void UpdatePikachuChargeCounter(void)
     if (gCurrentPinballGame->pikaChargeTarget != gCurrentPinballGame->pikaChargeProgress)
     {
         gCurrentPinballGame->pikaChargeProgress += 2;
-        gCurrentPinballGame->chargeFillValue = gCurrentPinballGame->pikaChargeProgress / 14;
+        gCurrentPinballGame->chargeFillStage = gCurrentPinballGame->pikaChargeProgress / PIKA_CHARGE_PER_STAGE;
         gCurrentPinballGame->fullChargeSlideAnimTimer = 80;
         gCurrentPinballGame->chargeIndicatorScaleX = 256;
         gCurrentPinballGame->chargeIndicatorScaleY = 256;
-        if (gCurrentPinballGame->chargeFillValue == 11)
+        if (gCurrentPinballGame->chargeFillStage == PIKA_CHARGE_STAGES -1)
             gCurrentPinballGame->chargeFillAnimTimer = 120;
 
-        if (gCurrentPinballGame->chargeFillValue > 11)
+        if (gCurrentPinballGame->chargeFillStage >= PIKA_CHARGE_STAGES)
         {
-            gCurrentPinballGame->chargeFillValue = 12;
+            gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGES;
             gCurrentPinballGame->fullChargeSlideAnimTimer = 120;
             gCurrentPinballGame->chargeIndicatorScaleX = 256;
             gCurrentPinballGame->chargeIndicatorScaleY = 256;
         }
 
-        if (gCurrentPinballGame->pikaChargeProgress < 168 && gCurrentPinballGame->pikaChargeProgress % 8 == 0)
+        if (gCurrentPinballGame->pikaChargeProgress < PIKA_CHARGE_MAX 
+            && gCurrentPinballGame->pikaChargeProgress % 8 == 0)
         {
             s8 offset = gCurrentPinballGame->pikaChargeProgress / 21;
             m4aSongNumStart(SE_PIKA_CHARGE_DO + offset);
@@ -40,7 +41,7 @@ void UpdatePikachuChargeCounter(void)
         if (gCurrentPinballGame->pikaChargeTarget <= gCurrentPinballGame->pikaChargeProgress)
         {
             gCurrentPinballGame->pikaChargeProgress = gCurrentPinballGame->pikaChargeTarget;
-            if (gCurrentPinballGame->pikaChargeProgress >= 168)
+            if (gCurrentPinballGame->pikaChargeProgress >= PIKA_CHARGE_MAX)
             {
                 MPlayStart(&gMPlayInfo_SE1, &se_pika_full_charge_1_up);
                 gCurrentPinballGame->scoreAddedInFrame = SCORE_PIKA_FULL_CHARGE;
@@ -66,7 +67,7 @@ void UpdatePikachuChargeCounter(void)
             gCurrentPinballGame->pikaSpinFrameCounter = 0;
             MPlayStart(&gMPlayInfo_SE3, &se_pika_spinner_clack);
             gCurrentPinballGame->scoreAddedInFrame = SCORE_PIKA_CHARGE_TICK;
-            if (gCurrentPinballGame->chargeFillValue < 12
+            if (gCurrentPinballGame->chargeFillStage < PIKA_CHARGE_STAGES
                 && !gCurrentPinballGame->kickbackFiring)
             {
                 gCurrentPinballGame->fullChargeSlideAnimTimer = 80;
@@ -98,7 +99,7 @@ void UpdatePikachuChargeCounter(void)
                 gCurrentPinballGame->pikaSpinFrameCounter = 0;
                 MPlayStart(&gMPlayInfo_SE3, &se_pika_spinner_clack);
                 gCurrentPinballGame->scoreAddedInFrame = SCORE_PIKA_CHARGE_TICK;
-                if (gCurrentPinballGame->chargeFillValue < 12
+                if (gCurrentPinballGame->chargeFillStage < PIKA_CHARGE_STAGES
                     && !gCurrentPinballGame->kickbackFiring)
                 {
                     gCurrentPinballGame->fullChargeSlideAnimTimer = 80;

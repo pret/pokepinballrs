@@ -29,7 +29,7 @@ extern const u8 *gMonPortraitGroupGfx[];
 void LoadPortraitGraphics(s16 displayMode, s16 picIx)
 {
     s16 i;
-    s16 tempPal[16];
+    s16 tempPal[COLORS_PER_PALETTE];
     s16 rgb[3];
     u16 index;
     const u16 *ptr;

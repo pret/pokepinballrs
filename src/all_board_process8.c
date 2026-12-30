@@ -3,6 +3,7 @@
 #include "main.h"
 #include "constants/bg_music.h"
 #include "constants/score.h"
+#include "constants/board/main_board.h"
 
 #define TIMER_TEXT_YELLOW_UNDER_TIME TICKS_FOR_TIME(0,30)
 #define TIMER_TEXT_RED_UNDER_TIME TICKS_FOR_TIME(0,15)
@@ -22,14 +23,17 @@ void InitFrameProcess8_HudUpdate_AllBoards(void)
 void UpdateFrameProcess8_HudUpdate_AllBoards(void)
 {
     s16 i, j;
-    s16 sp0[12];
+    s16 displayDigit[12];
     u32 value;
+
+    const int DIGIT_TILE_BASE_IX = 5;
+    const u8 DIGIT_TILE_WITH_COMMA_OFFSET = 14 + DIGIT_TILE_BASE_IX;
 
     ProcessEventTimer();
     gCurrentPinballGame->scoreAdditionAccumulator += (gCurrentPinballGame->ballUpgradeType + 1) * gCurrentPinballGame->scoreAddedInFrame;
     if (gCurrentPinballGame->scoreCounterAnimationEnabled)
     {
-        if (gCurrentPinballGame->newButtonActions[PINBALL_INPUT_RIGHT_FLIPPER] 
+        if (gCurrentPinballGame->newButtonActions[PINBALL_INPUT_RIGHT_FLIPPER]
             || JOY_NEW(A_BUTTON))
         {
             gCurrentPinballGame->scoreLo += gCurrentPinballGame->scoreAdditionAccumulator;
@@ -81,67 +85,69 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
     gCurrentPinballGame->scoreAddedInFrame = 0;
 
     value = gCurrentPinballGame->scoreHi;
-    sp0[0] = DIGIT_1K(value) + 5;
-    sp0[1] = DIGIT_100S(value) + 5;
-    sp0[2] = DIGIT_10S(value) + 19;
-    sp0[3] = DIGIT_1S(value) + 5;
+    displayDigit[0] = DIGIT_1K(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[1] = DIGIT_100S(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[2] = DIGIT_10S(value) + DIGIT_TILE_WITH_COMMA_OFFSET;
+    displayDigit[3] = DIGIT_1S(value) + DIGIT_TILE_BASE_IX;
 
     value = gCurrentPinballGame->scoreLo;
-    sp0[4] = LEAD_DIGIT_10M(value) + 5;
-    sp0[5] = DIGIT_1M(value) + 19;
-    sp0[6] = DIGIT_100K(value) + 5;
-    sp0[7] = DIGIT_10K(value) + 5;
-    sp0[8] = DIGIT_1K(value) + 19;
-    sp0[9] = DIGIT_100S(value) + 5;
-    sp0[10] = DIGIT_10S(value) + 5;
-    sp0[11] = DIGIT_1S(value) + 5;
+    displayDigit[4] = LEAD_DIGIT_10M(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[5] = DIGIT_1M(value) + DIGIT_TILE_WITH_COMMA_OFFSET;
+    displayDigit[6] = DIGIT_100K(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[7] = DIGIT_10K(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[8] = DIGIT_1K(value) + DIGIT_TILE_WITH_COMMA_OFFSET;
+    displayDigit[9] = DIGIT_100S(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[10] = DIGIT_10S(value) + DIGIT_TILE_BASE_IX;
+    displayDigit[11] = DIGIT_1S(value) + DIGIT_TILE_BASE_IX;
 
+    // leading space
     for (i = 0; i < 5; i++)
     {
-        if (sp0[i] == 5 || sp0[i] == 19)
-            sp0[i] = 30;
+        if (displayDigit[i] == DIGIT_TILE_BASE_IX || displayDigit[i] == DIGIT_TILE_WITH_COMMA_OFFSET)
+            displayDigit[i] = 30;
         else
             break;
     }
     for (j = i; j < 12; j++)
     {
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,1) + (j - i)] = sp0[j] * 2 - 0x3EA0 +0;
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,1) + (j - i)] = sp0[j] * 2 - 0x3EA0 +1;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,1) + (j - i)] = displayDigit[j] * 2 - 0x3EA0 +0;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,1) + (j - i)] = displayDigit[j] * 2 - 0x3EA0 +1;
     }
 
-    if (gCurrentPinballGame->caughtMonCount > 999)
-        gCurrentPinballGame->caughtMonCount = 999;
-    sp0[2] = LEAD_DIGIT_100S(gCurrentPinballGame->caughtMonCount);
-    sp0[1] = DIGIT_10S(gCurrentPinballGame->caughtMonCount);
-    sp0[0] = DIGIT_1S(gCurrentPinballGame->caughtMonCount);
+    if (gCurrentPinballGame->caughtMonCount > MAX_CAUGHT_MON_TRACKED)
+        gCurrentPinballGame->caughtMonCount = MAX_CAUGHT_MON_TRACKED;
+
+    displayDigit[2] = LEAD_DIGIT_100S(gCurrentPinballGame->caughtMonCount);
+    displayDigit[1] = DIGIT_10S(gCurrentPinballGame->caughtMonCount);
+    displayDigit[0] = DIGIT_1S(gCurrentPinballGame->caughtMonCount);
     gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,17)] = 0xC17E;
     gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,17)] = 0xC17F;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,18)] = (sp0[2] + 5) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,18)] = (sp0[2] + 5) * 2 - 0x3EA0 +1;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,19)] = (sp0[1] + 5) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,19)] = (sp0[1] + 5) * 2 - 0x3EA0 +1;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,20)] = (sp0[0] + 5) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,20)] = (sp0[0] + 5) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,18)] = (displayDigit[2] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,18)] = (displayDigit[2] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,19)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,19)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,20)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,20)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
 
-    if (gCurrentPinballGame->coins > 99)
-        gCurrentPinballGame->coins = 99;
-    sp0[1] = LEAD_DIGIT_10S(gCurrentPinballGame->coins);
-    sp0[0] = DIGIT_1S(gCurrentPinballGame->coins);
+    if (gCurrentPinballGame->coins > MAX_COINS)
+        gCurrentPinballGame->coins = MAX_COINS;
+    displayDigit[1] = LEAD_DIGIT_10S(gCurrentPinballGame->coins);
+    displayDigit[0] = DIGIT_1S(gCurrentPinballGame->coins);
     gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,22)] = 0xC19C;
     gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,22)] = 0xC19D;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,23)] = (sp0[1] + 5) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,23)] = (sp0[1] + 5) * 2 - 0x3EA0 +1;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,24)] = (sp0[0] + 5) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,24)] = (sp0[0] + 5) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,23)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,23)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,24)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,24)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
 
-    if (gCurrentPinballGame->numLives > 9)
-        gCurrentPinballGame->numLives = 9;
+    if (gCurrentPinballGame->numLives > MAX_LIVES)
+        gCurrentPinballGame->numLives = MAX_LIVES;
     gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,26)] = 0xC180;
     gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,26)] = 0xC181;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,27)] = (gCurrentPinballGame->numLives + 5) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,27)] = (gCurrentPinballGame->numLives + 5) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,27)] = (gCurrentPinballGame->numLives + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,27)] = (gCurrentPinballGame->numLives + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
 
-    if (gCurrentPinballGame->chargeFillValue == 13)
+    if (gCurrentPinballGame->chargeFillStage == PIKA_CHARGE_STAGE_FULL_REPORTED)
     {
         if (gCurrentPinballGame->fullChargeIndicatorBlinkTimer & 0x8)
         {

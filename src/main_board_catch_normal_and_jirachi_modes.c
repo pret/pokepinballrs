@@ -573,15 +573,15 @@ void UpdateJirachiBonus(void)
 void LoadCatchSpriteGraphics(void)
 {
     s16 i;
-    s16 catchIndex;
+    s16 catchSpriteIndex;
     const u8 *gfx[3];
     const u16 *pal[3];
 
-    catchIndex = gSpeciesInfo[gCurrentPinballGame->currentSpecies].catchIndex;
+    catchSpriteIndex = gSpeciesInfo[gCurrentPinballGame->currentSpecies].catchSpriteIndex;
     for (i = 0; i < 3; i++)
     {
-        gfx[i] = gCatchSpriteGfxPtrs[catchIndex / 5][(i + (catchIndex % 5) * 3)];
-        pal[i] = gCatchMonPaletteGroups[catchIndex / 5][i * 5 + catchIndex % 5];
+        gfx[i] = gCatchSpriteGfxPtrs[catchSpriteIndex / 5][(i + (catchSpriteIndex % 5) * 3)];
+        pal[i] = gCatchMonPaletteGroups[catchSpriteIndex / 5][i * 5 + catchSpriteIndex % 5];
     }
 
     for (i = 0; i < 3; i++)
@@ -595,13 +595,13 @@ void LoadCatchSpriteGraphics(void)
 
 void LoadMonFieldSpriteGraphics(void)
 {
-    s16 eggIndex;
+    s16 hatchSpriteIndex;
     const u8 *src0;
     const Palette *src1;
 
-    eggIndex= gSpeciesInfo[gCurrentPinballGame->currentSpecies].eggIndex;
-    src0 = gMonHatchSpriteGroupGfx[eggIndex / 6][eggIndex % 6];
-    src1 = &gMonHatchSpriteGroupPals[eggIndex / 6][eggIndex % 6];
+    hatchSpriteIndex= gSpeciesInfo[gCurrentPinballGame->currentSpecies].hatchSpriteIndex;
+    src0 = gMonHatchSpriteGroupGfx[hatchSpriteIndex / 6][hatchSpriteIndex % 6];
+    src1 = &gMonHatchSpriteGroupPals[hatchSpriteIndex / 6][hatchSpriteIndex % 6];
     DmaCopy16(3, src0, gHatchedWalkerAnimTileBuffer, 0x10E0);
     DmaCopy16(3, src1, gCatchSpritePaletteBuffer, PLTT_SLOT_SIZE);
 }

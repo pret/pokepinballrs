@@ -3,6 +3,7 @@
 #include "main.h"
 #include "constants/bg_music.h"
 #include "constants/board/main_board.h"
+#include "constants/evo_method.h"
 
 #define EVO_MODE_TIME TICKS_FOR_TIME(2,0)
 #define EVO_SAVER_TIME TICKS_FOR_TIME(1,0)
@@ -52,24 +53,24 @@ void InitEvolutionMode(void)
     gCurrentPinballGame->saverTimeRemaining = EVO_SAVER_TIME;
     if (gCurrentPinballGame->currentSpecies == SPECIES_WURMPLE)
     {
-        gCurrentPinballGame->evoItemGfxIndex = 0;
+        gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_XP;
     }
     else if (gCurrentPinballGame->currentSpecies == SPECIES_GLOOM)
     {
         if (gMain.selectedField == FIELD_RUBY)
-            gCurrentPinballGame->evoItemGfxIndex = 1;
+            gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_LEAF;
         else
-            gCurrentPinballGame->evoItemGfxIndex = 7;
+            gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_SUN;
     }
     else if (gCurrentPinballGame->currentSpecies == SPECIES_CLAMPERL)
     {
-        gCurrentPinballGame->evoItemGfxIndex = 3;
+        gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_LINK;
     }
     else
     {
         gCurrentPinballGame->evoItemGfxIndex = gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionMethod - 1;
-        if (gCurrentPinballGame->evoItemGfxIndex < 0)
-            gCurrentPinballGame->evoItemGfxIndex = 0;
+        if (gCurrentPinballGame->evoItemGfxIndex < EVO_ITEM_IX_XP)
+            gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_XP;
     }
 
     DmaCopy16(3, gTimer_Default_Pal, BG_PLTT_SLOT(PAL_IX_HUD), PLTT_SLOT_SIZE);
@@ -316,12 +317,12 @@ void UpdateEvolutionMode(void)
                 if (gCurrentPinballGame->bonusMonEvoCount < 99)
                     gCurrentPinballGame->bonusMonEvoCount++;
 
-                if (gCurrentPinballGame->caughtMonCount == 15)
+                if (gCurrentPinballGame->caughtMonCount == FREE_LIFE_AT_CAUGHT_COUNT)
                     gCurrentPinballGame->oneUpAnimTimer = 92;
             }
 
             gCurrentPinballGame->caughtMonCount++;
-            if (gCurrentPinballGame->caughtMonCount == 15)
+            if (gCurrentPinballGame->caughtMonCount == FREE_LIFE_AT_CAUGHT_COUNT)
                 gCurrentPinballGame->oneUpAnimTimer = 92;
 
             if (gCurrentPinballGame->bonusMonEvoCount < 99)

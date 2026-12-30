@@ -439,9 +439,9 @@ void ProcessChargeIndicator(void)
 
     group = gMain.fieldSpriteGroups[FIELD_SG_CHARGE_INDICATOR_DEVICE];
     memset(sp0, 0, sizeof(sp0));
-    if (gCurrentPinballGame->chargeFillValue != gCurrentPinballGame->prevChargeFillValue)
+    if (gCurrentPinballGame->chargeFillStage != gCurrentPinballGame->prevChargeFillStage)
     {
-        if (gCurrentPinballGame->chargeFillValue == 12) {
+        if (gCurrentPinballGame->chargeFillStage == PIKA_CHARGE_STAGES) {
             if (gCurrentPinballGame->chargeFillAnimTimer)
             {
                 gCurrentPinballGame->chargeFillAnimTimer--;
@@ -462,9 +462,9 @@ void ProcessChargeIndicator(void)
             }
             else
             {
-                gCurrentPinballGame->prevChargeFillValue = 13;
-                gCurrentPinballGame->chargeFillValue = 13;
-                chargeLevelIx = 13;
+                gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+                gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+                chargeLevelIx = PIKA_CHARGE_STAGE_FULL_REPORTED;
                 gCurrentPinballGame->fullChargeSlideAnimTimer = 0;
                 gCurrentPinballGame->chargeIndicatorYOffset = 120;
                 gCurrentPinballGame->fullChargeIndicatorBlinkTimer = 60;
@@ -474,8 +474,8 @@ void ProcessChargeIndicator(void)
         }
         else
         {
-            DmaCopy16(3, gChargeFillIndicator_Gfx[gCurrentPinballGame->chargeFillValue], OBJ_VRAM_ADDR_CHARGE_INDICATOR_CIRCLE_TILES, SIZE_OF_VRAM_CHARGE_INDICATOR_CIRCLE_TILES);
-            gCurrentPinballGame->prevChargeFillValue = gCurrentPinballGame->chargeFillValue;
+            DmaCopy16(3, gChargeFillIndicator_Gfx[gCurrentPinballGame->chargeFillStage], OBJ_VRAM_ADDR_CHARGE_INDICATOR_CIRCLE_TILES, SIZE_OF_VRAM_CHARGE_INDICATOR_CIRCLE_TILES);
+            gCurrentPinballGame->prevChargeFillStage = gCurrentPinballGame->chargeFillStage;
         }
     }
 
@@ -790,8 +790,8 @@ void AnimateCoinReward(void)
                         gCurrentPinballGame->coinSpritePos[var2].y = 140;
                         m4aSongNumStart(SE_COIN_COLLECTED);
                         gCurrentPinballGame->coins += gCurrentPinballGame->coinRewardAmount - gCurrentPinballGame->coinsAwarded;
-                        if (gCurrentPinballGame->coins > 99)
-                            gCurrentPinballGame->coins = 99;
+                        if (gCurrentPinballGame->coins > MAX_COINS)
+                            gCurrentPinballGame->coins = MAX_COINS;
 
                         gCurrentPinballGame->scoreAddedInFrame = (gCurrentPinballGame->coinRewardAmount - gCurrentPinballGame->coinsAwarded) * SCORE_COIN_COLLECTED;
                         gCurrentPinballGame->coinRewardTimer = (gCurrentPinballGame->coinRewardAmount * 9) + 1;
@@ -806,8 +806,8 @@ void AnimateCoinReward(void)
                         gCurrentPinballGame->coinsAwarded++;
                         m4aSongNumStart(SE_COIN_COLLECTED);
                         gCurrentPinballGame->coins++;
-                        if (gCurrentPinballGame->coins > 99)
-                            gCurrentPinballGame->coins = 99;
+                        if (gCurrentPinballGame->coins > MAX_COINS)
+                            gCurrentPinballGame->coins = MAX_COINS;
 
                         gCurrentPinballGame->scoreAddedInFrame = SCORE_COIN_COLLECTED;
                     }
@@ -1845,7 +1845,7 @@ void UpdateEggMode(void)
         }
         else
         {
-            if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].specialEggFlag)
+            if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].hatchWalk3FrameCycleFlag)
             {
                 var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
             }

@@ -41,39 +41,39 @@ void AnimateOneUpSprite(void)
     s16 i;
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
-    s16 var0;
-    s16 var1;
+    s16 yOffset;
+    s16 segmentTimer;
     s16 index;
     s16 scale;
 
-    var0 = 0;
+    yOffset = 0;
     group = gMain.fieldSpriteGroups[FIELD_SG_TREECKO_1UP_DELIVERY];
     if (group->active)
     {
         group->baseX = 202;
         if (gCurrentPinballGame->oneUpAnimTimer > 48)
         {
-            var1 = gCurrentPinballGame->oneUpAnimTimer - 48;
-            if (var1 >= 34)
+            segmentTimer = gCurrentPinballGame->oneUpAnimTimer - 48;
+            if (segmentTimer >= 34)
             {
-                group->baseY = 146 - (42 - var1) * 2;
+                group->baseY = 146 - (42 - segmentTimer) * 2;
                 index = 0;
             }
-            else if (var1 >= 24)
+            else if (segmentTimer >= 24)
             {
                 group->baseY = 130;
                 index = 1;
-                var0 = -9;
+                yOffset = -9;
             }
-            else if (var1 > 7)
+            else if (segmentTimer > 7)
             {
                 group->baseY = 130;
                 index = 2;
-                var0 = -4;
+                yOffset = -4;
             }
             else
             {
-                group->baseY = 146 - var1 * 2;
+                group->baseY = 146 - segmentTimer * 2;
                 index = 0;
             }
 
@@ -94,24 +94,24 @@ void AnimateOneUpSprite(void)
         }
         else
         {
-            var1 = gCurrentPinballGame->oneUpAnimTimer - 36;
-            if (var1 >= 0)
+            segmentTimer = gCurrentPinballGame->oneUpAnimTimer - 36;
+            if (segmentTimer >= 0)
             {
-                scale = (var1 * 0x80) / 20 + 0x80;
+                scale = (segmentTimer * 0x80) / 20 + 0x80;
                 group->baseY = 130;
-                var0 = -2;
+                yOffset = -2;
             }
             else
             {
                 scale = 0x80;
                 group->baseY = 180;
-                var0 = 0;
+                yOffset = 0;
             }
         }
 
         oamSimple = &group->oam[1];
         gOamBuffer[oamSimple->oamId].x = oamSimple->xOffset + group->baseX;
-        gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY + var0;
+        gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY + yOffset;
         gOamBuffer[oamSimple->oamId].affineMode = ST_OAM_AFFINE_NORMAL;
         gOamBuffer[oamSimple->oamId].matrixNum = 6;
         SetMatrixScale(scale, scale, 6);
@@ -146,7 +146,7 @@ void AnimateOneUpSprite(void)
         if (gCurrentPinballGame->oneUpAnimTimer == 58)
         {
             MPlayStart(&gMPlayInfo_SE1, &se_pika_full_charge_1_up);
-            if (gCurrentPinballGame->numLives < 9)
+            if (gCurrentPinballGame->numLives < MAX_LIVES)
                 gCurrentPinballGame->numLives++;
         }
 
@@ -306,9 +306,9 @@ void RunEvolutionCutscene(void)
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
     u16 *dst;
-    s16 var0;
+    s16 segmentTimer;
     s16 index;
-    s16 sp0[0xD8];
+    s16 xOffsets[0xD8];
     s16 sp1B0[0x30];
     u8 sp210[3];
 
@@ -342,15 +342,15 @@ void RunEvolutionCutscene(void)
         {
             if (gCurrentPinballGame->stageTimer < 68)
             {
-                var0 = gCurrentPinballGame->stageTimer - 36;
-                for (j = 0; j <= var0; j++)
+                segmentTimer = gCurrentPinballGame->stageTimer - 36;
+                for (j = 0; j <= segmentTimer; j++)
                 {
                     for (i = 1; i < 11; i++)
                         gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15),j)] = 0xC100;
                 }
 
                 DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
-                if (var0 == 30)
+                if (segmentTimer == 30)
                     m4aSongNumStart(MUS_EVOLUTION);
 
                 if (gMain.selectedField == FIELD_SAPPHIRE && gCurrentPinballGame->stageTimer == 67)
@@ -370,8 +370,8 @@ void RunEvolutionCutscene(void)
 
         if (gCurrentPinballGame->stageTimer - 270 >= 0 && gCurrentPinballGame->stageTimer - 270 <= 30)
         {
-            var0 = gCurrentPinballGame->stageTimer - 270;
-            if (var0 == 0)
+            segmentTimer = gCurrentPinballGame->stageTimer - 270;
+            if (segmentTimer == 0)
             {
                 for (i = 0; i < COLORS_PER_PALETTE; i++)
                 {
@@ -386,81 +386,81 @@ void RunEvolutionCutscene(void)
                 for (i = 0; i < COLORS_PER_PALETTE; i++)
                 {
                     destColor = sp1B0;
-                    sp210[0] = gPaletteFadeRGBCache[i][0] + ((31 - gPaletteFadeRGBCache[i][0]) * var0) / 30;
-                    sp210[1] = gPaletteFadeRGBCache[i][1] + ((31 - gPaletteFadeRGBCache[i][1]) * var0) / 30;
-                    sp210[2] = gPaletteFadeRGBCache[i][2] + ((31 - gPaletteFadeRGBCache[i][2]) * var0) / 30;
+                    sp210[0] = gPaletteFadeRGBCache[i][0] + ((31 - gPaletteFadeRGBCache[i][0]) * segmentTimer) / 30;
+                    sp210[1] = gPaletteFadeRGBCache[i][1] + ((31 - gPaletteFadeRGBCache[i][1]) * segmentTimer) / 30;
+                    sp210[2] = gPaletteFadeRGBCache[i][2] + ((31 - gPaletteFadeRGBCache[i][2]) * segmentTimer) / 30;
                     destColor[i] = RGB5(sp210[0], sp210[1], sp210[2]);
                 }
 
                 DmaCopy16(3, destColor, OBJ_PLTT_SLOT(PAL_IX_CATCH_MON), PLTT_SLOT_SIZE);
             }
 
-            if (var0 == 10)
+            if (segmentTimer == 10)
                 m4aSongNumStart(SE_EVO_CUTSCENE_MON_PORTRAIT_CHANGE);
         }
 
-        var0 = gCurrentPinballGame->stageTimer - 300;
-        if (var0 >= 0 && var0 <= 16)
+        segmentTimer = gCurrentPinballGame->stageTimer - 300;
+        if (segmentTimer >= 0 && segmentTimer <= 16)
         {
             gCurrentPinballGame->startButtonDisabled = TRUE;
-            var0 = gCurrentPinballGame->stageTimer - 300;
+            segmentTimer = gCurrentPinballGame->stageTimer - 300;
             gMain.blendControl = 0x9F;
-            gMain.blendBrightness = var0;
+            gMain.blendBrightness = segmentTimer;
         }
 
         if (gCurrentPinballGame->stageTimer > 10)
         {
             group = gMain.fieldSpriteGroups[FIELD_SG_EVOLUTION_TEXT_LARGE_BOTTOM];
-            var0 = -120 + gCurrentPinballGame->stageTimer;
-            if (var0 >= 22)
-                sp0[0] = ((var0 - 22) % 102) * 3 - 160;
+            segmentTimer = -120 + gCurrentPinballGame->stageTimer;
+            if (segmentTimer >= 22)
+                xOffsets[0] = ((segmentTimer - 22) % 102) * 3 - 160;
             else
-                sp0[0] = -162;
+                xOffsets[0] = -162;
 
-            if (var0 >= 0)
-                sp0[1] = (var0 % 102) * 3 - 162;
+            if (segmentTimer >= 0)
+                xOffsets[1] = (segmentTimer % 102) * 3 - 162;
             else
-                sp0[1] = -162;
+                xOffsets[1] = -162;
 
-            if (var0 >= 72)
-                sp0[2] = ((var0 - 72) % 102) * 3 - 162;
+            if (segmentTimer >= 72)
+                xOffsets[2] = ((segmentTimer - 72) % 102) * 3 - 162;
             else
-                sp0[2] = -162;
+                xOffsets[2] = -162;
 
-            if (var0 >= 51)
-                sp0[3] = ((var0 - 51) % 102) * 3 - 161;
+            if (segmentTimer >= 51)
+                xOffsets[3] = ((segmentTimer - 51) % 102) * 3 - 161;
             else
-                sp0[3] = -161;
+                xOffsets[3] = -161;
 
             group->baseX = 96 - gCurrentPinballGame->cameraXOffset;
             group->baseY = 308 - gCurrentPinballGame->cameraYOffset;
             for (i = 0; i < 4; i++)
             {
                 oamSimple = &group->oam[i];
-                gOamBuffer[oamSimple->oamId].x = group->baseX + sp0[i];
+                gOamBuffer[oamSimple->oamId].x = group->baseX + xOffsets[i];
                 gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
             }
 
-            var0 = -60 + gCurrentPinballGame->stageTimer;
-            if (var0 >= 22)
-                sp0[0] = ((var0 - 22) % 102) * 3 - 160;
+            segmentTimer = -60 + gCurrentPinballGame->stageTimer;
+            if (segmentTimer >= 22)
+                xOffsets[0] = ((segmentTimer - 22) % 102) * 3 - 160;
             else
-                sp0[0] = -162;
+                xOffsets[0] = -162;
 
-            if (var0 >= 0)
-                sp0[1] = (var0 % 102) * 3 - 162;
+            if (segmentTimer >= 0)
+                xOffsets[1] = (segmentTimer % 102) * 3 - 162;
             else
-                sp0[1] = -162;
+                xOffsets[1] = -162;
 
-            if (var0 >= 72)
-                sp0[2] = ((var0 - 72) % 102) * 3 - 162;
+            if (segmentTimer >= 72)
+                xOffsets[2] = ((segmentTimer - 72) % 102) * 3 - 162;
             else
-                sp0[2] = -162;
+                xOffsets[2] = -162;
 
-            if (var0 >= 51)
-                sp0[3] = ((var0 - 51) % 102) * 3 - 161;
+            if (segmentTimer >= 51)
+                xOffsets[3] = ((segmentTimer - 51) % 102) * 3 - 161;
             else
-                sp0[3] = -161;
+                xOffsets[3] = -161;
 
             group = gMain.fieldSpriteGroups[FIELD_SG_EVOLUTION_TEXT_LARGE_TOP];
             group->baseX = 96 - gCurrentPinballGame->cameraXOffset;
@@ -468,112 +468,112 @@ void RunEvolutionCutscene(void)
             for (i = 0; i < 4; i++)
             {
                 oamSimple = &group->oam[i];
-                gOamBuffer[oamSimple->oamId].x = group->baseX + sp0[i];
+                gOamBuffer[oamSimple->oamId].x = group->baseX + xOffsets[i];
                 gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
             }
 
             group = gMain.fieldSpriteGroups[FIELD_SG_EVOLUTION_TEXT_MEDIUM_LOWER];
-            var0 = -100 + gCurrentPinballGame->stageTimer;
-            if (var0 >= 0)
-                sp0[0] = (var0 % 152) * 2 - 160;
+            segmentTimer = -100 + gCurrentPinballGame->stageTimer;
+            if (segmentTimer >= 0)
+                xOffsets[0] = (segmentTimer % 152) * 2 - 160;
             else
-                sp0[0] = -160;
+                xOffsets[0] = -160;
 
-            if (var0 >= 38)
-                sp0[1] = ((var0 - 38) % 152) * 2 - 160;
+            if (segmentTimer >= 38)
+                xOffsets[1] = ((segmentTimer - 38) % 152) * 2 - 160;
             else
-                sp0[1] = -160;
+                xOffsets[1] = -160;
 
-            if (var0 >= 76)
-                sp0[2] = ((var0 - 76) % 152) * 2 - 160;
+            if (segmentTimer >= 76)
+                xOffsets[2] = ((segmentTimer - 76) % 152) * 2 - 160;
             else
-                sp0[2] = -160;
+                xOffsets[2] = -160;
 
-            if (var0 >= 114)
-                sp0[3] = ((var0 - 114) % 152) * 2 - 160;
+            if (segmentTimer >= 114)
+                xOffsets[3] = ((segmentTimer - 114) % 152) * 2 - 160;
             else
-                sp0[3] = -160;
+                xOffsets[3] = -160;
 
             group->baseX = 96 - gCurrentPinballGame->cameraXOffset;
             group->baseY = 308 - gCurrentPinballGame->cameraYOffset;
             for (i = 0; i < 4; i++)
             {
                 oamSimple = &group->oam[i];
-                gOamBuffer[oamSimple->oamId].x = group->baseX + sp0[i];
+                gOamBuffer[oamSimple->oamId].x = group->baseX + xOffsets[i];
                 gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
             }
 
             group = gMain.fieldSpriteGroups[FIELD_SG_EVOLUTION_TEXT_MEDIUM_UPPER];
-            var0 = -80 + gCurrentPinballGame->stageTimer;
-            if (var0 >= 0)
-                sp0[0] = (var0 % 152) * 2 - 160;
+            segmentTimer = -80 + gCurrentPinballGame->stageTimer;
+            if (segmentTimer >= 0)
+                xOffsets[0] = (segmentTimer % 152) * 2 - 160;
             else
-                sp0[0] = -160;
+                xOffsets[0] = -160;
 
-            if (var0 >= 38)
-                sp0[1] = ((var0 - 38) % 152) * 2 - 160;
+            if (segmentTimer >= 38)
+                xOffsets[1] = ((segmentTimer - 38) % 152) * 2 - 160;
             else
-                sp0[1] = -160;
+                xOffsets[1] = -160;
 
-            if (var0 >= 76)
-                sp0[2] = ((var0 - 76) % 152) * 2 - 160;
+            if (segmentTimer >= 76)
+                xOffsets[2] = ((segmentTimer - 76) % 152) * 2 - 160;
             else
-                sp0[2] = -160;
+                xOffsets[2] = -160;
 
-            if (var0 >= 114)
-                sp0[3] = ((var0 - 114) % 152) * 2 - 160;
+            if (segmentTimer >= 114)
+                xOffsets[3] = ((segmentTimer - 114) % 152) * 2 - 160;
             else
-                sp0[3] = -160;
+                xOffsets[3] = -160;
 
             group->baseX = 96 - gCurrentPinballGame->cameraXOffset;
             group->baseY = 308 - gCurrentPinballGame->cameraYOffset;
             for (i = 0; i < 4; i++)
             {
                 oamSimple = &group->oam[i];
-                gOamBuffer[oamSimple->oamId].x = group->baseX + sp0[i];
+                gOamBuffer[oamSimple->oamId].x = group->baseX + xOffsets[i];
                 gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
             }
 
-            var0 = -90 + gCurrentPinballGame->stageTimer;
-            if (var0 >= 236)
-                sp0[0] = (var0 - 236) % 272 - 128;
+            segmentTimer = -90 + gCurrentPinballGame->stageTimer;
+            if (segmentTimer >= 236)
+                xOffsets[0] = (segmentTimer - 236) % 272 - 128;
             else
-                sp0[0] = -128;
+                xOffsets[0] = -128;
 
-            if (var0 >= 204)
-                sp0[1] = (var0 - 204) % 272 - 128;
+            if (segmentTimer >= 204)
+                xOffsets[1] = (segmentTimer - 204) % 272 - 128;
             else
-                sp0[1] = -128;
+                xOffsets[1] = -128;
 
-            if (var0 >= 168)
-                sp0[2] = (var0 - 168) % 272 - 128;
+            if (segmentTimer >= 168)
+                xOffsets[2] = (segmentTimer - 168) % 272 - 128;
             else
-                sp0[2] = -128;
+                xOffsets[2] = -128;
 
-            if (var0 >= 136)
-                sp0[3] = (var0 - 136) % 272 - 128;
+            if (segmentTimer >= 136)
+                xOffsets[3] = (segmentTimer - 136) % 272 - 128;
             else
-                sp0[3] = -128;
+                xOffsets[3] = -128;
 
-            if (var0 >= 100)
-                sp0[4] = (var0 - 100) % 272 - 128;
+            if (segmentTimer >= 100)
+                xOffsets[4] = (segmentTimer - 100) % 272 - 128;
             else
-                sp0[4] = -128;
+                xOffsets[4] = -128;
 
-            if (var0 >= 68)
-                sp0[5] = (var0 - 68) % 272 - 128;
+            if (segmentTimer >= 68)
+                xOffsets[5] = (segmentTimer - 68) % 272 - 128;
             else
-                sp0[5] = -128;
+                xOffsets[5] = -128;
 
-            if (var0 >= 32)
-                sp0[6] = (var0 - 32) % 272 - 128;
+            if (segmentTimer >= 32)
+                xOffsets[6] = (segmentTimer - 32) % 272 - 128;
             else
-                sp0[6] = -128;
+                xOffsets[6] = -128;
 
-            if (var0 >= 0)
-                sp0[7] = (var0 % 272) - 128;
+            if (segmentTimer >= 0)
+                xOffsets[7] = (segmentTimer % 272) - 128;
             else
-                sp0[7] = -128;
+                xOffsets[7] = -128;
 
             group = gMain.fieldSpriteGroups[FIELD_SG_EVOLUTION_TEXT_SMALL_MIDDLE];
             group->baseX = 96 - gCurrentPinballGame->cameraXOffset;
@@ -581,22 +581,22 @@ void RunEvolutionCutscene(void)
             for (i = 0; i < 8; i++)
             {
                 oamSimple = &group->oam[i];
-                gOamBuffer[oamSimple->oamId].x = group->baseX + sp0[i];
+                gOamBuffer[oamSimple->oamId].x = group->baseX + xOffsets[i];
                 gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
             }
 
             group = gMain.fieldSpriteGroups[FIELD_SG_EVOLUTION_LIGHTNING];
             group->baseX = 96 - gCurrentPinballGame->cameraXOffset;
             group->baseY = 308 - gCurrentPinballGame->cameraYOffset;
-            var0 = -120 + gCurrentPinballGame->stageTimer;
-            if (var0 > 0)
+            segmentTimer = -120 + gCurrentPinballGame->stageTimer;
+            if (segmentTimer > 0)
             {
-                sp0[0] = 0;
-                index = (var0 % 70) / 7;
+                xOffsets[0] = 0;
+                index = (segmentTimer % 70) / 7;
             }
             else
             {
-                sp0[0] = -160;
+                xOffsets[0] = -160;
                 index = 0;
             }
 
@@ -607,7 +607,7 @@ void RunEvolutionCutscene(void)
                 *dst++ = gEvolutionSparkleSpritesheetOam[index][i * 3 + 0];
                 *dst++ = gEvolutionSparkleSpritesheetOam[index][i * 3 + 1];
                 *dst++ = gEvolutionSparkleSpritesheetOam[index][i * 3 + 2];
-                gOamBuffer[oamSimple->oamId].x += group->baseX + sp0[0];
+                gOamBuffer[oamSimple->oamId].x += group->baseX + xOffsets[0];
                 gOamBuffer[oamSimple->oamId].y += group->baseY;
             }
         }
@@ -640,21 +640,21 @@ void RunEvolutionCutscene(void)
     }
     else
     {
-        var0 = gCurrentPinballGame->stageTimer - 360;
-        if (var0 <= 64)
+        segmentTimer = gCurrentPinballGame->stageTimer - 360;
+        if (segmentTimer <= 64)
         {
-            if (var0 == 1)
+            if (segmentTimer == 1)
                 m4aMPlayStop(&gMPlayInfo_BGM);
 
             gMain.blendControl = 0x9F;
-            gMain.blendBrightness = 16 - (var0  / 4);
-            if (var0 == 32)
+            gMain.blendBrightness = 16 - (segmentTimer  / 4);
+            if (segmentTimer == 32)
             {
                 gCurrentPinballGame->bgmFadeTimer = 140;
                 PlayCry_Normal(gSpeciesInfo[gCurrentPinballGame->currentSpecies].speciesIdRS, 0);
             }
 
-            if (var0 == 64)
+            if (segmentTimer == 64)
             {
                 gCurrentPinballGame->revealAnimFrameCounter = 0;
                 gCurrentPinballGame->revealFramesetIndex = 0;
@@ -711,7 +711,7 @@ void RunTravelPaintEventCutscene(void)
     struct OamDataSimple *oamSimple;
     u16 *dst;
     s16 index;
-    s16 var0;
+    s16 segmentTimer;
 
     index = 0;
     if (gCurrentPinballGame->stageTimer == 0)
@@ -748,15 +748,15 @@ void RunTravelPaintEventCutscene(void)
         }
         else if (gCurrentPinballGame->stageTimer < 90)
         {
-            var0 = gCurrentPinballGame->stageTimer - 60;
-            if (var0 < 12)
+            segmentTimer = gCurrentPinballGame->stageTimer - 60;
+            if (segmentTimer < 12)
             {
-                index = (var0 % 12) / 2 + 2;
+                index = (segmentTimer % 12) / 2 + 2;
             }
             else
             {
-                var0 -= 12;
-                index = (var0 % 18) / 3 + 2;
+                segmentTimer -= 12;
+                index = (segmentTimer % 18) / 3 + 2;
             }
 
             gCurrentPinballGame->travelPainterVelY += 2;
@@ -800,22 +800,22 @@ void RunTravelPaintEventCutscene(void)
         }
         else if (gCurrentPinballGame->stageTimer < 430)
         {
-            var0 = gCurrentPinballGame->stageTimer - 190;
-            if (var0 < 24)
+            segmentTimer = gCurrentPinballGame->stageTimer - 190;
+            if (segmentTimer < 24)
             {
-                gCurrentPinballGame->travelPainterPosX = var0 * -14;
-                index = (var0 % 24) / 4 + 2;
+                gCurrentPinballGame->travelPainterPosX = segmentTimer * -14;
+                index = (segmentTimer % 24) / 4 + 2;
             }
-            else if (var0 < 30)
+            else if (segmentTimer < 30)
             {
                 index = 12;
-                if (var0 == 24)
+                if (segmentTimer == 24)
                     m4aSongNumStart(MUS_SUCCESS);
             }
-            else if (var0 < 42)
+            else if (segmentTimer < 42)
             {
-                var0 -= 30;
-                index = (var0 % 12) / 6 + 13;
+                segmentTimer -= 30;
+                index = (segmentTimer % 12) / 6 + 13;
             }
             else
             {

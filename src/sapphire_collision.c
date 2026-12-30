@@ -468,7 +468,7 @@ void ProcessSapphireCollisionEvent(u8 triggerType, u16* hasCollisionImpact, u16*
 
                             gCurrentPinballGame->catchArrowProgress++;
 
-                            if (gCurrentPinballGame->chargeFillValue == 13)
+                            if (gCurrentPinballGame->chargeFillStage == PIKA_CHARGE_STAGE_FULL_REPORTED)
                                 m4aSongNumStart(SE_EVO_GET_ARROW_EARNED);
 
                             if (gCurrentPinballGame->catchArrowProgress > 1)
@@ -608,8 +608,8 @@ void ProcessSapphireCollisionEvent(u8 triggerType, u16* hasCollisionImpact, u16*
                     absVelY = -absVelY;
 
                 gCurrentPinballGame->pikaChargeTarget = gCurrentPinballGame->pikaChargeTarget + (absVelY / 3);
-                if (gCurrentPinballGame->pikaChargeTarget > 168)
-                    gCurrentPinballGame->pikaChargeTarget = 168;
+                if (gCurrentPinballGame->pikaChargeTarget > PIKA_CHARGE_MAX)
+                    gCurrentPinballGame->pikaChargeTarget = PIKA_CHARGE_MAX;
 
                 gCurrentPinballGame->pikaSpinCooldownTimer = 20;
             }
