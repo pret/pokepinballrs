@@ -614,7 +614,7 @@ void DrawCatchMonBoardSprite(void)
     s16 priority;
     s16 index;
 
-    index = (gMain.fieldFrameCount % 50) / 25;
+    index = ToggleEvery(25,gMain.fieldFrameCount);
     group = gMain.fieldSpriteGroups[FIELD_SG_CATCH_MON_ENTITY];
     if (!group->active)
         return;
@@ -690,7 +690,7 @@ void DrawJirachiSprites(void)
     s16 priority;
     s16 var1;
 
-    index = (gMain.fieldFrameCount % 50) / 25;
+    index = ToggleEvery(25,gMain.fieldFrameCount);
     group = gMain.fieldSpriteGroups[FIELD_SG_CATCH_MON_ENTITY];
     if (group->active)
     {

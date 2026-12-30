@@ -338,7 +338,7 @@ void DuskullPhase_ProcessEntityLogic(void) {
             {
                 gCurrentPinballGame->minionStateTimer[i]++;
                 // Minion 'Blinking' by alternating whether drawn in frame, or off screen
-                gCurrentPinballGame->minionDrawInFrame[i] = (gCurrentPinballGame->minionStateTimer[i] % 4) / 2;
+                gCurrentPinballGame->minionDrawInFrame[i] = ToggleEvery(2,gCurrentPinballGame->minionStateTimer[i]);
                 oamIx = 4;
                 tileOffset = DUSKULL_TILE_OFFSET_FACE_FORWARD;
                 break;

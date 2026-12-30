@@ -1067,8 +1067,8 @@ void UpdateKyogreFieldEntities(void)
                 gCurrentPinballGame->vortexScreenPosition[i].y = 0;
                 break;
             case KYOGRE_WHIRLPOOL_PHASE_FULL:
-                frameId = ((gCurrentPinballGame->vortexAnimTimer[i] % 40) / 8) + 6;
-                if (gCurrentPinballGame->vortexEntityState[0] < KYOGRE_WHIRLPOOL_PHASE_FULL_CAUGHT_BALL 
+                frameId = CyclePhase(5,8,gCurrentPinballGame->vortexAnimTimer[i]) + 6;
+                if (gCurrentPinballGame->vortexEntityState[0] < KYOGRE_WHIRLPOOL_PHASE_FULL_CAUGHT_BALL
                     && gCurrentPinballGame->vortexEntityState[1] < KYOGRE_WHIRLPOOL_PHASE_FULL_CAUGHT_BALL)
                 {
                     int xoff = 120;
@@ -1111,7 +1111,7 @@ void UpdateKyogreFieldEntities(void)
                 }
                 break;
             case KYOGRE_WHIRLPOOL_PHASE_FULL_CAUGHT_BALL:
-                frameId = ((gCurrentPinballGame->vortexAnimTimer[i] % 40) / 8) + 6;
+                frameId = CyclePhase(5,8,gCurrentPinballGame->vortexAnimTimer[i]) + 6;
                 if (gCurrentPinballGame->newButtonActions[PINBALL_INPUT_LEFT_FLIPPER]
                     || gCurrentPinballGame->newButtonActions[PINBALL_INPUT_RIGHT_FLIPPER])
                 {

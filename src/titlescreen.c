@@ -237,7 +237,7 @@ void TitleScreen1_WaitForStartButton(void)
         gTitlescreen.idleFramesCounter++;
         if (gTitlescreen.idleFramesCounter > NUM_IDLE_FRAMES)
         {
-            if (gTitlescreen.idleFramesCounter % 10 == 0)
+            if (TriggerEvery(10,gTitlescreen.idleFramesCounter))
             {
                 gTitlescreen.idleFadeoutCounter++;
                 m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100 / gTitlescreen.idleFadeoutCounter);

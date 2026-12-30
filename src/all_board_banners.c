@@ -128,7 +128,7 @@ void RenderBannerSlideAnimation(void)
     spriteGroup = gMain.fieldSpriteGroups[FIELD_SG_MAIN_MODE_START_BANNER];
 
     //Alternates between 2 banner graphics every 4 frames
-    frameCount = ((gMain.systemFrameCount % 8) / 4);
+    frameCount = ToggleEvery(4,gMain.systemFrameCount);
 
     if (spriteGroup->active)
     {

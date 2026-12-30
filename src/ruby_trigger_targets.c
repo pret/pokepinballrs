@@ -174,7 +174,7 @@ void AnimateChikoritaSprite(void)
     }
     else
     {
-        index = (gMain.systemFrameCount % 50) / 25;
+        index = ToggleEvery(25,gMain.systemFrameCount);
         if (gCurrentPinballGame->randomSpriteVariantSeed == 1)
         {
             DmaCopy16(3, gRubyChikoritaEntity[index], OBJ_VRAM_ADDR_CHIKORITA_TILES, SIZE_OF_VRAM_CHIKORITA_TILES);

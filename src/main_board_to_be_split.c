@@ -399,7 +399,7 @@ void AnimateBonusTrapSprite(void)
     struct OamDataSimple *oamSimple;
 
     group = gMain.fieldSpriteGroups[FIELD_SG_CENTER_HOLE_GRAVITY_FX];
-    gCurrentPinballGame->bonusTrapAnimFrame = (gCurrentPinballGame->globalAnimFrameCounter % 35) / 7;
+    gCurrentPinballGame->bonusTrapAnimFrame = CyclePhase(5,7,gCurrentPinballGame->globalAnimFrameCounter);
     if (group->active)
     {
         group->baseX = 120 - gCurrentPinballGame->cameraXOffset;
@@ -633,8 +633,8 @@ void RenderMartUI(s16 showPrice)
         else
             group->baseY = 86;
 
-        sp0[0] = -gArrowBounceOffsets[(gMain.systemFrameCount % 30) / 5];
-        sp0[1] = gArrowBounceOffsets[(gMain.systemFrameCount % 30) / 5];
+        sp0[0] = -gArrowBounceOffsets[CyclePhase(6,5,gMain.systemFrameCount)];
+        sp0[1] = gArrowBounceOffsets[CyclePhase(6,5,gMain.systemFrameCount)];
         sp4[0] = sp0[0];
         sp4[1] = sp0[1];
         if (!gCurrentPinballGame->evolutionShopActive)
@@ -780,11 +780,11 @@ void AnimateCoinReward(void)
             if (gCurrentPinballGame->coinsAwarded < gCurrentPinballGame->coinRewardAmount)
             {
                 var1 = gCurrentPinballGame->coinRewardTimer - 1;
-                if (var1 % 9 == 0)
+                if (TriggerEvery(9,var1))
                 {
                     if (gCurrentPinballGame->coinRewardFastPayout)
                     {
-                        var2 = (var1 % 18) / 9;
+                        var2 = ToggleEvery(9,var1);
                         gCurrentPinballGame->coinBounceTimer[var2] = 17;
                         gCurrentPinballGame->coinSpritePos[var2].x = 188;
                         gCurrentPinballGame->coinSpritePos[var2].y = 140;
@@ -799,7 +799,7 @@ void AnimateCoinReward(void)
                     }
                     else
                     {
-                        var2 = (var1 % 18) / 9;
+                        var2 = ToggleEvery(9,var1);
                         gCurrentPinballGame->coinBounceTimer[var2] = 17;
                         gCurrentPinballGame->coinSpritePos[var2].x = 188;
                         gCurrentPinballGame->coinSpritePos[var2].y = 140;
@@ -1779,7 +1779,7 @@ void UpdateEggMode(void)
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
+                var0 = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(3,8,gMain.systemFrameCount);
                 tempVec2.x = MulCos(7, angle);
                 tempVec2.y = MulSin(-7, angle);
             }
@@ -1847,11 +1847,13 @@ void UpdateEggMode(void)
         {
             if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].hatchWalk3FrameCycleFlag)
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
+                //3 frame cycle: x,x+1,x+2 :: Used for hoppers/floaters
+                var0 = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(3,8,gMain.systemFrameCount);
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 32) / 8 - ((gMain.systemFrameCount % 32) / 24) * 2;
+                //4 frame cycle: x,x+1,x+2,x+1 :: Used for walkers
+                var0 = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(4,8,gMain.systemFrameCount) - ((gMain.systemFrameCount % (4*8)) / (3*8)) * 2;
             }
 
             gCurrentPinballGame->walkMonXPos += tempVec2.x;

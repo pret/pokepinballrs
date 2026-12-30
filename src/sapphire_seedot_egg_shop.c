@@ -273,7 +273,7 @@ void UpdateSapphireSeedotCollection(void)
             }
             break;
         case SEEDOT_STATE_WAITING:
-            gCurrentPinballGame->seedotSpriteFrame[i] = (((gCurrentPinballGame->globalAnimFrameCounter % 32) / 16) * 2) + 1;
+            gCurrentPinballGame->seedotSpriteFrame[i] = (ToggleEvery(16,gCurrentPinballGame->globalAnimFrameCounter) * 2) + 1;
             if (gCurrentPinballGame->seedotSpriteFrame[i] == 1)
                 gCurrentPinballGame->seedotYOffset[i] = -2;
             else
@@ -623,7 +623,7 @@ void UpdateSapphireHatchMachine(void)
     case HATCH_MACHINE_STATE_ACTIVATED_LIGHT_CROSS:
         if (gCurrentPinballGame->holeAnimFrameCounter < 270)
         {
-            index = (gCurrentPinballGame->holeAnimFrameCounter % 60) / 30 + 4;
+            index = ToggleEvery(30,gCurrentPinballGame->holeAnimFrameCounter) + 4;
             DmaCopy16(3, &gHatchMachineElevator_Gfx[index], BG_VRAM_ADDR_HATCH_MACHINE_ALL_TILES, SIZE_OF_VRAM_HATCH_MACHINE_ALL_TILES);
         }
         else

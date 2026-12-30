@@ -1173,7 +1173,7 @@ void RenderKecleonBoardElements(void)
         var2 = 0;
         if (gCurrentPinballGame->kecleonBushMotionTimer[i])
         {
-            var2 = gKecleonPlantAnimIndices[(gCurrentPinballGame->kecleonBushMotionTimer[i] % 24) / 6];
+            var2 = gKecleonPlantAnimIndices[CyclePhase(4,6,gCurrentPinballGame->kecleonBushMotionTimer[i])];
             gCurrentPinballGame->kecleonBushMotionTimer[i]--;
         }
 
@@ -1194,7 +1194,7 @@ void RenderKecleonBoardElements(void)
         var2 = 0;
         if (gCurrentPinballGame->kecleonBushMotionTimer[i])
         {
-            var2 = gKecleonPlantAnimIndices[(gCurrentPinballGame->kecleonBushMotionTimer[i] % 24) / 6];
+            var2 = gKecleonPlantAnimIndices[CyclePhase(4,6,gCurrentPinballGame->kecleonBushMotionTimer[i])];
             gCurrentPinballGame->kecleonBushMotionTimer[i]--;
         }
 
@@ -1213,7 +1213,7 @@ void RenderKecleonBoardElements(void)
     var2 = 0;
     if (gCurrentPinballGame->kecleonFlowerMotionTimer[0])
     {
-        var2 = gKecleonPlantAnimIndices[(gCurrentPinballGame->kecleonFlowerMotionTimer[0] % 24) / 6];
+        var2 = gKecleonPlantAnimIndices[CyclePhase(4,6,gCurrentPinballGame->kecleonFlowerMotionTimer[0])];
         gCurrentPinballGame->kecleonFlowerMotionTimer[0]--;
     }
 
@@ -1234,7 +1234,7 @@ void RenderKecleonBoardElements(void)
         var2 = 0;
         if (gCurrentPinballGame->kecleonFlowerMotionTimer[1 + i])
         {
-            var2 = gKecleonPlantAnimIndices[(gCurrentPinballGame->kecleonFlowerMotionTimer[1 + i] % 24) / 6];
+            var2 = gKecleonPlantAnimIndices[CyclePhase(4,6,gCurrentPinballGame->kecleonFlowerMotionTimer[1 + i])];
             gCurrentPinballGame->kecleonFlowerMotionTimer[1 + i]--;
         }
 
@@ -1253,7 +1253,7 @@ void RenderKecleonBoardElements(void)
     var2 = 0;
     if (gCurrentPinballGame->kecleonFlowerMotionTimer[3])
     {
-        var2 = gKecleonPlantAnimIndices[(gCurrentPinballGame->kecleonFlowerMotionTimer[3] % 24) / 6];
+        var2 = gKecleonPlantAnimIndices[CyclePhase(4,6,gCurrentPinballGame->kecleonFlowerMotionTimer[3])];
         gCurrentPinballGame->kecleonFlowerMotionTimer[3]--;
     }
 

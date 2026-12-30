@@ -41,7 +41,7 @@ void UpdateKickbackLogic(void)
 
     if (gCurrentPinballGame->pikaChargeTarget > 167)
     {
-        gCurrentPinballGame->pikaSaverTileIndex[0] = gPikaSaverAnimFrameTable[(gMain.fieldFrameCount % 160) / 5];
+        gCurrentPinballGame->pikaSaverTileIndex[0] = gPikaSaverAnimFrameTable[CyclePhase(32,5,gMain.fieldFrameCount)];
         if (gCurrentPinballGame->outLanePikaPosition == PIKA_BOTH_SIDES)
             gCurrentPinballGame->pikaSaverTileIndex[1] = gCurrentPinballGame->pikaSaverTileIndex[0] + 6;
         else
@@ -49,7 +49,7 @@ void UpdateKickbackLogic(void)
     }
     else
     {
-        gCurrentPinballGame->pikaSaverTileIndex[0] = (gMain.fieldFrameCount % 50) / 25;
+        gCurrentPinballGame->pikaSaverTileIndex[0] = ToggleEvery(25, gMain.fieldFrameCount);
         if (gCurrentPinballGame->outLanePikaPosition == PIKA_BOTH_SIDES)
             gCurrentPinballGame->pikaSaverTileIndex[1] = gCurrentPinballGame->pikaSaverTileIndex[0] + 9;
         else
@@ -380,7 +380,7 @@ void PichuArrivalSequence(void)
         angle = ArcTan2(tempVec.x, -tempVec.y);
         tempVec2.x = MulCos(7, angle);
         tempVec2.y = MulSin(-7, angle);
-        monWalkDirectionFrameIx = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
+        monWalkDirectionFrameIx = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(3,8,gMain.systemFrameCount);
         gCurrentPinballGame->walkMonXPos += tempVec2.x;
         gCurrentPinballGame->walkMonYPos += tempVec2.y;
         if (group->active)

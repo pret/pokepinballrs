@@ -203,7 +203,7 @@ void UpdateSpoinkAnimation(void)
         gCurrentPinballGame->spoinkAnimFrameIx = 0;
         gCurrentPinballGame->spoinkAnimFrameTimer = 0;
         if (gCurrentPinballGame->ballTouchingSpoink)
-            gCurrentPinballGame->spoinkPullbackYDistance = (gCurrentPinballGame->globalAnimFrameCounter % 30) / 15;
+            gCurrentPinballGame->spoinkPullbackYDistance = ToggleEvery(15,gCurrentPinballGame->globalAnimFrameCounter);
         else
             gCurrentPinballGame->spoinkPullbackYDistance = 0;
 
@@ -284,7 +284,7 @@ void DrawSpoinkSprite(void)
     if (group->active)
     {
         if (gCurrentPinballGame->spoinkAnimFrameIx == 0)
-            index = (gCurrentPinballGame->globalAnimFrameCounter % 30) / 15;
+            index = ToggleEvery(15,gCurrentPinballGame->globalAnimFrameCounter);
         else
             index = gSpoinkAnimFrameset[gCurrentPinballGame->spoinkAnimFrameIx][0];
 

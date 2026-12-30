@@ -308,7 +308,7 @@ void DrawSapphireShopGuards(void)
     }
 
     if (gCurrentPinballGame->shopShockWallAnimState < SHOCK_WALL_ANIM_STATE_NONE)
-        index = gCurrentPinballGame->shopShockWallAnimState * 3 + (gCurrentPinballGame->globalAnimFrameCounter % 30) / 10;
+        index = gCurrentPinballGame->shopShockWallAnimState * 3 + CyclePhase(3,10,gCurrentPinballGame->globalAnimFrameCounter);
     else
         index = 9;
 
@@ -321,11 +321,11 @@ void DrawSapphireShopGuards(void)
 void CalculateRubyBumperBounce(void)
 {
     gCurrentPinballGame->rubyBumperLogicPosition[0].x = 920;
-    gCurrentPinballGame->rubyBumperLogicPosition[0].y = (133 - (gCurrentPinballGame->globalAnimFrameCounter % 60) / 30) * 10;
+    gCurrentPinballGame->rubyBumperLogicPosition[0].y = 10 * (133 - ToggleEvery(30,gCurrentPinballGame->globalAnimFrameCounter));
     gCurrentPinballGame->rubyBumperLogicPosition[1].x = 1260;
-    gCurrentPinballGame->rubyBumperLogicPosition[1].y = (131 - ((gCurrentPinballGame->globalAnimFrameCounter + 10) % 60) / 30) * 10;
+    gCurrentPinballGame->rubyBumperLogicPosition[1].y = 10 * (131 - ToggleEvery(30,gCurrentPinballGame->globalAnimFrameCounter + 10));
     gCurrentPinballGame->rubyBumperLogicPosition[2].x = 1080;
-    gCurrentPinballGame->rubyBumperLogicPosition[2].y = (161 - ((gCurrentPinballGame->globalAnimFrameCounter + 20) % 60) / 30) * 10;
+    gCurrentPinballGame->rubyBumperLogicPosition[2].y = 10 * (161 - ToggleEvery(30,gCurrentPinballGame->globalAnimFrameCounter + 20));
 }
 
 void HandleSapphireBumperHit(void)
@@ -403,7 +403,7 @@ void HandleSapphireBumperHit(void)
             }
             else
             {
-                index = ((gCurrentPinballGame->globalAnimFrameCounter + (i * 10)) % 30) / 15;
+                index = ToggleEvery(15,(gCurrentPinballGame->globalAnimFrameCounter + (i * 10)));
             }
 
             DmaCopy16(3, &gShroomishBumperHit_Gfx[index], OBJ_VRAM_ADDR_SHROOMISH_BUMPER_TILES + i * SIZE_OF_SHROOMISH_BUMPER_TILES, SIZE_OF_SHROOMISH_BUMPER_TILES);

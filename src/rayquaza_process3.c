@@ -1997,7 +1997,7 @@ void UpdateRayquazaIntroSequence(void)
                 if (gCurrentPinballGame->introFrameCounter >= 195 && gCurrentPinballGame->introFrameCounter < 205)
                     var0 = gRayquazaCloudScrollPositions[(gCurrentPinballGame->introFrameCounter - 195) / 2];
                 else
-                    var0 = (gCurrentPinballGame->introFrameCounter % 4) / 2;
+                    var0 = ToggleEvery(2,gCurrentPinballGame->introFrameCounter);
 
                 group->baseX = gCurrentPinballGame->orbCollisionPosition.x / 10;
                 group->baseY = gCurrentPinballGame->orbCollisionPosition.y / 10;
@@ -2095,7 +2095,7 @@ void UpdateRayquazaIntroSequence(void)
             if (gCurrentPinballGame->introFrameCounter >= 190 && gCurrentPinballGame->introFrameCounter < 200)
                 var0 = gRayquazaCloudScrollPositions[(gCurrentPinballGame->introFrameCounter - 190) / 2];
             else
-                var0 = (gCurrentPinballGame->introFrameCounter % 4) / 2;
+                var0 = ToggleEvery(2,gCurrentPinballGame->introFrameCounter);
 
             group->baseX = gCurrentPinballGame->orbCollisionPosition.x / 10;
             group->baseY = gCurrentPinballGame->orbCollisionPosition.y / 10;

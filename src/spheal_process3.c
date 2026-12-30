@@ -767,21 +767,21 @@ void UpdateSphealEntityLogic(void)
                     }
                 }
 
-                gCurrentPinballGame->sphealFramesetIndex[i] = ((gCurrentPinballGame->sphealAnimTimer[i] % 32) / 4) + 30;
+                gCurrentPinballGame->sphealFramesetIndex[i] = CyclePhase(8,4,gCurrentPinballGame->sphealAnimTimer[i]) + 30;
                 gCurrentPinballGame->sphealAnimTimer[i]++;
                 gCurrentPinballGame->sphealEntityCollisionType[i] = SPHEAL_COLLISION_TYPE_INACTIVE;
                 break;
             case SPHEAL_ENTITY_STATE_AWAIT_BOUNCE:
                 gCurrentPinballGame->sphealPositionQ8[i].x += gCurrentPinballGame->sphealVelocity[i].x;
                 gCurrentPinballGame->sphealPositionQ8[i].y += gCurrentPinballGame->sphealVelocity[i].y;
-                gCurrentPinballGame->sphealFramesetIndex[i] = ((gCurrentPinballGame->sphealAnimTimer[i] % 32) / 4) + 30;
+                gCurrentPinballGame->sphealFramesetIndex[i] = CyclePhase(8,4,gCurrentPinballGame->sphealAnimTimer[i]) + 30;
                 gCurrentPinballGame->sphealAnimTimer[i]++;
                 gCurrentPinballGame->sphealEntityCollisionType[i] = SPHEAL_COLLISION_TYPE_INACTIVE;
                 break;
             case SPHEAL_ENTITY_STATE_BOUNCING:
                 gCurrentPinballGame->sphealPositionQ8[i].x += gCurrentPinballGame->sphealVelocity[i].x;
                 gCurrentPinballGame->sphealPositionQ8[i].y += gCurrentPinballGame->sphealVelocity[i].y;
-                gCurrentPinballGame->sphealFramesetIndex[i] = ((gCurrentPinballGame->sphealAnimTimer[i] % 32) / 8) + 26;
+                gCurrentPinballGame->sphealFramesetIndex[i] = CyclePhase(4,8,gCurrentPinballGame->sphealAnimTimer[i]) + 26;
                 gCurrentPinballGame->sphealAnimTimer[i]++;
                 gCurrentPinballGame->sphealEntityCollisionType[i] = SPHEAL_COLLISION_TYPE_INACTIVE;
                 break;
@@ -1474,7 +1474,7 @@ void AnimateSphealBackground(void)
     s16 i;
     s16 var0;
 
-    var0 = gWaterTilePaletteCycle[(gMain.systemFrameCount % 96) / 24];
+    var0 = gWaterTilePaletteCycle[CyclePhase(4,24,gMain.systemFrameCount)];
     for (i = TILEMAP_U16_OUTPUT_ADDR_IX(8,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(32,0); i++)
         gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64,i)] = gSphealWaterBackgroundTilemap[i] + var0 * 4;
 

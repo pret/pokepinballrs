@@ -385,7 +385,7 @@ void UpdateEvolutionItemAnimation(void)
     int squaredDistance;
     s16 index;
 
-    index = (gMain.systemFrameCount % 75) / 3;
+    index = CyclePhase(25,3,gMain.systemFrameCount);
     group = gMain.fieldSpriteGroups[FIELD_SG_EVO_ITEM];
     if (gCurrentPinballGame->evoItemAppearTimer)
     {

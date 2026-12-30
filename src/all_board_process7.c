@@ -341,7 +341,7 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
 
             if (gCurrentPinballGame->ballRespawnTimer > 149)
             {
-                r5 = ((gCurrentPinballGame->ballRespawnTimer - 150) % 66) / 6;
+                r5 = CyclePhase(11,6,(gCurrentPinballGame->ballRespawnTimer - 150));
                 DmaCopy16(3, &gBallSpawnGlowTiles_Type1[r5], OBJ_VRAM_ADDR_FX_BALL_SPAWN_TILES_BONUS_BOARD, SIZE_OF_VRAM_FX_BALL_SPAWN_TILES);
                 primaryBall->spinSpeed -= 40;
             }
@@ -384,7 +384,7 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
 
             if (gCurrentPinballGame->ballRespawnTimer > 4)
             {
-                r5 = ((gCurrentPinballGame->ballRespawnTimer - 5) % 63 / 7);
+                r5 = CyclePhase(9,7,(gCurrentPinballGame->ballRespawnTimer - 5));
                 DmaCopy16(3, &gBallSpawnGlowTiles_Type2[r5], OBJ_VRAM_ADDR_FX_BALL_SPAWN_TILES_BONUS_BOARD, SIZE_OF_VRAM_FX_BALL_SPAWN_TILES);
                 primaryBall->spinSpeed -= 20;
             }

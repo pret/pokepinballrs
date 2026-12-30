@@ -687,7 +687,7 @@ void IdleGameFrameUpdate(void)
     UpdateScrollingBackgroundTiles();
 
     //Tilemap update for the blinking 'Press Start' data
-    if ((gMain.systemFrameCount % 32) / 16 > 0)
+    if (ToggleEvery(16,gMain.systemFrameCount))
     {
         for (i = 0; i < 10; i++)
             gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(26,(10+i))] = 0xC156 + i;
@@ -831,7 +831,7 @@ void IdleBonusFieldFrameUpdate(void)
         CurrentBoardProcPairs[PER_FRAME_PROCESS_HUD_UPDATE].updateFunc();
     }
 
-    if ((gMain.systemFrameCount % 32) / 16 > 0)
+    if (ToggleEvery(16,gMain.systemFrameCount))
     {
         for (i = 0; i < 9; i++)
             gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(25,(11 + i))] = 0xC156 + i;

@@ -55,7 +55,7 @@ s16 Cos(u16 arg0);
   ex: CyclePhase(4, 8, gCurrentPinballGame->shopAnimTimer)
   Cycles from 0-3, changing every 8 ticks of the shop timer. 32 tick loop total
 */
-#define CyclePhase(phaseCount, phaseDuration, counter) ((counter % (phaseCount * phaseDuration)) / phaseDuration)
+#define CyclePhase(phaseCount, phaseDuration, counter) (((counter) % (phaseCount * phaseDuration)) / phaseDuration)
 
 // Alternates 0/1, repeating every *duration* ticks.
 #define ToggleEvery(duration, counter) CyclePhase(2, duration, counter)
