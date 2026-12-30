@@ -118,7 +118,7 @@ void AnimateOneUpSprite(void)
 
         if (gCurrentPinballGame->oneUpAnimTimer < 58)
         {
-            index = gCurrentPinballGame->numLives - 1 + (((gCurrentPinballGame->oneUpAnimTimer % 16) / 8) * 9);
+            index = gCurrentPinballGame->numLives - 1 + (ToggleEvery(8,gCurrentPinballGame->oneUpAnimTimer) * 9);
             DmaCopy16(3, gLifeCountDigit_Gfx[index], OBJ_VRAM_ADDR_FX_ONE_UP_LIFE_DIGIT_TILES, SIZE_OF_VRAM_FX_ONE_UP_LIFE_DITIT_TILES);
             oamSimple = &group->oam[2];
             gOamBuffer[oamSimple->oamId].x = oamSimple->xOffset + 216;
@@ -592,7 +592,7 @@ void RunEvolutionCutscene(void)
             if (segmentTimer > 0)
             {
                 xOffsets[0] = 0;
-                index = (segmentTimer % 70) / 7;
+                index = CyclePhase(10,7,segmentTimer);
             }
             else
             {
@@ -742,8 +742,8 @@ void RunTravelPaintEventCutscene(void)
             gCurrentPinballGame->travelPainterPosY = MulSin(600, angle) - 629;
             gCurrentPinballGame->travelPainterVelX = -17;
             gCurrentPinballGame->travelPainterVelY = -30;
-            index = (gCurrentPinballGame->stageTimer % 4) / 2;
-            if (gCurrentPinballGame->stageTimer % 10 == 0)
+            index = ToggleEvery(2,gCurrentPinballGame->stageTimer);
+            if (TriggerEvery(10,gCurrentPinballGame->stageTimer))
                 m4aSongNumStart(SE_TRAVEL_PAINTER_FLIGHT);
         }
         else if (gCurrentPinballGame->stageTimer < 90)
@@ -751,12 +751,12 @@ void RunTravelPaintEventCutscene(void)
             segmentTimer = gCurrentPinballGame->stageTimer - 60;
             if (segmentTimer < 12)
             {
-                index = (segmentTimer % 12) / 2 + 2;
+                index = CyclePhase(6,2,segmentTimer) + 2;
             }
             else
             {
                 segmentTimer -= 12;
-                index = (segmentTimer % 18) / 3 + 2;
+                index = CyclePhase(6,3,segmentTimer) + 2;
             }
 
             gCurrentPinballGame->travelPainterVelY += 2;
@@ -804,7 +804,7 @@ void RunTravelPaintEventCutscene(void)
             if (segmentTimer < 24)
             {
                 gCurrentPinballGame->travelPainterPosX = segmentTimer * -14;
-                index = (segmentTimer % 24) / 4 + 2;
+                index = CyclePhase(6,4,segmentTimer) + 2;
             }
             else if (segmentTimer < 30)
             {
@@ -815,7 +815,7 @@ void RunTravelPaintEventCutscene(void)
             else if (segmentTimer < 42)
             {
                 segmentTimer -= 30;
-                index = (segmentTimer % 12) / 6 + 13;
+                index = ToggleEvery(6,segmentTimer) + 13;
             }
             else
             {
@@ -824,11 +824,11 @@ void RunTravelPaintEventCutscene(void)
         }
         else if (gCurrentPinballGame->stageTimer < 490)
         {
-                index = (gCurrentPinballGame->stageTimer % 4) / 2;
+                index = ToggleEvery(2,gCurrentPinballGame->stageTimer);
                 gCurrentPinballGame->travelPainterVelY--;
                 gCurrentPinballGame->travelPainterPosX += gCurrentPinballGame->travelPainterVelX;
                 gCurrentPinballGame->travelPainterPosY += gCurrentPinballGame->travelPainterVelY;
-                if (gCurrentPinballGame->stageTimer % 10 == 0)
+                if (TriggerEvery(10,gCurrentPinballGame->stageTimer))
                     m4aSongNumStart(SE_TRAVEL_PAINTER_FLIGHT);
         }
 

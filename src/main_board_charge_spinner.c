@@ -31,8 +31,8 @@ void UpdatePikachuChargeCounter(void)
             gCurrentPinballGame->chargeIndicatorScaleY = 256;
         }
 
-        if (gCurrentPinballGame->pikaChargeProgress < PIKA_CHARGE_MAX 
-            && gCurrentPinballGame->pikaChargeProgress % 8 == 0)
+        if (gCurrentPinballGame->pikaChargeProgress < PIKA_CHARGE_MAX
+            && TriggerEvery(8,gCurrentPinballGame->pikaChargeProgress))
         {
             s8 offset = gCurrentPinballGame->pikaChargeProgress / 21;
             m4aSongNumStart(SE_PIKA_CHARGE_DO + offset);

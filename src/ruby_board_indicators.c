@@ -151,7 +151,7 @@ void AnimateRubyCatchLightBlink(void)
 
     if (gCurrentPinballGame->modeProgressBlinkTimer)
     {
-        gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot1] = MODE_PROGRESS_LAMP_BALL_LIT - (gCurrentPinballGame->modeProgressBlinkTimer % 36) / 18;
+        gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot1] = MODE_PROGRESS_LAMP_BALL_LIT - ToggleEvery(18, gCurrentPinballGame->modeProgressBlinkTimer);
         gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot2] = gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot1];
         gCurrentPinballGame->modeProgressBlinkTimer--;
     }
@@ -175,7 +175,7 @@ void AnimateRubyHoleIndicators(void)
     {
         if (gCurrentPinballGame->allHolesLitBlinkTimer)
         {
-            gCurrentPinballGame->holeIndicators[0] = (gCurrentPinballGame->allHolesLitBlinkTimer % 36) / 18;
+            gCurrentPinballGame->holeIndicators[0] = ToggleEvery(18, gCurrentPinballGame->allHolesLitBlinkTimer);
             gCurrentPinballGame->holeIndicators[1] = gCurrentPinballGame->holeIndicators[0];
             gCurrentPinballGame->holeIndicators[2] = gCurrentPinballGame->holeIndicators[0];
             gCurrentPinballGame->holeIndicators[3] = gCurrentPinballGame->holeIndicators[0];

@@ -47,6 +47,22 @@ s16 Cos(u16 arg0);
 // Multiply -value by sin(angle). (used in cases where compile optimization order matters)
 #define MulNegSinSpecial(value, angle) (-((Sin(angle)) * (value)) / TRIG_SCALE)
 
+/* Returns a 0 based phase, for cycles that shift on a regular cadence. (often a sprite change every X frames)
+  phaseCount: number of different phases.
+  phaseDuration: how frequently to change.
+  counter: underlying value for the alternation.
+
+  ex: CyclePhase(4, 8, gCurrentPinballGame->shopAnimTimer)
+  Cycles from 0-3, changing every 8 ticks of the shop timer. 32 tick loop total
+*/
+#define CyclePhase(phaseCount, phaseDuration, counter) ((counter % (phaseCount * phaseDuration)) / phaseDuration)
+
+// Alternates 0/1, repeating every *duration* ticks.
+#define ToggleEvery(duration, counter) CyclePhase(2, duration, counter)
+
+// Returns true, when the counter reaches a multiple of the duration.
+#define TriggerEvery(duration, counter) (counter % duration == 0)
+
 void DisableVBlankInterrupts(void);
 void MainLoopIter(void);
 void DefaultMainCallback(void);

@@ -1022,7 +1022,7 @@ void UpdateGroudonFieldEntities(void)
         }
         else if (gCurrentPinballGame->ballGrabTimer >= 6)
         {
-            varSL = (gCurrentPinballGame->ballGrabTimer % 15) / 5 + 1;
+            varSL = CyclePhase(3,5,gCurrentPinballGame->ballGrabTimer) + 1;
             if (gCurrentPinballGame->ballGrabShakeTimer > 0)
             {
                 if (gCurrentPinballGame->ballGrabShakeTimer == 7)
@@ -1107,7 +1107,7 @@ void UpdateGroudonFieldEntities(void)
             gCurrentPinballGame->projectileFlightTimer--;
             if (gCurrentPinballGame->projectileFlightTimer >= 10)
             {
-                varSL = (gCurrentPinballGame->projectileFlightTimer % 8) / 4 + gCurrentPinballGame->projectileDirection * 2;
+                varSL = ToggleEvery(4, gCurrentPinballGame->projectileFlightTimer) + gCurrentPinballGame->projectileDirection * 2;
                 if (squaredDistance <= 240
                     && !gCurrentPinballGame->ballRespawnState
                     && gCurrentPinballGame->ballGrabTimer < 600)

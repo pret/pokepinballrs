@@ -324,7 +324,7 @@ void RubyPond_EntityLogic(void)
             break;
         case WHISCASH_STATE_SITTING:
             // Alternates between frame 4 and 5
-            gCurrentPinballGame->whiscashFrameIx = (gCurrentPinballGame->whiscashStateTimer % 44) / 22 + 4;
+            gCurrentPinballGame->whiscashFrameIx = ToggleEvery(22,gCurrentPinballGame->whiscashStateTimer) + 4;
             gCurrentPinballGame->whiscashStateTimer++;
             break;
         case WHISCASH_STATE_ABSORB_ZONE_HIT:
@@ -491,10 +491,10 @@ void RubyPond_EntityLogic(void)
             if (gCurrentPinballGame->whiscashFrameIx == WHISCASH_FRAME_GONE_AFTER_HIT)
             {
                 gCurrentPinballGame->screenShakeX = gWhiscashShakeOffsets[gCurrentPinballGame->whiscashStateTimer % 8];
-                if (gCurrentPinballGame->whiscashStateTimer % 4 == 0)
+                if (TriggerEvery(4,gCurrentPinballGame->whiscashStateTimer))
                     MPlayStart(&gMPlayInfo_SE3, &se_whiscash_splashdown);
 
-                if (gCurrentPinballGame->whiscashStateTimer % 10 == 0)
+                if (TriggerEvery(10,gCurrentPinballGame->whiscashStateTimer))
                     PlayRumble(12);
             }
             break;
@@ -544,7 +544,7 @@ void RubyPond_EntityLogic(void)
 
             if (gCurrentPinballGame->pondBumperStates[0] == 10)
             {
-                if (gCurrentPinballGame->rubyPondChangeTimer % 8 == 0 && gCurrentPinballGame->rubyPondChangeTimer / 8 == 8)
+                if (TriggerEvery(8,gCurrentPinballGame->rubyPondChangeTimer) && gCurrentPinballGame->rubyPondChangeTimer / 8 == 8)
                 {
                     // Can't switch to Whiscash if in a catch/hatch/etc state, or if it hasn't yet hit a threshold
                     // of pond states first.

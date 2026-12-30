@@ -145,7 +145,7 @@ void UpdatePelipperPondEntity(void)
             gCurrentPinballGame->pelipperPosY = -200;
         }
 
-        index = (gCurrentPinballGame->pelipperFrameTimer % 26) / 2;
+        index = CyclePhase(13,2,gCurrentPinballGame->pelipperFrameTimer);
         frameId = gPelipperFlyAnimTable[index][0];
         gCurrentPinballGame->pelipperYBobOffset = gPelipperFlyAnimTable[index][1] * 10;
         gCurrentPinballGame->pelipperFlyVelX = -12;
@@ -212,7 +212,7 @@ void UpdatePelipperPondEntity(void)
         framesetIx = 9;
         break;
     case PELIPPER_STATE_SWOOP:
-        frameId = (gCurrentPinballGame->pelipperFrameTimer % 24) / 6 + 13;
+        frameId = CyclePhase(4,6,gCurrentPinballGame->pelipperFrameTimer) + 13;
         gCurrentPinballGame->pelipperYBobOffset = MulSin(240, gCurrentPinballGame->pelipperFrameTimer * 0x400);
         if (gCurrentPinballGame->pelipperFrameTimer == 0)
             m4aSongNumStart(SE_PELIPPER_SWOOSH);
@@ -284,7 +284,7 @@ void UpdatePelipperPondEntity(void)
         gCurrentPinballGame->pelipperFrameTimer++;
         break;
     case PELIPPER_STATE_FLY_IN_FROM_RIGHT:
-        index = (gCurrentPinballGame->pelipperFrameTimer % 26) / 2;
+        index = CyclePhase(13,2,gCurrentPinballGame->pelipperFrameTimer);
         frameId = gPelipperFlyAnimTable[index][0] + 4;
         gCurrentPinballGame->pelipperYBobOffset = gPelipperFlyAnimTable[index][1];
         gCurrentPinballGame->pelipperFlyVelX = -12;

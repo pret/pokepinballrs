@@ -169,7 +169,7 @@ void UpdateFrameProcess7_DrawBall_MainBoards(void)
                     oamData->y = gCurrentPinballGame->ballTrailPosition[2].y - gCurrentPinballGame->cameraBaseY + oam->yOffset;
                 else if (i == 1)
                 {
-                    if (gMain.systemFrameCount % 2 == 0)
+                    if (TriggerEvery(2,gMain.systemFrameCount))
                         oamData->y = gCurrentPinballGame->ballTrailPosition[4].y - gCurrentPinballGame->cameraBaseY + oam->yOffset;
                     else
                         oamData->y = 200;
@@ -461,7 +461,7 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
                     }
                     else if (i == 1)
                     {
-                        if ((gMain.systemFrameCount & i) == 0)
+                        if (TriggerEvery(2,gMain.systemFrameCount))
                         {
                             oamData->y = oam->yOffset
                                 + (gCurrentPinballGame->ballTrailPosition[4].y

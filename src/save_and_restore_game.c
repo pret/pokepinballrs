@@ -658,7 +658,7 @@ void RestoreRubyBoardTileGraphics(void)
         gCurrentPinballGame->cyndaquilFrame = 1;
 
     DmaCopy16(3, gRubyStageCyndaquil_Gfx[gCurrentPinballGame->cyndaquilFrame], OBJ_VRAM_ADDR_CYNDAQUIL_TILES, SIZE_OF_VRAM_CYNDAQUIL_TILES);
-    var0 = gEvoShopAnimFrames[gCurrentPinballGame->evolutionShopActive][(gCurrentPinballGame->shopAnimTimer % 42) / 6];
+    var0 = gEvoShopAnimFrames[gCurrentPinballGame->evolutionShopActive][CyclePhase(7,6,gCurrentPinballGame->shopAnimTimer)];
     DmaCopy16(3, gRubyBoardShop_Gfx[var0], OBJ_VRAM_ADDR_RUBY_MART_SIGN_TILES, SIZE_OF_VRAM_RUBY_MART_SIGN_TILES);
 }
 

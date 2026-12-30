@@ -58,7 +58,7 @@ void RegisterCaptureOrEvolution(s16 evolved)
 
         if (gCurrentPinballGame->currentSpecies == SPECIES_WURMPLE)
         {
-            if ((gMain.systemFrameCount & 1) == 0)
+            if ((gMain.systemFrameCount % 2) == 0)
             {
                 if (gMain_saveData.pokedexFlags[SPECIES_SILCOON] < SPECIES_DEX_CAUGHT)
                     gCurrentPinballGame->currentSpecies = SPECIES_SILCOON;
@@ -82,7 +82,7 @@ void RegisterCaptureOrEvolution(s16 evolved)
         }
         else if (gCurrentPinballGame->currentSpecies == SPECIES_CLAMPERL)
         {
-            if ((gMain.systemFrameCount & 1) == 0)
+            if ((gMain.systemFrameCount % 2) == 0)
             {
                 if (gMain_saveData.pokedexFlags[SPECIES_HUNTAIL] < SPECIES_DEX_CAUGHT)
                     gCurrentPinballGame->currentSpecies = SPECIES_HUNTAIL;

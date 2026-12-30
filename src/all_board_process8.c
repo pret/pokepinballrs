@@ -42,7 +42,7 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
             gCurrentPinballGame->scoreAddStepSize = SCORE_STEP_DEFAULT;
         }
 
-        if (gMain.systemFrameCount % 2 == 0)
+        if (TriggerEvery(2,gMain.systemFrameCount))
         {
             if (gCurrentPinballGame->scoreAdditionAccumulator)
             {
@@ -239,7 +239,7 @@ void ProcessEventTimer(void)
     }
     else if (gCurrentPinballGame->eventTimer <= TIMER_TEXT_YELLOW_UNDER_TIME)
     {
-        if ((gCurrentPinballGame->eventTimer % 22) / 11)
+        if (CyclePhase(2, 11, gCurrentPinballGame->eventTimer))
         {
             DmaCopy16(3, gTimer_Slow_Pal, BG_PLTT_SLOT(PAL_IX_HUD), PLTT_SLOT_SIZE);
         }

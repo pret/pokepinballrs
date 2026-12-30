@@ -1119,7 +1119,7 @@ void SphealBoard_PelipperDeliversBall(void)
     }
     else
     {
-        gCurrentPinballGame->deliveryAnimFrameIndex = (gCurrentPinballGame->pelipperFrameTimer % 24) / 6 + 13;
+        gCurrentPinballGame->deliveryAnimFrameIndex = CyclePhase(4,6,gCurrentPinballGame->pelipperFrameTimer) + 13;
         gCurrentPinballGame->pelipperYBobOffset = MulSin(240, gCurrentPinballGame->pelipperFrameTimer * 0x400);
         if (gCurrentPinballGame->pelipperFrameTimer == 0)
             m4aSongNumStart(SE_PELIPPER_SWOOSH);
@@ -1530,7 +1530,7 @@ void UpdateSphealResultsScreen(void)
     {
         if (gCurrentPinballGame->sphealKnockdownDisplayCount[0] != gCurrentPinballGame->sphealKnockdownCount[0])
         {
-            if ((gCurrentPinballGame->resultsAnimTimer % 3) == 0)
+            if (TriggerEvery(3,gCurrentPinballGame->resultsAnimTimer))
             {
                 gCurrentPinballGame->sphealKnockdownDisplayCount[0]++;
                 m4aSongNumStart(SE_BONUS_SCORE_TALLIED);
@@ -1546,7 +1546,7 @@ void UpdateSphealResultsScreen(void)
     {
         if (gCurrentPinballGame->sphealKnockdownDisplayCount[1] != gCurrentPinballGame->sphealKnockdownCount[1])
         {
-            if ((gCurrentPinballGame->resultsAnimTimer % 3) == 0)
+            if (TriggerEvery(3,gCurrentPinballGame->resultsAnimTimer))
             {
                 gCurrentPinballGame->sphealKnockdownDisplayCount[1]++;
                 m4aSongNumStart(SE_BONUS_SCORE_TALLIED);

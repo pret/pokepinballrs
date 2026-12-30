@@ -151,7 +151,7 @@ void GameOverAnimation(void)
     for (i = 0; i < 8; i++)
     {
         gGameOverLetterYOffsets[i] = (gGameOverLetterAmplitudes[i] * Cos(var0)) / 200;
-        if ((gMain.systemFrameCount & 1) == 0)
+        if (TriggerEvery(2,gMain.systemFrameCount))
         {
             gGameOverLetterAmplitudes[i]++;
             if (gGameOverLetterAmplitudes[i] >= 0)
@@ -973,7 +973,7 @@ void EndOfBallBonusSummary(void)
             if (gCurrentPinballGame->bonusCategoryScore != 0)
                 gCurrentPinballGame->bonusSummaryTimer = 100;
 
-            if ((gMain.systemFrameCount & 1) == 0)
+            if (TriggerEvery(2,gMain.systemFrameCount))
             {
                 if (gCurrentPinballGame->bonusCategoryScore >= BONUS_SCORE_TALLY_STEP)
                 {
@@ -1012,7 +1012,7 @@ void EndOfBallBonusSummary(void)
             if (gCurrentPinballGame->bonusTotalScoreLo || gCurrentPinballGame->bonusTotalScoreHi)
                 gCurrentPinballGame->bonusSummaryTimer = 100;
 
-            if ((gMain.systemFrameCount & 1) == 0)
+            if (TriggerEvery(2,gMain.systemFrameCount))
             {
                 if (gCurrentPinballGame->bonusTotalScoreLo >= BONUS_SCORE_TALLY_STEP)
                 {

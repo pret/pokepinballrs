@@ -1049,7 +1049,7 @@ void UpdateKecleonScopeVision(void)
     gMain.kecleonOverlayHeight = gCurrentPinballGame->kecleonFrameTimer * 16;
     var0 = gCurrentPinballGame->kecleonFrameTimer * 64;
     var1 = (20 - gCurrentPinballGame->kecleonFrameTimer * 2) * 32;
-    index = (gCurrentPinballGame->kecleonAnimTimer % 36) / 9;
+    index = CyclePhase(4,9,gCurrentPinballGame->kecleonAnimTimer);
     var3 = gKecleonOverlayTileAnimIndices[index];
     ptr = gKecleonOverlayTilemapPointers[index];
     for (j = 0; j < var0; j++)

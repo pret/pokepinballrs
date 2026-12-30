@@ -44,7 +44,7 @@ extern const struct Vector32 gSapphireEggWaypoints[];
 extern const u16 gAngleToDirectionTable[];
 extern const s16 gArrowBounceOffsets[];
 extern const s16 gTimerIndicatorFrames[];
-extern const u16 gPikaSaverFrameData[][2];
+extern const u16 gTotodileDeliveryFrameData[][2];
 extern const struct Vector16 gFlyingCreatureCameraOffsets[];
 extern const struct Vector16 gCyndaquilCavePositions[];
 extern const u16 gCyndaquilFrameIndices[];
@@ -445,7 +445,7 @@ void ProcessChargeIndicator(void)
             if (gCurrentPinballGame->chargeFillAnimTimer)
             {
                 gCurrentPinballGame->chargeFillAnimTimer--;
-                chargeLevelIx = ((gCurrentPinballGame->chargeFillAnimTimer % 20) / 10) + 12;
+                chargeLevelIx = ToggleEvery(10,gCurrentPinballGame->chargeFillAnimTimer) + 12;
                 if (gCurrentPinballGame->chargeFillAnimTimer < 41)
                 {
                     if (gCurrentPinballGame->chargeFillAnimTimer > 2)
@@ -534,7 +534,7 @@ void UpdateRubyEvolutionShopSignSprite(void)
     }
     else
     {
-        index = gEvoShopAnimFrames[gCurrentPinballGame->evolutionShopActive][(gCurrentPinballGame->shopAnimTimer % 42) / 6];
+        index = gEvoShopAnimFrames[gCurrentPinballGame->evolutionShopActive][CyclePhase(7,6,gCurrentPinballGame->shopAnimTimer)];
         if (gCurrentPinballGame->shopAnimTimer == 0)
         {
             group->active = TRUE;
@@ -545,7 +545,7 @@ void UpdateRubyEvolutionShopSignSprite(void)
             m4aSongNumStart(SE_RUBY_MART_SIGN_CHANGED);
         }
 
-        if (gCurrentPinballGame->shopAnimTimer % 6 == 0)
+        if (TriggerEvery(6,gCurrentPinballGame->shopAnimTimer))
         {
             DmaCopy16(3, gRubyBoardShop_Gfx[index], OBJ_VRAM_ADDR_RUBY_MART_SIGN_TILES, SIZE_OF_VRAM_RUBY_MART_SIGN_TILES);
         }
@@ -882,7 +882,7 @@ void AnimateTotodileEggDelivery(void)
 
     var0 = 0;
     group = &gMain.spriteGroups[SG_RUBY_TOTODILE_EGG_DELIVERY];
-    if (gPikaSaverFrameData[gCurrentPinballGame->totodileDeliveryFrame][1] > gCurrentPinballGame->totodileDeliveryTimer)
+    if (gTotodileDeliveryFrameData[gCurrentPinballGame->totodileDeliveryFrame][1] > gCurrentPinballGame->totodileDeliveryTimer)
     {
         gCurrentPinballGame->totodileDeliveryTimer++;
     }
@@ -923,7 +923,7 @@ void AnimateTotodileEggDelivery(void)
 
     group->baseX = gCurrentPinballGame->eggDeliveryX / 20 - gCurrentPinballGame->cameraXOffset;
     group->baseY = gCurrentPinballGame->eggDeliveryY / 20 - gCurrentPinballGame->cameraYOffset;
-    var0 = gPikaSaverFrameData[gCurrentPinballGame->totodileDeliveryFrame][0];
+    var0 = gTotodileDeliveryFrameData[gCurrentPinballGame->totodileDeliveryFrame][0];
     for (i = 0; i < 6; i++)
     {
         oamSimple = &group->oam[i];
@@ -960,13 +960,13 @@ void AnimateAerodactylEggDelivery(void)
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
     u16 *dst;
-    s16 var0;
+    s16 eggCycleIx;
 
-    var0 = (gCurrentPinballGame->eggDropTimer % 56) / 8;
+    eggCycleIx = CyclePhase(7,8,gCurrentPinballGame->eggDropTimer);
     group = &gMain.spriteGroups[SG_RUBY_AERODACTLY_EGG_DELIVERY];
     if (gCurrentPinballGame->eggDropTimer < 130)
     {
-        if (gCurrentPinballGame->eggDropTimer % 36U == 0)
+        if (TriggerEvery(36,gCurrentPinballGame->eggDropTimer))
             m4aSongNumStart(SE_AERODACTYL_EGG_FLIGHT);
 
         gCurrentPinballGame->eggDropTimer++;
@@ -977,8 +977,8 @@ void AnimateAerodactylEggDelivery(void)
 
         if (gCurrentPinballGame->eggDropTimer < 78)
         {
-            gCurrentPinballGame->portraitOffsetX = gCurrentPinballGame->eggDeliveryX / 20 - gFlyingCreatureCameraOffsets[var0].x;
-            gCurrentPinballGame->portraitOffsetY = gCurrentPinballGame->eggDeliveryY / 20 - gFlyingCreatureCameraOffsets[var0].y;
+            gCurrentPinballGame->portraitOffsetX = gCurrentPinballGame->eggDeliveryX / 20 - gFlyingCreatureCameraOffsets[eggCycleIx].x;
+            gCurrentPinballGame->portraitOffsetY = gCurrentPinballGame->eggDeliveryY / 20 - gFlyingCreatureCameraOffsets[eggCycleIx].y;
         }
         else
         {
@@ -1005,9 +1005,9 @@ void AnimateAerodactylEggDelivery(void)
     {
         oamSimple = &group->oam[i];
         dst = (u16 *)&gOamBuffer[oamSimple->oamId];
-        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[var0][i * 3 + 0];
-        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[var0][i * 3 + 1];
-        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[var0][i * 3 + 2];
+        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[eggCycleIx][i * 3 + 0];
+        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[eggCycleIx][i * 3 + 1];
+        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[eggCycleIx][i * 3 + 2];
 
         gOamBuffer[oamSimple->oamId].x += group->baseX;
         gOamBuffer[oamSimple->oamId].y += group->baseY;

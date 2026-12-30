@@ -307,7 +307,7 @@ void UpdateKickbackLogic(void)
             spriteGroup->baseX = (outlaneChuteIx * 177) - (gCurrentPinballGame->cameraXOffset - 16);
             if (gCurrentPinballGame->kickbackOccupied[outlaneChuteIx])
             {
-                if ((gMain.fieldFrameCount % 5) == 0)
+                if (TriggerEvery(5,gMain.fieldFrameCount))
                 {
                     DmaCopy16(3, gPikachuSaverTilesGfx[gCurrentPinballGame->pikaSaverTileIndex[outlaneChuteIx]], OBJ_VRAM_ADDR_PIKA_MON_AT_LEFT_SIDE_TILES + outlaneChuteIx * SIZE_OF_VRAM_PIKA_MON_TILES, SIZE_OF_VRAM_PIKA_MON_TILES);
                 }

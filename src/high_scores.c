@@ -270,7 +270,7 @@ void HighScore_ShowCompletionBanner(void)
         case 1:
             gCompletionBannerY--;
 
-            if(gHighScoreScreenState.flashDuration % 4 == 0)
+            if(TriggerEvery(4,gHighScoreScreenState.flashDuration))
             {
                 gCompletionBannerSpriteGroup++;
                 if(gCompletionBannerSpriteGroup > SG_HIGH_SCORE_COMPLETION_BANNER_LOOP_END)

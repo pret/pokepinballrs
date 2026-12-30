@@ -298,7 +298,7 @@ void UpdateKyogreEntityLogic(void)
         gCurrentPinballGame->kyogreWaveTimer = 0;
         break;
     case KYOGRE_ENTITY_STATE_ENTRY:
-        index = gKyogreRisingPaletteCycleIndices[(gCurrentPinballGame->kyogreWaveTimer % 280) / 14];
+        index = gKyogreRisingPaletteCycleIndices[CyclePhase(20,14,gCurrentPinballGame->kyogreWaveTimer)];
         DmaCopy16(3, gKyogreWaterAnimFrame_Pals[index], OBJ_PLTT_SLOT(PAL_IX_15), PLTT_SLOT_SIZE);
         gCurrentPinballGame->kyogreWaveTimer++;
         if (gKyogreAnimFramesetTable[gCurrentPinballGame->bossFramesetIndex][1] > gCurrentPinballGame->bossFrameTimer)
@@ -773,7 +773,7 @@ void RenderKyogreSprites(void)
         if (group->baseY >= 200)
             group->baseY = 200;
 
-        frameId = gKyogreSplashAnimIndices[(gCurrentPinballGame->shockwaveAnimTimer % 84) / 6];
+        frameId = gKyogreSplashAnimIndices[CyclePhase(14,6,gCurrentPinballGame->shockwaveAnimTimer)];
         DmaCopy16(3, gKyogreSurfacingFx_Gfx[frameId], OBJ_VRAM_ADDR_KYOGRE_SURFACE_FX_TILES, SIZE_OF_VRAM_KYOGRE_SURFACE_FX_TILES);
         for (i = 0; i < 2; i++)
         {
@@ -1139,7 +1139,7 @@ void UpdateKyogreFieldEntities(void)
                 if (gCurrentPinballGame->vortexAnimTimer[i] < 480)
                 {
                     gCurrentPinballGame->vortexAnimTimer[i]++;
-                    if (gCurrentPinballGame->vortexAnimTimer[i] % 9 == 0)
+                    if (TriggerEvery(9,gCurrentPinballGame->vortexAnimTimer[i]))
                         PlayRumble(12);
                 }
                 else
@@ -1354,7 +1354,7 @@ void AnimateKyogreBackground(void)
     if (gCurrentPinballGame->boardState == LEGENDARY_BOARD_STATE_INTRO
         && gCurrentPinballGame->stageTimer < 600)
     {
-        index = gKyogreIntroPaletteCycleIndices[(gCurrentPinballGame->stageTimer % 240) / 24];
+        index = gKyogreIntroPaletteCycleIndices[CyclePhase(10,24,gCurrentPinballGame->stageTimer)];
         DmaCopy16(3, gKyogreIntroIcePalette[index], OBJ_PLTT_SLOT(PAL_IX_10), 0x20);
         DmaCopy16(3, gKyogreIntroShorePalette[index], OBJ_PLTT_SLOT(PAL_IX_5), 0x20);
         var0 = 2;
@@ -1363,16 +1363,16 @@ void AnimateKyogreBackground(void)
     }
     else
     {
-        var0 = gKyogreBgTileVariantCycle[(gCurrentPinballGame->kyogreBgAnimTimer % 96) / 24];
+        var0 = gKyogreBgTileVariantCycle[CyclePhase(4,24,gCurrentPinballGame->kyogreBgAnimTimer)];
         gCurrentPinballGame->kyogreBgAnimTimer++;
     }
 
-    index = gWaterTilePaletteCycle[(gCurrentPinballGame->globalAnimFrameCounter % 96) / 24];
+    index = gWaterTilePaletteCycle[CyclePhase(4,24,gCurrentPinballGame->globalAnimFrameCounter)];
     for (i = 0; i < TILEMAP_U16_OUTPUT_ADDR_IX(32,0); i++)
         gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64, i)] = gKyogreWaterBackgroundTilemap[i] + index * 4;
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64, 0)], BG_VRAM_ADDR_KYOGRE_LAYER_3_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);
-    index = gKyogreWaterPaletteSegmentCycle[(gMain.systemFrameCount % 96) / 24];
+    index = gKyogreWaterPaletteSegmentCycle[CyclePhase(4,24,gMain.systemFrameCount)];
     DmaCopy16(3, gKyogreFadeInPaletteProgression[gCurrentPinballGame->bossLightFadeInCounter][index], BG_PLTT_SLOT(PAL_IX_3), PLTT_SLOT_SIZE);
 
     for (j = 0; j < 4; j++)
