@@ -346,7 +346,7 @@ void RunEvolutionCutscene(void)
                 for (j = 0; j <= segmentTimer; j++)
                 {
                     for (i = 1; i < 11; i++)
-                        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15),j)] = 0xC100;
+                        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15),j)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
                 }
 
                 DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
@@ -361,7 +361,7 @@ void RunEvolutionCutscene(void)
                 for (j = 0; j <= 30; j++)
                 {
                     for (i = 1; i < 11; i++)
-                        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15),j)] = 0xC100;
+                        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15),j)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
                 }
 
                 DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
@@ -615,7 +615,7 @@ void RunEvolutionCutscene(void)
         if (gCurrentPinballGame->stageTimer == 350)
         {
             for (i = TILEMAP_U16_OUTPUT_ADDR_IX(15,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i++)
-                gBG0TilemapBuffer[i] = 0x1FF;
+                gBG0TilemapBuffer[i] = TILEMAP_BLANK_TILE;
 
             DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
             if (gMain.selectedField == FIELD_SAPPHIRE)

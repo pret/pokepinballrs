@@ -10,6 +10,16 @@
 #include "constants/score.h"
 #include "constants/mem_layout/high_score.h"
 
+#define TOP_SCORE_DIGIT_TILE_TOP_BASE 746
+#define TOP_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE 810
+#define TOP_SCORE_DIGIT_TILE_BOTTOM_BASE (TOP_SCORE_DIGIT_TILE_TOP_BASE + 32)
+#define TOP_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE (TOP_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE + 32)
+
+#define HIGH_SCORE_DIGIT_TILE_TOP_BASE 874
+#define HIGH_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE 938
+#define HIGH_SCORE_DIGIT_TILE_BOTTOM_BASE (HIGH_SCORE_DIGIT_TILE_TOP_BASE + 32)
+#define HIGH_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE (HIGH_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE + 32)
+
 struct HighScoreScreenState
 {
     u32 newScoreHi;
@@ -1725,7 +1735,8 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(2,12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x90EA && gBG0TilemapBuffer[tilemapIxBase + i] != 0x912A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_TOP_BASE)
+                    && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1733,7 +1744,8 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(3,12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x910A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x914A)
+                if( gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_BOTTOM_BASE)
+                    && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1744,7 +1756,7 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 3), 12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x916A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91AA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1753,7 +1765,7 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 4), 12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x918A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91CA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1767,7 +1779,7 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(34,10);;
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x90EA && gBG0TilemapBuffer[tilemapIxBase + i] != 0x912A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1775,7 +1787,7 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(35,10);;
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x910A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x914A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1786,7 +1798,7 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 3), 10) + 32 * 0x20;
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x916A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91AA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1794,7 +1806,7 @@ void AnimateScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 4), 10) + 32 * 0x20;
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x918A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91CA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteAnimOffsets[palAnimPhase];
                 }
@@ -1814,7 +1826,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(2,12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x90EA && gBG0TilemapBuffer[tilemapIxBase + i] != 0x912A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1822,7 +1834,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(3,12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x910A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x914A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1833,7 +1845,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 3), 12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x916A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91AA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1841,7 +1853,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 4), 12);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x918A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91CA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1855,7 +1867,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(34,10);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x90EA && gBG0TilemapBuffer[tilemapIxBase + i] != 0x912A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1863,7 +1875,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX(35,10);
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x910A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x914A)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, TOP_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1874,7 +1886,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 3), 10) + 32 * 0x20;
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x916A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91AA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_TOP_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_TOP_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }
@@ -1883,7 +1895,7 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
             tilemapIxBase = TILEMAP_U16_OUTPUT_ADDR_IX((scoreRowIx*2 + 4), 10) + 32 * 0x20;
             for(i = 0; i < 15; i++)
             {
-                if(gBG0TilemapBuffer[tilemapIxBase + i] != 0x918A && gBG0TilemapBuffer[tilemapIxBase + i] != 0x91CA)
+                if(gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_TILE_BOTTOM_BASE) && gBG0TilemapBuffer[tilemapIxBase + i] != TILEMAP_BUFFER_VALUE(PAL_IX_9, HIGH_SCORE_DIGIT_WITH_COMMA_TILE_BOTTOM_BASE))
                 {
                     gBG0TilemapBuffer[tilemapIxBase + i] += gScorePaletteResetOffsets[palAnimPhase];
                 }

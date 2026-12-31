@@ -142,6 +142,7 @@ void UpdateFrameProcess7_DrawBall_MainBoards(void)
             oamData->y = oam->yOffset + spriteGroup->baseY;
     }
 
+    // Shift the remembered positions of the ball trail one index.
     for (i = 4; i > 0; i--)
     {
         gCurrentPinballGame->ballTrailPosition[i].x = gCurrentPinballGame->ballTrailPosition[(i - 1)].x;
@@ -346,7 +347,7 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
                 primaryBall->spinSpeed -= 40;
             }
 
-            if ((gMain.modeChangeFlags & ~MODE_CHANGE_EXPIRED_BONUS) == 0) 
+            if ((gMain.modeChangeFlags & ~MODE_CHANGE_EXPIRED_BONUS) == 0)
             {
                 gCurrentPinballGame->ballRespawnTimer++;
                 if (r5 >= 7 && r5 <= 10)

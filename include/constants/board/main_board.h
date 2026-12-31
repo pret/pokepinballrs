@@ -4,6 +4,7 @@
 #include "center_screen_states.h"
 #include "constants/anglemath.h"
 #include "constants/score.h"
+#include "constants/catch_mon.h"
 
 #define PIKA_CHARGE_STAGES 12
 #define PIKA_CHARGE_PER_STAGE 14

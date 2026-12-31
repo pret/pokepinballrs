@@ -745,7 +745,7 @@ struct PinballGame
     /*0x5A6*/ u16 captureSequenceFrame;
     /*0x5A8*/ s8 captureSequenceTimer;
     /*0x5A9*/ u8 captureFlashTimer;
-    /*0x5AA*/ u16 creatureHitCooldown;
+    /*0x5AA*/ u16 catchMonInvulnFrames;
     /*0x5AC*/ s32 trapSpinRadius;
     /*0x5B0*/ u16 trapAngleQ16;
     /*0x5B2*/ s8 ballInLowerHalf;

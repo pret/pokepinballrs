@@ -1626,7 +1626,7 @@ void InitEggMode(void)
     gCurrentPinballGame->waypointSubTimer = 0;
     gCurrentPinballGame->walkMonXVelocity = 0;
     gCurrentPinballGame->walkMonYVelocity = 0;
-    gCurrentPinballGame->creatureHitCooldown = 0;
+    gCurrentPinballGame->catchMonInvulnFrames = 0;
     gCurrentPinballGame->captureFlashTimer = 0;
 }
 
@@ -1908,9 +1908,9 @@ void UpdateEggMode(void)
             gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
         }
 
-        if (gCurrentPinballGame->creatureHitCooldown)
+        if (gCurrentPinballGame->catchMonInvulnFrames)
         {
-            gCurrentPinballGame->creatureHitCooldown--;
+            gCurrentPinballGame->catchMonInvulnFrames--;
         }
         else
         {
@@ -1922,7 +1922,7 @@ void UpdateEggMode(void)
             if (squaredDistance < 82)
             {
                 gCurrentPinballGame->creatureHitCount++;
-                gCurrentPinballGame->creatureHitCooldown = 4;
+                gCurrentPinballGame->catchMonInvulnFrames = CATCH_MON_INVULN_FRAMES;
                 gCurrentPinballGame->captureFlashTimer = 20;
                 if (gCurrentPinballGame->creatureHitCount > 1)
                     gCurrentPinballGame->boardSubState = EGG_HATCH_SUBSTATE_SETUP_CATCH_ANIMATION;

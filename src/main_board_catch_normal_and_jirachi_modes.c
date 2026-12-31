@@ -74,7 +74,7 @@ void InitCatchEmMode(void)
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + CATCH_MODE_TIME;
     gCurrentPinballGame->timerBonus = 0;
     gCurrentPinballGame->creatureHitCount = 0;
-    gCurrentPinballGame->creatureHitCooldown = 0;
+    gCurrentPinballGame->catchMonInvulnFrames = 0;
     gCurrentPinballGame->captureFlashTimer = 0;
     gCurrentPinballGame->catchTilesBoardAcknowledged = 0;
     gCurrentPinballGame->catchSequentialTilesRevealed = 0;
@@ -276,8 +276,8 @@ void UpdateCatchEmMode(void)
             gCurrentPinballGame->stageTimer++;
         }
         DrawCatchMonBoardSprite();
-        if (gCurrentPinballGame->creatureHitCooldown)
-            gCurrentPinballGame->creatureHitCooldown--;
+        if (gCurrentPinballGame->catchMonInvulnFrames)
+            gCurrentPinballGame->catchMonInvulnFrames--;
         break;
     case CATCH_EM_SUBSTATE_END_CATCH_HIT_PHASE:
         CleanupCatchMonBoardSprite();
@@ -316,7 +316,7 @@ void InitJirachiBonus(void)
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + JIRACHI_MODE_TIME;
     gCurrentPinballGame->timerBonus = 0;
     gCurrentPinballGame->creatureHitCount = 0;
-    gCurrentPinballGame->creatureHitCooldown = 0;
+    gCurrentPinballGame->catchMonInvulnFrames = 0;
     gCurrentPinballGame->captureFlashTimer = 0;
     gCurrentPinballGame->jirachiWaypointTimer = 0;
     gCurrentPinballGame->jirachiLogicX = 900;
@@ -518,8 +518,8 @@ void UpdateJirachiBonus(void)
 
         gCurrentPinballGame->stageTimer++;
         DrawJirachiSprites();
-        if (gCurrentPinballGame->creatureHitCooldown)
-            gCurrentPinballGame->creatureHitCooldown--;
+        if (gCurrentPinballGame->catchMonInvulnFrames)
+            gCurrentPinballGame->catchMonInvulnFrames--;
 
         if (gCurrentPinballGame->eventTimerType
             && gCurrentPinballGame->eventTimer < 2
@@ -540,8 +540,8 @@ void UpdateJirachiBonus(void)
             gCurrentPinballGame->boardSubState = JIRACHI_CATCH_SUBSTATE_BOARD_STATE_CLEANUP;
 
         DrawJirachiSprites();
-        if (gCurrentPinballGame->creatureHitCooldown)
-            gCurrentPinballGame->creatureHitCooldown--;
+        if (gCurrentPinballGame->catchMonInvulnFrames)
+            gCurrentPinballGame->catchMonInvulnFrames--;
         break;
     case JIRACHI_CATCH_SUBSTATE_BOARD_STATE_CLEANUP:
         DrawJirachiSprites();

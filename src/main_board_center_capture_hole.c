@@ -1154,7 +1154,7 @@ void RunMonCaptureSequence(void)
             {
                 for (i = 1; i <= 10; i++)
                 {
-                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = 0xC100;
+                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
                 }
             }
 
@@ -1169,7 +1169,7 @@ void RunMonCaptureSequence(void)
             {
                 for (i = 1; i <= 10; i++)
                 {
-                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = 511;
+                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = TILEMAP_BLANK_TILE;
                 }
             }
 

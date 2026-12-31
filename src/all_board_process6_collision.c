@@ -6,6 +6,7 @@
 #include "constants/board/main_board.h"
 #include "constants/collision.h"
 
+
 // Rom_1 data
 extern const u8 gCatchTargetCollisionBitmap[];
 
@@ -781,10 +782,10 @@ u16 CheckCatchTargetCollision(struct Vector16 *ballPosition, u16 *collisionAngle
 {
     struct Vector16 vec1;
     u16 x, y;
-    u16 res;
+    u16 hasCollisionImpact;
     u16 var0;
 
-    res = FALSE;
+    hasCollisionImpact = FALSE;
     if (gCurrentPinballGame->captureState != MON_CAPTURE_SPECIAL_STATE_CAPTURE_CUTSCENE)
     {
         vec1.x = ballPosition->x / 2 - gCurrentPinballGame->jirachiCenterX;
@@ -809,10 +810,10 @@ u16 CheckCatchTargetCollision(struct Vector16 *ballPosition, u16 *collisionAngle
                 // Only difference between these two branches is the played sound
                 if (gCurrentPinballGame->currentSpecies == SPECIES_JIRACHI)
                 {
-                    if (gCurrentPinballGame->creatureHitCooldown == 0)
+                    if (gCurrentPinballGame->catchMonInvulnFrames == 0)
                     {
                         gCurrentPinballGame->creatureHitCount++;
-                        if (gCurrentPinballGame->creatureHitCount == 3)
+                        if (gCurrentPinballGame->creatureHitCount == HITS_NEEDED_TO_CATCH_MON)
                         {
                             gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->creatureHitCount - 1] = MODE_PROGRESS_LAMP_CATCH_LIT;
                             gCurrentPinballGame->captureState = MON_CAPTURE_SPECIAL_STATE_CAPTURE_CUTSCENE;
@@ -826,19 +827,19 @@ u16 CheckCatchTargetCollision(struct Vector16 *ballPosition, u16 *collisionAngle
                             gCurrentPinballGame->scoreAddedInFrame = SCORE_JIRACHI_CATCH_HIT;
                         }
 
-                        gCurrentPinballGame->creatureHitCooldown = 4;
+                        gCurrentPinballGame->catchMonInvulnFrames = CATCH_MON_INVULN_FRAMES;
                     }
 
-                    res = TRUE;
+                    hasCollisionImpact = TRUE;
                     m4aSongNumStart(SE_JIRACHI_HIT);
                     PlayRumble(7);
                 }
                 else
                 {
-                    if (gCurrentPinballGame->creatureHitCooldown == 0)
+                    if (gCurrentPinballGame->catchMonInvulnFrames == 0)
                     {
                         gCurrentPinballGame->creatureHitCount++;
-                        if (gCurrentPinballGame->creatureHitCount == 3)
+                        if (gCurrentPinballGame->creatureHitCount == HITS_NEEDED_TO_CATCH_MON)
                         {
                             gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->creatureHitCount - 1] = MODE_PROGRESS_LAMP_CATCH_LIT;
                             gCurrentPinballGame->captureState = MON_CAPTURE_SPECIAL_STATE_CAPTURE_CUTSCENE;
@@ -852,10 +853,10 @@ u16 CheckCatchTargetCollision(struct Vector16 *ballPosition, u16 *collisionAngle
                             gCurrentPinballGame->scoreAddedInFrame = SCORE_CATCH_HIT;
                         }
 
-                        gCurrentPinballGame->creatureHitCooldown = 4;
+                        gCurrentPinballGame->catchMonInvulnFrames = CATCH_MON_INVULN_FRAMES;
                     }
 
-                    res = TRUE;
+                    hasCollisionImpact = TRUE;
                     m4aSongNumStart(SE_POKEMON_CATCH_HIT);
                     PlayRumble(7);
                 }
@@ -863,7 +864,7 @@ u16 CheckCatchTargetCollision(struct Vector16 *ballPosition, u16 *collisionAngle
         }
     }
 
-    return res;
+    return hasCollisionImpact;
 }
 
 void ProcessBonusTrapPhysics(void)
@@ -965,9 +966,9 @@ u16 LookupFlipperCollisionMap(struct Vector16 relPos, s16 flipperPassIx, u16 *co
 void ComputeFlipperLaunchVelocity(s32 flipperRelativeBallDistance, s16 flipperIx, struct Vector16* collisionVelocity, u16 flipperCollisionAngle)
 {
     u16 angle;
-    
+
     angle = gCurrentPinballGame->flipper[flipperIx].collisionMapFrame;
-    
+
     if (gCurrentPinballGame->flipper[flipperIx].ballSide > 0)
     {
         if (!gCurrentPinballGame->flipperLaunchPending)

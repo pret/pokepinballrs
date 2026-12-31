@@ -8,6 +8,8 @@
 #define TIMER_TEXT_YELLOW_UNDER_TIME TICKS_FOR_TIME(0,30)
 #define TIMER_TEXT_RED_UNDER_TIME TICKS_FOR_TIME(0,15)
 
+#define HUD_BASE_TILE 864
+
 // Rom_1 data
 extern const Palette gTimer_Default_Pal;
 
@@ -28,6 +30,8 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
 
     const int DIGIT_TILE_BASE_IX = 5;
     const u8 DIGIT_TILE_WITH_COMMA_OFFSET = 14 + DIGIT_TILE_BASE_IX;
+
+    #define TILEMAP_BUFFER_DIGIT_TILE(tileIx) TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_BASE_TILE + (tileIx + DIGIT_TILE_BASE_IX) * 2)
 
     ProcessEventTimer();
     gCurrentPinballGame->scoreAdditionAccumulator += (gCurrentPinballGame->ballUpgradeType + 1) * gCurrentPinballGame->scoreAddedInFrame;
@@ -104,14 +108,14 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
     for (i = 0; i < 5; i++)
     {
         if (displayDigit[i] == DIGIT_TILE_BASE_IX || displayDigit[i] == DIGIT_TILE_WITH_COMMA_OFFSET)
-            displayDigit[i] = 30;
+            displayDigit[i] = 30; // blank tile
         else
             break;
     }
     for (j = i; j < 12; j++)
     {
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,1) + (j - i)] = displayDigit[j] * 2 - 0x3EA0 +0;
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,1) + (j - i)] = displayDigit[j] * 2 - 0x3EA0 +1;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,1) + (j - i)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_BASE_TILE + displayDigit[j] * 2);
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,1) + (j - i)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_BASE_TILE + displayDigit[j] * 2 + 1);
     }
 
     if (gCurrentPinballGame->caughtMonCount > MAX_CAUGHT_MON_TRACKED)
@@ -120,44 +124,43 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
     displayDigit[2] = LEAD_DIGIT_100S(gCurrentPinballGame->caughtMonCount);
     displayDigit[1] = DIGIT_10S(gCurrentPinballGame->caughtMonCount);
     displayDigit[0] = DIGIT_1S(gCurrentPinballGame->caughtMonCount);
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,17)] = 0xC17E;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,17)] = 0xC17F;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,18)] = (displayDigit[2] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,18)] = (displayDigit[2] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,19)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,19)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,20)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,20)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,17)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 894);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,17)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 895);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,18)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[2]);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,18)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[2]) +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,19)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[1]);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,19)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[1]) +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,20)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[0]);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,20)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[0]) +1;
 
     if (gCurrentPinballGame->coins > MAX_COINS)
         gCurrentPinballGame->coins = MAX_COINS;
     displayDigit[1] = LEAD_DIGIT_10S(gCurrentPinballGame->coins);
     displayDigit[0] = DIGIT_1S(gCurrentPinballGame->coins);
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,22)] = 0xC19C;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,22)] = 0xC19D;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,23)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,23)] = (displayDigit[1] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,24)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,24)] = (displayDigit[0] + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,22)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 924);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,22)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 925);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,23)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[1]);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,23)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[1]) +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,24)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[0]);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,24)] = TILEMAP_BUFFER_DIGIT_TILE(displayDigit[0]) +1;
 
     if (gCurrentPinballGame->numLives > MAX_LIVES)
         gCurrentPinballGame->numLives = MAX_LIVES;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,26)] = 0xC180;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,26)] = 0xC181;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,27)] = (gCurrentPinballGame->numLives + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +0;
-    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,27)] = (gCurrentPinballGame->numLives + DIGIT_TILE_BASE_IX) * 2 - 0x3EA0 +1;
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,26)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 896);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,26)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 897);
+    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,27)] = TILEMAP_BUFFER_DIGIT_TILE(gCurrentPinballGame->numLives);gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,27)] = TILEMAP_BUFFER_DIGIT_TILE(gCurrentPinballGame->numLives) +1;
 
     if (gCurrentPinballGame->chargeFillStage == PIKA_CHARGE_STAGE_FULL_REPORTED)
     {
         if (gCurrentPinballGame->fullChargeIndicatorBlinkTimer & 0x8)
         {
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,29)] = 0xC19A;
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,29)] = 0xC19B;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,29)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 922);
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,29)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 923);
         }
         else
         {
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,29)] = 0xC182;
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,29)] = 0xC183;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,29)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 898);
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,29)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 899);
         }
 
         if (gCurrentPinballGame->fullChargeIndicatorBlinkTimer)
@@ -165,8 +168,8 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
     }
     else
     {
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,29)] = 0xC19E;
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,29)] = 0xC19F;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,29)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 926);
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(63,29)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 927);
     }
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(62,0)], BG_VRAM_ADDR_HUD_TILEMAP_DATA, SIZE_OF_VRAM_HUD_TILEMAP_DATA);
@@ -198,8 +201,8 @@ void ProcessEventTimer(void)
     {
         for (i = 0; i < 4; i++)
         {
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = 0x1FF;
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = 0x1FF;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = TILEMAP_BLANK_TILE;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = TILEMAP_BLANK_TILE;
         }
 
         DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,0)], BG_VRAM_ADDR_TIMER_TILEMAP_DATA, SIZE_OF_VRAM_TIMER_TILEMAP_DATA);
@@ -216,8 +219,8 @@ void ProcessEventTimer(void)
         {
             for (i = 0; i < 4; i++)
             {
-                gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = timerDisplayChar[i] * 2 - 0x3EC0 + 0;
-                gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = timerDisplayChar[i] * 2 - 0x3EC0 + 1;
+                gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 832 + timerDisplayChar[i] * 2);
+                gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 832 + timerDisplayChar[i] * 2 + 1);
             }
         }
         DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,0)],BG_VRAM_ADDR_TIMER_TILEMAP_DATA, SIZE_OF_VRAM_TIMER_TILEMAP_DATA);
@@ -258,8 +261,8 @@ void ResetEventState(void)
     gCurrentPinballGame->eventTimer = 0;
     for (i = 0; i < 4; i++)
     {
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = 0x1FF;
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = 0x1FF;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = TILEMAP_BLANK_TILE;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = TILEMAP_BLANK_TILE;
     }
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,0)], BG_VRAM_ADDR_TIMER_TILEMAP_DATA, SIZE_OF_VRAM_TIMER_TILEMAP_DATA);

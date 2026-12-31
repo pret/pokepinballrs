@@ -10,6 +10,8 @@
 #define DEFAULT_STARTING_LIVES 2
 #define DEFAULT_STARTING_COINS 10
 
+#define HUD_PRESS_START_BASE_TILE 854
+
 EWRAM_DATA u32 gReplayFrameCounter;
 
 typedef void (*VoidFunc)(void);
@@ -690,12 +692,12 @@ void IdleGameFrameUpdate(void)
     if (ToggleEvery(16,gMain.systemFrameCount))
     {
         for (i = 0; i < 10; i++)
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(26,(10+i))] = 0xC156 + i;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(26,(10+i))] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_PRESS_START_BASE_TILE + i);
     }
     else
     {
         for (i = 0; i < 10; i++)
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(26,(10+i))] = 0x1FF;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(26,(10+i))] = TILEMAP_BLANK_TILE;
     }
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(26,0)], BG_VRAM_ADDR_IDLE_PRESS_START_TILEMAP, MEM_SIZE_OF_TILEMAP_FOR_32_TILE_ROW);
@@ -834,12 +836,12 @@ void IdleBonusFieldFrameUpdate(void)
     if (ToggleEvery(16,gMain.systemFrameCount))
     {
         for (i = 0; i < 9; i++)
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(25,(11 + i))] = 0xC156 + i;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(25,(11 + i))] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_PRESS_START_BASE_TILE + i);
     }
     else
     {
         for (i = 0; i < 9; i++)
-            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(25,(11 + i))] = 0x1FF;
+            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(25,(11 + i))] = TILEMAP_BLANK_TILE;
     }
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(25,0)], BG_VRAM_ADDR_IDLE_TBD_TILEMAP, MEM_SIZE_OF_TILEMAP_FOR_32_TILE_ROW);

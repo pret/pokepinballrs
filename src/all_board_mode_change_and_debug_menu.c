@@ -120,7 +120,7 @@ void DebugMenu_RenderAndHandleInput(void)
     }
 
     for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
-        gBG0TilemapBuffer[i] += 0xC100;
+        gBG0TilemapBuffer[i] += TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
 
     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_ALL_BOARDS_DEBUG_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);
     if (JOY_HELD(A_BUTTON))
@@ -506,7 +506,7 @@ void ClearDebugTextDisplay(void)
 {
     int i;
     for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
-        gBG0TilemapBuffer[i] = 0x1FF;
+        gBG0TilemapBuffer[i] = TILEMAP_BLANK_TILE;
 
     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_ALL_BOARDS_DEBUG_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);
 }

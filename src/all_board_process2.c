@@ -91,13 +91,13 @@ void InitFrameProcess2_CameraShakeDrain_AllBoards(void)
 
 void UpdateFrameProcess2_CameraShakeDrain_MainBoards(void)
 {
-    int var0;
-    int var1;
-    int var2;
-    s16 var3;
-    int var4;
+    int ySpeedCameraShift;
+    int cameraTargetYQ8;
+    int cameraYQ8shift;
+    s16 backgroundYOffsetAdjust;
+    int cameraYQ8;
 
-    var0 = 0x1000;
+    ySpeedCameraShift = 0x1000;
     if (gMain.modeChangeFlags == MODE_CHANGE_NONE)
         ProcessMainBoardBallDrainAndLaunch();
 
@@ -117,34 +117,35 @@ void UpdateFrameProcess2_CameraShakeDrain_MainBoards(void)
     }
 
     if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_NORMAL)
-        var0 = (gCurrentPinballGame->cameraBall->velocity.y * 40) + 0x1000;
+        ySpeedCameraShift = (gCurrentPinballGame->cameraBall->velocity.y * 40) + 0x1000;
 
-    gCurrentPinballGame->cameraLookAhead += (var0 - gCurrentPinballGame->cameraLookAhead) / 10;
-    var1 = gCurrentPinballGame->cameraBall->positionQ8.y + gCurrentPinballGame->cameraLookAhead;
-    if (var1 > gBoardConfig.fieldLayout.cameraScrollMaxY << 8)
-        var1 = gBoardConfig.fieldLayout.cameraScrollMaxY << 8;
-    else if (var1 < gBoardConfig.fieldLayout.cameraScrollMinY << 8)
-        var1 = gBoardConfig.fieldLayout.cameraScrollMinY << 8;
+    gCurrentPinballGame->cameraLookAhead += (ySpeedCameraShift - gCurrentPinballGame->cameraLookAhead) / 10;
+    cameraTargetYQ8 = gCurrentPinballGame->cameraBall->positionQ8.y + gCurrentPinballGame->cameraLookAhead;
+    if (cameraTargetYQ8 > gBoardConfig.fieldLayout.cameraScrollMaxY << 8)
+        cameraTargetYQ8 = gBoardConfig.fieldLayout.cameraScrollMaxY << 8;
+    else if (cameraTargetYQ8 < gBoardConfig.fieldLayout.cameraScrollMinY << 8)
+        cameraTargetYQ8 = gBoardConfig.fieldLayout.cameraScrollMinY << 8;
 
-    var1 -= 0x5000;
-    var4 = gCurrentPinballGame->cameraYQ8;
-    var2 = (var1 - var4) / 12;
-    if (var2 > 0)
+    cameraTargetYQ8 -= 0x5000;
+    cameraYQ8 = gCurrentPinballGame->cameraYQ8;
+    cameraYQ8shift = (cameraTargetYQ8 - cameraYQ8) / 12;
+    //stutter prevention; minimal move needed to shift the camera
+    if (cameraYQ8shift > 0)
     {
-        if (var2 < 80)
-            var2 = 0;
+        if (cameraYQ8shift < 80)
+            cameraYQ8shift = 0;
     }
     else
     {
-        if (var2 > -80)
-            var2 = 0;
+        if (cameraYQ8shift > -80)
+            cameraYQ8shift = 0;
     }
 
-    var4 += var2;
+    cameraYQ8 += cameraYQ8shift;
     if (!gCurrentPinballGame->cameraLocked)
     {
-        gCurrentPinballGame->cameraYQ8 = var4;
-        gCurrentPinballGame->cameraBaseY = var4 / 0x100;
+        gCurrentPinballGame->cameraYQ8 = cameraYQ8;
+        gCurrentPinballGame->cameraBaseY = cameraYQ8 / 0x100;
         if (gCurrentPinballGame->cameraBall->positionQ0.x >= 230)
             gCurrentPinballGame->cameraBaseX++;
         else
@@ -159,14 +160,15 @@ void UpdateFrameProcess2_CameraShakeDrain_MainBoards(void)
     ProcessTiltInput();
     gMain.bgOffsets[3].xOffset = gCurrentPinballGame->cameraBaseX + gCurrentPinballGame->tiltXOffset + gCurrentPinballGame->screenShakeX;
     gCurrentPinballGame->scrollEffectYpx = gCurrentPinballGame->cameraBaseY + gCurrentPinballGame->tiltYOffset + gCurrentPinballGame->cameraScrollOffset + gCurrentPinballGame->cameraYAdjust;
-    var3 = gMain.bgOffsets[3].yOffset - gCurrentPinballGame->scrollEffectYpx;
-    if (var3 > 8)
-        var3 = 8;
-    else if (var3 < -8)
-        var3 = -8;
 
-    if (var3)
-        gMain.bgOffsets[3].yOffset -= var3;
+    backgroundYOffsetAdjust = gMain.bgOffsets[3].yOffset - gCurrentPinballGame->scrollEffectYpx;
+    if (backgroundYOffsetAdjust > 8)
+        backgroundYOffsetAdjust = 8;
+    else if (backgroundYOffsetAdjust < -8)
+        backgroundYOffsetAdjust = -8;
+
+    if (backgroundYOffsetAdjust)
+        gMain.bgOffsets[3].yOffset -= backgroundYOffsetAdjust;
 
     gMain.bgOffsets[2].xOffset = gMain.bgOffsets[3].xOffset;
     gMain.bgOffsets[2].yOffset = gMain.bgOffsets[3].yOffset;
@@ -180,13 +182,13 @@ void UpdateFrameProcess2_CameraShakeDrain_MainBoards(void)
 
 void UpdateFrameProcess2_CameraShakeDrain_BonusBoards(void)
 {
-    int var0;
-    int var1;
-    int var2;
-    s16 var3;
-    int var4;
+    int ySpeedCameraShift;
+    int cameraTargetYQ8;
+    int cameraYQ8shift;
+    s16 backgroundYOffsetAdjust;
+    int cameraYQ8;
 
-    var0 = 0x1000;
+    ySpeedCameraShift = 0x1000;
     if ((gMain.modeChangeFlags & ~MODE_CHANGE_EXPIRED_BONUS) == 0)
         ProcessBonusBoardBallDrain();
 
@@ -206,47 +208,47 @@ void UpdateFrameProcess2_CameraShakeDrain_BonusBoards(void)
     }
 
     if (gCurrentPinballGame->ballPhysicsState == BALL_PHYSICS_NORMAL)
-        var0 = gCurrentPinballGame->cameraBall->velocity.y * 40 + 0x1000;
+        ySpeedCameraShift = gCurrentPinballGame->cameraBall->velocity.y * 40 + 0x1000;
 
-    gCurrentPinballGame->cameraLookAhead += (var0 - gCurrentPinballGame->cameraLookAhead) / 10;
-    var1 = gCurrentPinballGame->cameraBall->positionQ8.y + gCurrentPinballGame->cameraLookAhead;
-    if (var1 > gBoardConfig.fieldLayout.cameraScrollMaxY << 8)
-        var1 = gBoardConfig.fieldLayout.cameraScrollMaxY << 8;
-    else if (var1 < gBoardConfig.fieldLayout.cameraScrollMinY << 8)
-        var1 = gBoardConfig.fieldLayout.cameraScrollMinY << 8;
+    gCurrentPinballGame->cameraLookAhead += (ySpeedCameraShift - gCurrentPinballGame->cameraLookAhead) / 10;
+    cameraTargetYQ8 = gCurrentPinballGame->cameraBall->positionQ8.y + gCurrentPinballGame->cameraLookAhead;
+    if (cameraTargetYQ8 > gBoardConfig.fieldLayout.cameraScrollMaxY << 8)
+        cameraTargetYQ8 = gBoardConfig.fieldLayout.cameraScrollMaxY << 8;
+    else if (cameraTargetYQ8 < gBoardConfig.fieldLayout.cameraScrollMinY << 8)
+        cameraTargetYQ8 = gBoardConfig.fieldLayout.cameraScrollMinY << 8;
 
-    var1 -= 0x5000;
-    var4 = gCurrentPinballGame->cameraYQ8;
-    var2 = (var1 - var4) / 12;
-    if (var2 > 0)
+    cameraTargetYQ8 -= 0x5000;
+    cameraYQ8 = gCurrentPinballGame->cameraYQ8;
+    cameraYQ8shift = (cameraTargetYQ8 - cameraYQ8) / 12;
+    if (cameraYQ8shift > 0)
     {
-        if (var2 < 80)
-            var2 = 0;
+        if (cameraYQ8shift < 80)
+            cameraYQ8shift = 0;
     }
     else
     {
-        if (var2 > -80)
-            var2 = 0;
+        if (cameraYQ8shift > -80)
+            cameraYQ8shift = 0;
     }
 
-    var4 += var2;
+    cameraYQ8 += cameraYQ8shift;
     if (!gCurrentPinballGame->cameraLocked)
     {
-        gCurrentPinballGame->cameraYQ8 = var4;
-        gCurrentPinballGame->cameraBaseY = var4 / 0x100;
+        gCurrentPinballGame->cameraYQ8 = cameraYQ8;
+        gCurrentPinballGame->cameraBaseY = cameraYQ8 / 0x100;
     }
 
     ProcessTiltInput();
     gMain.bgOffsets[2].xOffset = gCurrentPinballGame->cameraBaseX + gCurrentPinballGame->tiltXOffset + 8 + gCurrentPinballGame->screenShakeX;
     gCurrentPinballGame->scrollEffectYpx = gCurrentPinballGame->cameraBaseY + gCurrentPinballGame->tiltYOffset + gCurrentPinballGame->cameraScrollOffset + gCurrentPinballGame->cameraYAdjust + gCurrentPinballGame->screenShakeY;
-    var3 = gCurrentPinballGame->scrollEffectX - gCurrentPinballGame->scrollEffectYpx;
-    if (var3 > 8)
-        var3 = 8;
-    else if (var3 < -8)
-        var3 = -8;
+    backgroundYOffsetAdjust = gCurrentPinballGame->scrollEffectX - gCurrentPinballGame->scrollEffectYpx;
+    if (backgroundYOffsetAdjust > 8)
+        backgroundYOffsetAdjust = 8;
+    else if (backgroundYOffsetAdjust < -8)
+        backgroundYOffsetAdjust = -8;
 
-    if (var3)
-        gCurrentPinballGame->scrollEffectX -= var3;
+    if (backgroundYOffsetAdjust)
+        gCurrentPinballGame->scrollEffectX -= backgroundYOffsetAdjust;
 
     gMain.bgOffsets[2].yOffset = gCurrentPinballGame->scrollEffectX;
 

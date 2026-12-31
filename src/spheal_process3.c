@@ -131,7 +131,7 @@ void InitFrameProcess3_BoardLogic_SphealBoard(void)
     AnimateSphealBackground();
 
     for (i = 0; i < TILEMAP_U16_OUTPUT_ADDR_IX(64,0); i++)
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,i)] = 0x200;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,i)] = TILEMAP_BUFFER_VALUE(PAL_IX_0, 1024);
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,0)], BG_VRAM_ADDR_SPHEAL_LAYER_1_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_512);
 
@@ -141,7 +141,7 @@ void InitFrameProcess3_BoardLogic_SphealBoard(void)
     {
         u16 tilemapXPos = i % 32 - 2;
         if (tilemapXPos < 28)
-           gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64,i)] = 0x9000;
+           gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64,i)] = TILEMAP_BUFFER_VALUE(PAL_IX_9, 512);
     }
 
     gMain.bgOffsets[1].yOffset = 126;
