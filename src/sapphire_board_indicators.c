@@ -27,7 +27,7 @@ extern const u8 *gSapphireGetArrowTilePtrs[][5][3];
 void UpdateSapphireBoardAnimations(void)
 {
 
-    gCurrentPinballGame->hudBlinkPhase = (gCurrentPinballGame->hudAnimFrameCounter % 40) / 20;
+    gCurrentPinballGame->hudBlinkPhase = ToggleEvery(20,gCurrentPinballGame->hudAnimFrameCounter);
     gCurrentPinballGame->hudAnimFrameCounter++;
     AnimateHatchMachineSpinner();
     if (gCurrentPinballGame->hudSpriteBaseY > 83)
@@ -148,7 +148,7 @@ void AnimateRotatingBackground(void)
     const u8 **src;
     const u8 **dest;
 
-    src = gWailmerWaterTilePtrs[(gMain.systemFrameCount % 64) / 16];
+    src = gWailmerWaterTilePtrs[CyclePhase(4,16,gMain.systemFrameCount)];
     dest = gWailmerWaterTilePtrs[4];
     if (gCurrentPinballGame->hudSpriteBaseY < 192)
     {
@@ -176,7 +176,7 @@ void AnimateSapphireCatchLightBlink(void)
 
     if (gCurrentPinballGame->modeProgressBlinkTimer)
     {
-        gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot1] = MODE_PROGRESS_LAMP_BALL_LIT - (gCurrentPinballGame->modeProgressBlinkTimer % 36) / 18;
+        gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot1] = MODE_PROGRESS_LAMP_BALL_LIT - ToggleEvery(18,gCurrentPinballGame->modeProgressBlinkTimer);
         gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot2] = gCurrentPinballGame->modeProgressLights[gCurrentPinballGame->evoCatchLightSlot1];
         gCurrentPinballGame->modeProgressBlinkTimer--;
     }
@@ -200,7 +200,7 @@ void AnimateSapphireHoleIndicators(void)
     {
         if (gCurrentPinballGame->allHolesLitBlinkTimer)
         {
-            gCurrentPinballGame->holeIndicators[0] = (gCurrentPinballGame->allHolesLitBlinkTimer % 36) / 18;
+            gCurrentPinballGame->holeIndicators[0] = ToggleEvery(18,gCurrentPinballGame->allHolesLitBlinkTimer);
             gCurrentPinballGame->holeIndicators[1] = gCurrentPinballGame->holeIndicators[0];
             gCurrentPinballGame->holeIndicators[2] = gCurrentPinballGame->holeIndicators[0];
             gCurrentPinballGame->holeIndicators[3] = gCurrentPinballGame->holeIndicators[0];
@@ -237,7 +237,7 @@ void DrawSapphireModeTimerDisplay(void)
         if (gCurrentPinballGame->ballCatchState)
             gCurrentPinballGame->saverLit = TRUE;
         else
-            gCurrentPinballGame->saverLit = (gMain.fieldFrameCount % 16) / 8;
+            gCurrentPinballGame->saverLit = ToggleEvery(8,gMain.fieldFrameCount);
     }
     else
     {
@@ -655,7 +655,7 @@ void AnimatePelipperBumper(void)
 
     index = 0;
     if (gCurrentPinballGame->bumperHitsSinceReset >= 100)
-        index = (gCurrentPinballGame->hudAnimFrameCounter % 20) / 4;
+        index = CyclePhase(5,4,gCurrentPinballGame->hudAnimFrameCounter);
 
     src = gSapphirePSquareIndicator[index];
     dest = gSapphirePSquareIndicator[5];

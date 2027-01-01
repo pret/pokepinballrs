@@ -769,8 +769,8 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
                 absVelY = -absVelY;
 
             gCurrentPinballGame->pikaChargeTarget = gCurrentPinballGame->pikaChargeTarget + (absVelY / 3);
-            if (gCurrentPinballGame->pikaChargeTarget > 168)
-                gCurrentPinballGame->pikaChargeTarget = 168;
+            if (gCurrentPinballGame->pikaChargeTarget > PIKA_CHARGE_MAX)
+                gCurrentPinballGame->pikaChargeTarget = PIKA_CHARGE_MAX;
 
             gCurrentPinballGame->pikaSpinCooldownTimer = 20;
         }

@@ -173,7 +173,23 @@ extern IWRAM_DATA u8 gEReaderTextTileBuffer[3][0x800];
 extern IWRAM_DATA u16 gTextTilemapBuffer[];
 extern IWRAM_DATA struct OamData gOamBuffer[128];
 extern IWRAM_DATA u32 IntrMain_Buffer[0x200];
-extern IWRAM_DATA u16 gBG0TilemapBuffer[32 * 0x40];
+
+/*
+    Holds a working set of tilemap data, to be loaded to the Tile Background VRAM area (charblock 0)
+    for the BG0 (hud) layer.
+
+    The INDEX here specifies where on the board tilemap the tile is placed.
+    Sample Index: 0x7D1, 0x7F1 :: mon icon for the caught count = Rows 62/63, col 17 on
+    the hud board.
+
+    The DATA here specifies the Bg Palette Ix to draw the tile with, and a TileIx for
+    where it is in the VRam tile set, starting at CharBlock 1. (after the tilemap data.
+    A 0x200 offset).
+
+    Sample data: 0xC17E 0xC17F :: Mon icon top/bottom, next to the count of mons caught/evolved.
+    C = Palette 12; 17E, 17F point to tile indexes 894, 895. Aka Block 1, row 11, tiles 30/31.
+*/
+extern IWRAM_DATA u16 gBG0TilemapBuffer[64 * 0x20];
 
 // ----
 

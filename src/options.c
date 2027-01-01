@@ -772,7 +772,7 @@ void UpdateOptionsSpritePositions(void)
         gOamBuffer[oam->oamId].x = oam->xOffset + noteBalloon->baseX;
         gOamBuffer[oam->oamId].y = oam->yOffset + noteBalloon->baseY;
 
-        if ((gMain.systemFrameCount % 18) == 0)
+        if (TriggerEvery(18, gMain.systemFrameCount))
         {
             gOptionsData.noteSizeBlinkState = 1 - gOptionsData.noteSizeBlinkState;
         }

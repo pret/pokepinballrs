@@ -22,12 +22,12 @@ void UpdateMakuhitaEntity(void)
     switch (gCurrentPinballGame->makuhitaState)
     {
     case MAKUHITA_STATE_INACTIVE:
-        index = (gCurrentPinballGame->makuhitaAnimCounter % 36) / 18;
+        index = ToggleEvery(18,gCurrentPinballGame->makuhitaAnimCounter);
         gCurrentPinballGame->makuhitaAnimCounter++;
         gCurrentPinballGame->makuhitaPunchTriggeredFlag = FALSE;
         break;
     case MAKUHITA_STATE_NEUTRAL_READY:
-        index = (gCurrentPinballGame->makuhitaAnimCounter % 36) / 18 + 2;
+        index = ToggleEvery(18,gCurrentPinballGame->makuhitaAnimCounter) + 2;
         gCurrentPinballGame->makuhitaAnimCounter++;
         if (gCurrentPinballGame->makuhitaPunchTriggeredFlag)
         {
@@ -37,7 +37,7 @@ void UpdateMakuhitaEntity(void)
         gCurrentPinballGame->makuhitaPunchTriggeredFlag = FALSE;
         break;
     case MAKUHITA_STATE_LEFT_PUNCH:
-        index = (gCurrentPinballGame->makuhitaAnimCounter % 9) / 3 + 4;
+        index = CyclePhase(3,3,gCurrentPinballGame->makuhitaAnimCounter) + 4;
         gCurrentPinballGame->makuhitaAnimCounter++;
         if (gCurrentPinballGame->makuhitaAnimCounter == 9)
         {
@@ -46,7 +46,7 @@ void UpdateMakuhitaEntity(void)
         }
         break;
     case MAKUHITA_STATE_READY_FOR_RIGHT_PUNCH:
-        index = (gCurrentPinballGame->makuhitaAnimCounter % 36) / 18 + 2;
+        index = ToggleEvery(18,gCurrentPinballGame->makuhitaAnimCounter) + 2;
         gCurrentPinballGame->makuhitaAnimCounter++;
         if (gCurrentPinballGame->makuhitaAnimCounter > 65)
         {
@@ -62,7 +62,7 @@ void UpdateMakuhitaEntity(void)
         }
         break;
     case MAKUHITA_STATE_RIGHT_PUNCH:
-        index = (gCurrentPinballGame->makuhitaAnimCounter % 9) / 3 + 7;
+        index = CyclePhase(3,3,gCurrentPinballGame->makuhitaAnimCounter) + 7;
         gCurrentPinballGame->makuhitaAnimCounter++;
         if (gCurrentPinballGame->makuhitaAnimCounter == 9)
         {
@@ -71,7 +71,7 @@ void UpdateMakuhitaEntity(void)
         }
         break;
     case MAKUHITA_STATE_READY_FOR_LEFT_PUNCH:
-        index = (gCurrentPinballGame->makuhitaAnimCounter % 36) / 18 + 2;
+        index = ToggleEvery(18,gCurrentPinballGame->makuhitaAnimCounter) + 2;
         gCurrentPinballGame->makuhitaAnimCounter++;
         if (gCurrentPinballGame->makuhitaAnimCounter > 65)
         {
@@ -160,15 +160,15 @@ void DrawRubyRampPrize(void)
     if (group->active)
     {
         if (gCurrentPinballGame->rampPrizeType)
-            group->baseY = (gCurrentPinballGame->globalAnimFrameCounter % 32) / 8 - (gCurrentPinballGame->cameraYOffset - 52);
+            group->baseY = CyclePhase(4,8,gCurrentPinballGame->globalAnimFrameCounter) - (gCurrentPinballGame->cameraYOffset - 52);
         else
             group->baseY = 180;
 
         group->baseX = 120 - gCurrentPinballGame->cameraXOffset;
         if (gCurrentPinballGame->rampPrizeType == 1) //1Up
-            index = (gCurrentPinballGame->globalAnimFrameCounter % 32) / 8 + 4;
+            index = CyclePhase(4,8,gCurrentPinballGame->globalAnimFrameCounter) + 4;
         else
-            index = (gCurrentPinballGame->globalAnimFrameCounter % 32) / 8;
+            index = CyclePhase(4,8,gCurrentPinballGame->globalAnimFrameCounter);
 
         DmaCopy16(3, gRubyBoardRampPrize_Gfx[index], OBJ_VRAM_ADDR_RAMP_PRIZE_TILES, SIZE_OF_VRAM_RAMP_PRIZE_TILES);
         oamSimple = &group->oam[0];

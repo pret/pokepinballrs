@@ -13,9 +13,9 @@ EWRAM_DATA struct PinballGame *gCurrentPinballGame;
 EWRAM_DATA struct BoardConfig gBoardConfig;
 
 // Rom_1 data
-extern const u16 gGravityDeltas_Strong[4];
-extern const u16 gGravityDeltas_Medium[4];
-extern const u16 gGravityDeltas_Light[4];
+extern const u16 gGravityDeltas_Strong[PHYSICS_PASSES_PER_FRAME];
+extern const u16 gGravityDeltas_Medium[PHYSICS_PASSES_PER_FRAME];
+extern const u16 gGravityDeltas_Light[PHYSICS_PASSES_PER_FRAME];
 
 void InitFrameProcess5_BallMovement_AllBoards(void)
 {
@@ -99,11 +99,11 @@ void UpdateFrameProcess5_BallMovement_MainBoards(void)
                 // Gravity is applied at different strengths, depending on fast the ball is
                 // currently moving downwards.
                 if (currentBall->velocity.y > 160)
-                    currentBall->velocity.y += gGravityDeltas_Light[gCurrentPinballGame->gravityStrengthIndex];
+                    currentBall->velocity.y += gGravityDeltas_Light[gCurrentPinballGame->physicsPass];
                 else if (currentBall->velocity.y > 80)
-                    currentBall->velocity.y += gGravityDeltas_Medium[gCurrentPinballGame->gravityStrengthIndex];
+                    currentBall->velocity.y += gGravityDeltas_Medium[gCurrentPinballGame->physicsPass];
                 else
-                    currentBall->velocity.y += gGravityDeltas_Strong[gCurrentPinballGame->gravityStrengthIndex];
+                    currentBall->velocity.y += gGravityDeltas_Strong[gCurrentPinballGame->physicsPass];
             }
 
             angle = ArcTan2(currentBall->velocity.x, -currentBall->velocity.y);
@@ -129,11 +129,11 @@ void UpdateFrameProcess5_BallMovement_MainBoards(void)
                 // Gravity is applied at different strengths, depending on fast the ball is
                 // currently moving downwards.
                 if (currentBall->velocity.y > 200)
-                    currentBall->velocity.y += gGravityDeltas_Light[gCurrentPinballGame->gravityStrengthIndex];
+                    currentBall->velocity.y += gGravityDeltas_Light[gCurrentPinballGame->physicsPass];
                 else if (currentBall->velocity.y > 100)
-                    currentBall->velocity.y += gGravityDeltas_Medium[gCurrentPinballGame->gravityStrengthIndex];
+                    currentBall->velocity.y += gGravityDeltas_Medium[gCurrentPinballGame->physicsPass];
                 else
-                    currentBall->velocity.y += gGravityDeltas_Strong[gCurrentPinballGame->gravityStrengthIndex];
+                    currentBall->velocity.y += gGravityDeltas_Strong[gCurrentPinballGame->physicsPass];
             }
 
             angle = ArcTan2(currentBall->velocity.x, -currentBall->velocity.y);
@@ -181,11 +181,11 @@ void UpdateFrameProcess5_BallMovement_BonusBoards(void)
             // Gravity is applied at different strengths, depending on fast the ball is
             // currently moving downwards.
             if (currentBall->velocity.y > 150)
-                currentBall->velocity.y += gGravityDeltas_Light[gCurrentPinballGame->gravityStrengthIndex];
+                currentBall->velocity.y += gGravityDeltas_Light[gCurrentPinballGame->physicsPass];
             else if (currentBall->velocity.y > 75)
-                currentBall->velocity.y += gGravityDeltas_Medium[gCurrentPinballGame->gravityStrengthIndex];
+                currentBall->velocity.y += gGravityDeltas_Medium[gCurrentPinballGame->physicsPass];
             else
-                currentBall->velocity.y += gGravityDeltas_Strong[gCurrentPinballGame->gravityStrengthIndex];
+                currentBall->velocity.y += gGravityDeltas_Strong[gCurrentPinballGame->physicsPass];
         }
 
         if (gCurrentPinballGame->ballSpeed != 0)

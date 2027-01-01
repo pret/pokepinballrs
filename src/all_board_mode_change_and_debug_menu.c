@@ -120,7 +120,7 @@ void DebugMenu_RenderAndHandleInput(void)
     }
 
     for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
-        gBG0TilemapBuffer[i] += 0xC100;
+        gBG0TilemapBuffer[i] += TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
 
     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_ALL_BOARDS_DEBUG_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);
     if (JOY_HELD(A_BUTTON))
@@ -151,7 +151,7 @@ void GameOverAnimation(void)
     for (i = 0; i < 8; i++)
     {
         gGameOverLetterYOffsets[i] = (gGameOverLetterAmplitudes[i] * Cos(var0)) / 200;
-        if ((gMain.systemFrameCount & 1) == 0)
+        if (TriggerEvery(2,gMain.systemFrameCount))
         {
             gGameOverLetterAmplitudes[i]++;
             if (gGameOverLetterAmplitudes[i] >= 0)
@@ -506,7 +506,7 @@ void ClearDebugTextDisplay(void)
 {
     int i;
     for (i = TILEMAP_U16_OUTPUT_ADDR_IX(26,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(28,0); i++)
-        gBG0TilemapBuffer[i] = 0x1FF;
+        gBG0TilemapBuffer[i] = TILEMAP_BLANK_TILE;
 
     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_ALL_BOARDS_DEBUG_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_256);
 }
@@ -690,7 +690,7 @@ void EndOfBallBonusSummary(void)
 
                 for (i = 0; i <= lineRevealSegment; i++)
                 {
-                    j = ((textRevealTimer - i * 24) % 40) / 2;
+                    j = CyclePhase(20,2,(textRevealTimer - i * 24));
                     if (gCurrentPinballGame->bonusSummaryPhase == EOB_BONUS_PHASE_MONS_CAUGHT || i != 2)
                     {
                         if (!gCurrentPinballGame->bonusTextRevealMask[i][j]
@@ -712,7 +712,7 @@ void EndOfBallBonusSummary(void)
 
                 for (i = 0; i <= lineRevealSegment; i++)
                 {
-                    j = ((textRevealTimer - i * 24) % 40) / 2;
+                    j = CyclePhase(20,2,(textRevealTimer - i * 24));
                     gCurrentPinballGame->bonusTextRevealMask[i][j] = FALSE;
                 }
             }
@@ -761,7 +761,7 @@ void EndOfBallBonusSummary(void)
 
                 for (i = 0; i <= lineRevealSegment; i++)
                 {
-                    j = ((textRevealTimer - i * 24) % 40) / 2;
+                    j = CyclePhase(20,2,(textRevealTimer - i * 24));
                     if (i != 0)
                     {
                         if (!gCurrentPinballGame->bonusTextRevealMask[i][j]
@@ -973,7 +973,7 @@ void EndOfBallBonusSummary(void)
             if (gCurrentPinballGame->bonusCategoryScore != 0)
                 gCurrentPinballGame->bonusSummaryTimer = 100;
 
-            if ((gMain.systemFrameCount & 1) == 0)
+            if (TriggerEvery(2,gMain.systemFrameCount))
             {
                 if (gCurrentPinballGame->bonusCategoryScore >= BONUS_SCORE_TALLY_STEP)
                 {
@@ -1012,7 +1012,7 @@ void EndOfBallBonusSummary(void)
             if (gCurrentPinballGame->bonusTotalScoreLo || gCurrentPinballGame->bonusTotalScoreHi)
                 gCurrentPinballGame->bonusSummaryTimer = 100;
 
-            if ((gMain.systemFrameCount & 1) == 0)
+            if (TriggerEvery(2,gMain.systemFrameCount))
             {
                 if (gCurrentPinballGame->bonusTotalScoreLo >= BONUS_SCORE_TALLY_STEP)
                 {

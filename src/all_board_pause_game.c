@@ -242,7 +242,7 @@ void AnimatePauseMenuOverlay(void)
         gOamBuffer[oamSimple->oamId].affineMode = ST_OAM_AFFINE_DOUBLE;
         gOamBuffer[oamSimple->oamId].matrixNum = 5;
 
-        index = gPauseMenuTextAnimFrames[(gMain.systemFrameCount % 65) / 5];
+        index = gPauseMenuTextAnimFrames[CyclePhase(13,5, gMain.systemFrameCount)];
         if (gMain.selectedField < MAIN_FIELD_COUNT)
         {
             DmaCopy16(3, gPauseMenuText_Gfx[index], OBJ_VRAM_ADDR_PAUSE_MENU_BALL_INDICATOR_MAIN_BOARD, SIZE_OF_VRAM_PAUSE_MENU_BALL_INDICATOR);

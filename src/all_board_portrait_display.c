@@ -29,7 +29,7 @@ extern const u8 *gMonPortraitGroupGfx[];
 void LoadPortraitGraphics(s16 displayMode, s16 picIx)
 {
     s16 i;
-    s16 tempPal[16];
+    s16 tempPal[COLORS_PER_PALETTE];
     s16 rgb[3];
     u16 index;
     const u16 *ptr;
@@ -48,7 +48,7 @@ void LoadPortraitGraphics(s16 displayMode, s16 picIx)
         break;
     case PORTRAIT_STATE_SLOT_START_CARD:
         ptr = gShopItemData[START_SLOT_CARD];
-        gCurrentPinballGame->portraitGfxIndex[picIx] = ptr[(gCurrentPinballGame->portraitCycleFrame % 48) / 24];
+        gCurrentPinballGame->portraitGfxIndex[picIx] = ptr[ToggleEvery(24,gCurrentPinballGame->portraitCycleFrame)];
         index = ptr[2] * 0x10;
         DmaCopy16(3, gPortraitAnimFrameGraphics[gCurrentPinballGame->portraitGfxIndex[picIx]],
             OBJ_VRAM_ADDR_PORTRAIT0_TILES + picIx * SIZE_OF_VRAM_PORTRAIT_TILES, SIZE_OF_VRAM_PORTRAIT_TILES);
@@ -123,7 +123,7 @@ void LoadPortraitGraphics(s16 displayMode, s16 picIx)
         if (gCurrentPinballGame->boardSubState == TRAVEL_SUBSTATE_STOP_LANE_INDICATORS)
         {
             // This code state likely doesn't matter - Board is in this board substate for exactly 1 frame.
-            gCurrentPinballGame->portraitGfxIndex[picIx] = gShopItemData[GOTO_NEXT_CARD][(gCurrentPinballGame->portraitCycleFrame % 48) / 24];
+            gCurrentPinballGame->portraitGfxIndex[picIx] = gShopItemData[GOTO_NEXT_CARD][ToggleEvery(24,gCurrentPinballGame->portraitCycleFrame)];
             DmaCopy16(3, gPortraitAnimFrameGraphics[gCurrentPinballGame->portraitGfxIndex[picIx]],
             OBJ_VRAM_ADDR_PORTRAIT0_TILES + picIx * SIZE_OF_VRAM_PORTRAIT_TILES, SIZE_OF_VRAM_PORTRAIT_TILES);
 
@@ -132,7 +132,7 @@ void LoadPortraitGraphics(s16 displayMode, s16 picIx)
         }
         else
         {
-            gCurrentPinballGame->portraitGfxIndex[picIx] = gShopItemData[TRAVEL_RAMP_INDICATOR_CARD][(gCurrentPinballGame->portraitCycleFrame % 48) / 24];
+            gCurrentPinballGame->portraitGfxIndex[picIx] = gShopItemData[TRAVEL_RAMP_INDICATOR_CARD][ToggleEvery(24,gCurrentPinballGame->portraitCycleFrame)];
             DmaCopy16(3, gPortraitAnimFrameGraphics[gCurrentPinballGame->portraitGfxIndex[picIx]],
             OBJ_VRAM_ADDR_PORTRAIT0_TILES + picIx * SIZE_OF_VRAM_PORTRAIT_TILES, SIZE_OF_VRAM_PORTRAIT_TILES);
             index = gShopItemData[TRAVEL_RAMP_INDICATOR_CARD][2] * 16;
@@ -175,7 +175,7 @@ void LoadPortraitGraphics(s16 displayMode, s16 picIx)
     case PORTRAIT_STATE_CONFIRMATION_PROMPT:
         // TODO: fake match
         ptr2 = ptr = gShopItemData[gCurrentPinballGame->modeOutcomeValues[picIx]];
-        gCurrentPinballGame->portraitGfxIndex[picIx] = *(ptr2 += (gCurrentPinballGame->portraitCycleFrame % 48) / 24);
+        gCurrentPinballGame->portraitGfxIndex[picIx] = *(ptr2 += ToggleEvery(24,gCurrentPinballGame->portraitCycleFrame));
         index = ptr[2] * 16;
         DmaCopy16(3, gPortraitAnimFrameGraphics[gCurrentPinballGame->portraitGfxIndex[picIx]],
             OBJ_VRAM_ADDR_PORTRAIT0_TILES + picIx * SIZE_OF_VRAM_PORTRAIT_TILES, SIZE_OF_VRAM_PORTRAIT_TILES);

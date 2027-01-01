@@ -142,6 +142,7 @@ void UpdateFrameProcess7_DrawBall_MainBoards(void)
             oamData->y = oam->yOffset + spriteGroup->baseY;
     }
 
+    // Shift the remembered positions of the ball trail one index.
     for (i = 4; i > 0; i--)
     {
         gCurrentPinballGame->ballTrailPosition[i].x = gCurrentPinballGame->ballTrailPosition[(i - 1)].x;
@@ -169,7 +170,7 @@ void UpdateFrameProcess7_DrawBall_MainBoards(void)
                     oamData->y = gCurrentPinballGame->ballTrailPosition[2].y - gCurrentPinballGame->cameraBaseY + oam->yOffset;
                 else if (i == 1)
                 {
-                    if (gMain.systemFrameCount % 2 == 0)
+                    if (TriggerEvery(2,gMain.systemFrameCount))
                         oamData->y = gCurrentPinballGame->ballTrailPosition[4].y - gCurrentPinballGame->cameraBaseY + oam->yOffset;
                     else
                         oamData->y = 200;
@@ -341,12 +342,12 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
 
             if (gCurrentPinballGame->ballRespawnTimer > 149)
             {
-                r5 = ((gCurrentPinballGame->ballRespawnTimer - 150) % 66) / 6;
+                r5 = CyclePhase(11,6,(gCurrentPinballGame->ballRespawnTimer - 150));
                 DmaCopy16(3, &gBallSpawnGlowTiles_Type1[r5], OBJ_VRAM_ADDR_FX_BALL_SPAWN_TILES_BONUS_BOARD, SIZE_OF_VRAM_FX_BALL_SPAWN_TILES);
                 primaryBall->spinSpeed -= 40;
             }
 
-            if ((gMain.modeChangeFlags & ~MODE_CHANGE_EXPIRED_BONUS) == 0) 
+            if ((gMain.modeChangeFlags & ~MODE_CHANGE_EXPIRED_BONUS) == 0)
             {
                 gCurrentPinballGame->ballRespawnTimer++;
                 if (r5 >= 7 && r5 <= 10)
@@ -384,7 +385,7 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
 
             if (gCurrentPinballGame->ballRespawnTimer > 4)
             {
-                r5 = ((gCurrentPinballGame->ballRespawnTimer - 5) % 63 / 7);
+                r5 = CyclePhase(9,7,(gCurrentPinballGame->ballRespawnTimer - 5));
                 DmaCopy16(3, &gBallSpawnGlowTiles_Type2[r5], OBJ_VRAM_ADDR_FX_BALL_SPAWN_TILES_BONUS_BOARD, SIZE_OF_VRAM_FX_BALL_SPAWN_TILES);
                 primaryBall->spinSpeed -= 20;
             }
@@ -461,7 +462,7 @@ void UpdateFrameProcess7_DrawBall_BonusBoards()
                     }
                     else if (i == 1)
                     {
-                        if ((gMain.systemFrameCount & i) == 0)
+                        if (TriggerEvery(2,gMain.systemFrameCount))
                         {
                             oamData->y = oam->yOffset
                                 + (gCurrentPinballGame->ballTrailPosition[4].y

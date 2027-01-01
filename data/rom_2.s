@@ -1843,7 +1843,7 @@ gArrowBounceOffsets:: @ 0x086ADFC8
 gTimerIndicatorFrames:: @ 0x086ADFD4
 	.2byte 0, 0, 3, 2, 1, 0, 0
 
-gPikaSaverFrameData:: @ 0x086ADFE2
+gTotodileDeliveryFrameData:: @ 0x086ADFE2
 @ Declared [][2] but listed here in sets of 10.
 	.2byte  0,  3,  1,  3,  2,  3,  3,  3,  4,  7
     .2byte  5,  7,  3, 49,  6,  5,  7,  4,  8,  3

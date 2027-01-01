@@ -275,7 +275,7 @@ void UpdateBoardArrowAnimState(void)
 {
     s16 index;
 
-    index = (gMain.systemFrameCount % 100) / 10;
+    index = CyclePhase(10,10,gMain.systemFrameCount);
     gCurrentPinballGame->hudAnimFrameCounter = 0;
     gCurrentPinballGame->catchArrowProgress = gBoardArrowAnimFrames[index];
     gCurrentPinballGame->evoArrowProgress = gBoardArrowAnimFrames[index];

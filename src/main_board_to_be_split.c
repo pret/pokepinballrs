@@ -44,7 +44,7 @@ extern const struct Vector32 gSapphireEggWaypoints[];
 extern const u16 gAngleToDirectionTable[];
 extern const s16 gArrowBounceOffsets[];
 extern const s16 gTimerIndicatorFrames[];
-extern const u16 gPikaSaverFrameData[][2];
+extern const u16 gTotodileDeliveryFrameData[][2];
 extern const struct Vector16 gFlyingCreatureCameraOffsets[];
 extern const struct Vector16 gCyndaquilCavePositions[];
 extern const u16 gCyndaquilFrameIndices[];
@@ -399,7 +399,7 @@ void AnimateBonusTrapSprite(void)
     struct OamDataSimple *oamSimple;
 
     group = gMain.fieldSpriteGroups[FIELD_SG_CENTER_HOLE_GRAVITY_FX];
-    gCurrentPinballGame->bonusTrapAnimFrame = (gCurrentPinballGame->globalAnimFrameCounter % 35) / 7;
+    gCurrentPinballGame->bonusTrapAnimFrame = CyclePhase(5,7,gCurrentPinballGame->globalAnimFrameCounter);
     if (group->active)
     {
         group->baseX = 120 - gCurrentPinballGame->cameraXOffset;
@@ -439,13 +439,13 @@ void ProcessChargeIndicator(void)
 
     group = gMain.fieldSpriteGroups[FIELD_SG_CHARGE_INDICATOR_DEVICE];
     memset(sp0, 0, sizeof(sp0));
-    if (gCurrentPinballGame->chargeFillValue != gCurrentPinballGame->prevChargeFillValue)
+    if (gCurrentPinballGame->chargeFillStage != gCurrentPinballGame->prevChargeFillStage)
     {
-        if (gCurrentPinballGame->chargeFillValue == 12) {
+        if (gCurrentPinballGame->chargeFillStage == PIKA_CHARGE_STAGES) {
             if (gCurrentPinballGame->chargeFillAnimTimer)
             {
                 gCurrentPinballGame->chargeFillAnimTimer--;
-                chargeLevelIx = ((gCurrentPinballGame->chargeFillAnimTimer % 20) / 10) + 12;
+                chargeLevelIx = ToggleEvery(10,gCurrentPinballGame->chargeFillAnimTimer) + 12;
                 if (gCurrentPinballGame->chargeFillAnimTimer < 41)
                 {
                     if (gCurrentPinballGame->chargeFillAnimTimer > 2)
@@ -462,9 +462,9 @@ void ProcessChargeIndicator(void)
             }
             else
             {
-                gCurrentPinballGame->prevChargeFillValue = 13;
-                gCurrentPinballGame->chargeFillValue = 13;
-                chargeLevelIx = 13;
+                gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+                gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+                chargeLevelIx = PIKA_CHARGE_STAGE_FULL_REPORTED;
                 gCurrentPinballGame->fullChargeSlideAnimTimer = 0;
                 gCurrentPinballGame->chargeIndicatorYOffset = 120;
                 gCurrentPinballGame->fullChargeIndicatorBlinkTimer = 60;
@@ -474,8 +474,8 @@ void ProcessChargeIndicator(void)
         }
         else
         {
-            DmaCopy16(3, gChargeFillIndicator_Gfx[gCurrentPinballGame->chargeFillValue], OBJ_VRAM_ADDR_CHARGE_INDICATOR_CIRCLE_TILES, SIZE_OF_VRAM_CHARGE_INDICATOR_CIRCLE_TILES);
-            gCurrentPinballGame->prevChargeFillValue = gCurrentPinballGame->chargeFillValue;
+            DmaCopy16(3, gChargeFillIndicator_Gfx[gCurrentPinballGame->chargeFillStage], OBJ_VRAM_ADDR_CHARGE_INDICATOR_CIRCLE_TILES, SIZE_OF_VRAM_CHARGE_INDICATOR_CIRCLE_TILES);
+            gCurrentPinballGame->prevChargeFillStage = gCurrentPinballGame->chargeFillStage;
         }
     }
 
@@ -534,7 +534,7 @@ void UpdateRubyEvolutionShopSignSprite(void)
     }
     else
     {
-        index = gEvoShopAnimFrames[gCurrentPinballGame->evolutionShopActive][(gCurrentPinballGame->shopAnimTimer % 42) / 6];
+        index = gEvoShopAnimFrames[gCurrentPinballGame->evolutionShopActive][CyclePhase(7,6,gCurrentPinballGame->shopAnimTimer)];
         if (gCurrentPinballGame->shopAnimTimer == 0)
         {
             group->active = TRUE;
@@ -545,7 +545,7 @@ void UpdateRubyEvolutionShopSignSprite(void)
             m4aSongNumStart(SE_RUBY_MART_SIGN_CHANGED);
         }
 
-        if (gCurrentPinballGame->shopAnimTimer % 6 == 0)
+        if (TriggerEvery(6,gCurrentPinballGame->shopAnimTimer))
         {
             DmaCopy16(3, gRubyBoardShop_Gfx[index], OBJ_VRAM_ADDR_RUBY_MART_SIGN_TILES, SIZE_OF_VRAM_RUBY_MART_SIGN_TILES);
         }
@@ -633,8 +633,8 @@ void RenderMartUI(s16 showPrice)
         else
             group->baseY = 86;
 
-        sp0[0] = -gArrowBounceOffsets[(gMain.systemFrameCount % 30) / 5];
-        sp0[1] = gArrowBounceOffsets[(gMain.systemFrameCount % 30) / 5];
+        sp0[0] = -gArrowBounceOffsets[CyclePhase(6,5,gMain.systemFrameCount)];
+        sp0[1] = gArrowBounceOffsets[CyclePhase(6,5,gMain.systemFrameCount)];
         sp4[0] = sp0[0];
         sp4[1] = sp0[1];
         if (!gCurrentPinballGame->evolutionShopActive)
@@ -780,18 +780,18 @@ void AnimateCoinReward(void)
             if (gCurrentPinballGame->coinsAwarded < gCurrentPinballGame->coinRewardAmount)
             {
                 var1 = gCurrentPinballGame->coinRewardTimer - 1;
-                if (var1 % 9 == 0)
+                if (TriggerEvery(9,var1))
                 {
                     if (gCurrentPinballGame->coinRewardFastPayout)
                     {
-                        var2 = (var1 % 18) / 9;
+                        var2 = ToggleEvery(9,var1);
                         gCurrentPinballGame->coinBounceTimer[var2] = 17;
                         gCurrentPinballGame->coinSpritePos[var2].x = 188;
                         gCurrentPinballGame->coinSpritePos[var2].y = 140;
                         m4aSongNumStart(SE_COIN_COLLECTED);
                         gCurrentPinballGame->coins += gCurrentPinballGame->coinRewardAmount - gCurrentPinballGame->coinsAwarded;
-                        if (gCurrentPinballGame->coins > 99)
-                            gCurrentPinballGame->coins = 99;
+                        if (gCurrentPinballGame->coins > MAX_COINS)
+                            gCurrentPinballGame->coins = MAX_COINS;
 
                         gCurrentPinballGame->scoreAddedInFrame = (gCurrentPinballGame->coinRewardAmount - gCurrentPinballGame->coinsAwarded) * SCORE_COIN_COLLECTED;
                         gCurrentPinballGame->coinRewardTimer = (gCurrentPinballGame->coinRewardAmount * 9) + 1;
@@ -799,15 +799,15 @@ void AnimateCoinReward(void)
                     }
                     else
                     {
-                        var2 = (var1 % 18) / 9;
+                        var2 = ToggleEvery(9,var1);
                         gCurrentPinballGame->coinBounceTimer[var2] = 17;
                         gCurrentPinballGame->coinSpritePos[var2].x = 188;
                         gCurrentPinballGame->coinSpritePos[var2].y = 140;
                         gCurrentPinballGame->coinsAwarded++;
                         m4aSongNumStart(SE_COIN_COLLECTED);
                         gCurrentPinballGame->coins++;
-                        if (gCurrentPinballGame->coins > 99)
-                            gCurrentPinballGame->coins = 99;
+                        if (gCurrentPinballGame->coins > MAX_COINS)
+                            gCurrentPinballGame->coins = MAX_COINS;
 
                         gCurrentPinballGame->scoreAddedInFrame = SCORE_COIN_COLLECTED;
                     }
@@ -882,7 +882,7 @@ void AnimateTotodileEggDelivery(void)
 
     var0 = 0;
     group = &gMain.spriteGroups[SG_RUBY_TOTODILE_EGG_DELIVERY];
-    if (gPikaSaverFrameData[gCurrentPinballGame->totodileDeliveryFrame][1] > gCurrentPinballGame->totodileDeliveryTimer)
+    if (gTotodileDeliveryFrameData[gCurrentPinballGame->totodileDeliveryFrame][1] > gCurrentPinballGame->totodileDeliveryTimer)
     {
         gCurrentPinballGame->totodileDeliveryTimer++;
     }
@@ -923,7 +923,7 @@ void AnimateTotodileEggDelivery(void)
 
     group->baseX = gCurrentPinballGame->eggDeliveryX / 20 - gCurrentPinballGame->cameraXOffset;
     group->baseY = gCurrentPinballGame->eggDeliveryY / 20 - gCurrentPinballGame->cameraYOffset;
-    var0 = gPikaSaverFrameData[gCurrentPinballGame->totodileDeliveryFrame][0];
+    var0 = gTotodileDeliveryFrameData[gCurrentPinballGame->totodileDeliveryFrame][0];
     for (i = 0; i < 6; i++)
     {
         oamSimple = &group->oam[i];
@@ -960,13 +960,13 @@ void AnimateAerodactylEggDelivery(void)
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
     u16 *dst;
-    s16 var0;
+    s16 eggCycleIx;
 
-    var0 = (gCurrentPinballGame->eggDropTimer % 56) / 8;
+    eggCycleIx = CyclePhase(7,8,gCurrentPinballGame->eggDropTimer);
     group = &gMain.spriteGroups[SG_RUBY_AERODACTLY_EGG_DELIVERY];
     if (gCurrentPinballGame->eggDropTimer < 130)
     {
-        if (gCurrentPinballGame->eggDropTimer % 36U == 0)
+        if (TriggerEvery(36,gCurrentPinballGame->eggDropTimer))
             m4aSongNumStart(SE_AERODACTYL_EGG_FLIGHT);
 
         gCurrentPinballGame->eggDropTimer++;
@@ -977,8 +977,8 @@ void AnimateAerodactylEggDelivery(void)
 
         if (gCurrentPinballGame->eggDropTimer < 78)
         {
-            gCurrentPinballGame->portraitOffsetX = gCurrentPinballGame->eggDeliveryX / 20 - gFlyingCreatureCameraOffsets[var0].x;
-            gCurrentPinballGame->portraitOffsetY = gCurrentPinballGame->eggDeliveryY / 20 - gFlyingCreatureCameraOffsets[var0].y;
+            gCurrentPinballGame->portraitOffsetX = gCurrentPinballGame->eggDeliveryX / 20 - gFlyingCreatureCameraOffsets[eggCycleIx].x;
+            gCurrentPinballGame->portraitOffsetY = gCurrentPinballGame->eggDeliveryY / 20 - gFlyingCreatureCameraOffsets[eggCycleIx].y;
         }
         else
         {
@@ -1005,9 +1005,9 @@ void AnimateAerodactylEggDelivery(void)
     {
         oamSimple = &group->oam[i];
         dst = (u16 *)&gOamBuffer[oamSimple->oamId];
-        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[var0][i * 3 + 0];
-        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[var0][i * 3 + 1];
-        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[var0][i * 3 + 2];
+        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[eggCycleIx][i * 3 + 0];
+        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[eggCycleIx][i * 3 + 1];
+        *dst++ = gAerodactylEggDeliveryCutsceneFramesets[eggCycleIx][i * 3 + 2];
 
         gOamBuffer[oamSimple->oamId].x += group->baseX;
         gOamBuffer[oamSimple->oamId].y += group->baseY;
@@ -1626,7 +1626,7 @@ void InitEggMode(void)
     gCurrentPinballGame->waypointSubTimer = 0;
     gCurrentPinballGame->walkMonXVelocity = 0;
     gCurrentPinballGame->walkMonYVelocity = 0;
-    gCurrentPinballGame->creatureHitCooldown = 0;
+    gCurrentPinballGame->catchMonInvulnFrames = 0;
     gCurrentPinballGame->captureFlashTimer = 0;
 }
 
@@ -1779,7 +1779,7 @@ void UpdateEggMode(void)
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 24) / 8;
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + CyclePhase(3,8,gMain.systemFrameCount);
                 tempVec2.x = MulCos(7, angle);
                 tempVec2.y = MulSin(-7, angle);
             }
@@ -1845,13 +1845,15 @@ void UpdateEggMode(void)
         }
         else
         {
-            if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].specialEggFlag)
+            if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].hatchWalk3FrameCycleFlag)
             {
-                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 24) / 8;
+                //3 frame cycle: x,x+1,x+2 :: Used for hoppers/floaters
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + CyclePhase(3,8,gMain.systemFrameCount);
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 32) / 8 - ((gMain.systemFrameCount % 32) / 24) * 2;
+                //4 frame cycle: x,x+1,x+2,x+1 :: Used for walkers
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + CyclePhase(4,8,gMain.systemFrameCount) - ((gMain.systemFrameCount % (4*8)) / (3*8)) * 2;
             }
 
             gCurrentPinballGame->walkMonXPos += tempVec2.x;
@@ -1906,9 +1908,9 @@ void UpdateEggMode(void)
             gOamBuffer[oamSimple->oamId].y = oamSimple->yOffset + group->baseY;
         }
 
-        if (gCurrentPinballGame->creatureHitCooldown)
+        if (gCurrentPinballGame->catchMonInvulnFrames)
         {
-            gCurrentPinballGame->creatureHitCooldown--;
+            gCurrentPinballGame->catchMonInvulnFrames--;
         }
         else
         {
@@ -1920,7 +1922,7 @@ void UpdateEggMode(void)
             if (squaredDistance < 82)
             {
                 gCurrentPinballGame->creatureHitCount++;
-                gCurrentPinballGame->creatureHitCooldown = 4;
+                gCurrentPinballGame->catchMonInvulnFrames = CATCH_MON_INVULN_FRAMES;
                 gCurrentPinballGame->captureFlashTimer = 20;
                 if (gCurrentPinballGame->creatureHitCount > 1)
                     gCurrentPinballGame->boardSubState = EGG_HATCH_SUBSTATE_SETUP_CATCH_ANIMATION;

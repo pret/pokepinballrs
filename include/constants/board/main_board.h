@@ -4,6 +4,13 @@
 #include "center_screen_states.h"
 #include "constants/anglemath.h"
 #include "constants/score.h"
+#include "constants/catch_mon.h"
+
+#define PIKA_CHARGE_STAGES 12
+#define PIKA_CHARGE_PER_STAGE 14
+#define PIKA_CHARGE_MAX (PIKA_CHARGE_STAGES * PIKA_CHARGE_PER_STAGE)
+#define PIKA_CHARGE_STAGE_FULL_REPORTED (PIKA_CHARGE_STAGES + 1)
+#define PIKA_CHARGE_STAGE_EMPTY 0
 
 #define SAVER_WARNING_FLASH_TIME TICKS_FOR_TIME(0,5)
 

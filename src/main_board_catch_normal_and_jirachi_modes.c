@@ -74,7 +74,7 @@ void InitCatchEmMode(void)
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + CATCH_MODE_TIME;
     gCurrentPinballGame->timerBonus = 0;
     gCurrentPinballGame->creatureHitCount = 0;
-    gCurrentPinballGame->creatureHitCooldown = 0;
+    gCurrentPinballGame->catchMonInvulnFrames = 0;
     gCurrentPinballGame->captureFlashTimer = 0;
     gCurrentPinballGame->catchTilesBoardAcknowledged = 0;
     gCurrentPinballGame->catchSequentialTilesRevealed = 0;
@@ -276,8 +276,8 @@ void UpdateCatchEmMode(void)
             gCurrentPinballGame->stageTimer++;
         }
         DrawCatchMonBoardSprite();
-        if (gCurrentPinballGame->creatureHitCooldown)
-            gCurrentPinballGame->creatureHitCooldown--;
+        if (gCurrentPinballGame->catchMonInvulnFrames)
+            gCurrentPinballGame->catchMonInvulnFrames--;
         break;
     case CATCH_EM_SUBSTATE_END_CATCH_HIT_PHASE:
         CleanupCatchMonBoardSprite();
@@ -316,7 +316,7 @@ void InitJirachiBonus(void)
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + JIRACHI_MODE_TIME;
     gCurrentPinballGame->timerBonus = 0;
     gCurrentPinballGame->creatureHitCount = 0;
-    gCurrentPinballGame->creatureHitCooldown = 0;
+    gCurrentPinballGame->catchMonInvulnFrames = 0;
     gCurrentPinballGame->captureFlashTimer = 0;
     gCurrentPinballGame->jirachiWaypointTimer = 0;
     gCurrentPinballGame->jirachiLogicX = 900;
@@ -518,8 +518,8 @@ void UpdateJirachiBonus(void)
 
         gCurrentPinballGame->stageTimer++;
         DrawJirachiSprites();
-        if (gCurrentPinballGame->creatureHitCooldown)
-            gCurrentPinballGame->creatureHitCooldown--;
+        if (gCurrentPinballGame->catchMonInvulnFrames)
+            gCurrentPinballGame->catchMonInvulnFrames--;
 
         if (gCurrentPinballGame->eventTimerType
             && gCurrentPinballGame->eventTimer < 2
@@ -540,8 +540,8 @@ void UpdateJirachiBonus(void)
             gCurrentPinballGame->boardSubState = JIRACHI_CATCH_SUBSTATE_BOARD_STATE_CLEANUP;
 
         DrawJirachiSprites();
-        if (gCurrentPinballGame->creatureHitCooldown)
-            gCurrentPinballGame->creatureHitCooldown--;
+        if (gCurrentPinballGame->catchMonInvulnFrames)
+            gCurrentPinballGame->catchMonInvulnFrames--;
         break;
     case JIRACHI_CATCH_SUBSTATE_BOARD_STATE_CLEANUP:
         DrawJirachiSprites();
@@ -573,15 +573,15 @@ void UpdateJirachiBonus(void)
 void LoadCatchSpriteGraphics(void)
 {
     s16 i;
-    s16 catchIndex;
+    s16 catchSpriteIndex;
     const u8 *gfx[3];
     const u16 *pal[3];
 
-    catchIndex = gSpeciesInfo[gCurrentPinballGame->currentSpecies].catchIndex;
+    catchSpriteIndex = gSpeciesInfo[gCurrentPinballGame->currentSpecies].catchSpriteIndex;
     for (i = 0; i < 3; i++)
     {
-        gfx[i] = gCatchSpriteGfxPtrs[catchIndex / 5][(i + (catchIndex % 5) * 3)];
-        pal[i] = gCatchMonPaletteGroups[catchIndex / 5][i * 5 + catchIndex % 5];
+        gfx[i] = gCatchSpriteGfxPtrs[catchSpriteIndex / 5][(i + (catchSpriteIndex % 5) * 3)];
+        pal[i] = gCatchMonPaletteGroups[catchSpriteIndex / 5][i * 5 + catchSpriteIndex % 5];
     }
 
     for (i = 0; i < 3; i++)
@@ -595,13 +595,13 @@ void LoadCatchSpriteGraphics(void)
 
 void LoadMonFieldSpriteGraphics(void)
 {
-    s16 eggIndex;
+    s16 hatchSpriteIndex;
     const u8 *src0;
     const Palette *src1;
 
-    eggIndex= gSpeciesInfo[gCurrentPinballGame->currentSpecies].eggIndex;
-    src0 = gMonHatchSpriteGroupGfx[eggIndex / 6][eggIndex % 6];
-    src1 = &gMonHatchSpriteGroupPals[eggIndex / 6][eggIndex % 6];
+    hatchSpriteIndex= gSpeciesInfo[gCurrentPinballGame->currentSpecies].hatchSpriteIndex;
+    src0 = gMonHatchSpriteGroupGfx[hatchSpriteIndex / 6][hatchSpriteIndex % 6];
+    src1 = &gMonHatchSpriteGroupPals[hatchSpriteIndex / 6][hatchSpriteIndex % 6];
     DmaCopy16(3, src0, gHatchedWalkerAnimTileBuffer, 0x10E0);
     DmaCopy16(3, src1, gCatchSpritePaletteBuffer, PLTT_SLOT_SIZE);
 }
@@ -614,7 +614,7 @@ void DrawCatchMonBoardSprite(void)
     s16 priority;
     s16 index;
 
-    index = (gMain.fieldFrameCount % 50) / 25;
+    index = ToggleEvery(25,gMain.fieldFrameCount);
     group = gMain.fieldSpriteGroups[FIELD_SG_CATCH_MON_ENTITY];
     if (!group->active)
         return;
@@ -690,7 +690,7 @@ void DrawJirachiSprites(void)
     s16 priority;
     s16 var1;
 
-    index = (gMain.fieldFrameCount % 50) / 25;
+    index = ToggleEvery(25,gMain.fieldFrameCount);
     group = gMain.fieldSpriteGroups[FIELD_SG_CATCH_MON_ENTITY];
     if (group->active)
     {

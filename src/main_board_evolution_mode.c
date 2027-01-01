@@ -3,6 +3,7 @@
 #include "main.h"
 #include "constants/bg_music.h"
 #include "constants/board/main_board.h"
+#include "constants/evo_method.h"
 
 #define EVO_MODE_TIME TICKS_FOR_TIME(2,0)
 #define EVO_SAVER_TIME TICKS_FOR_TIME(1,0)
@@ -52,24 +53,24 @@ void InitEvolutionMode(void)
     gCurrentPinballGame->saverTimeRemaining = EVO_SAVER_TIME;
     if (gCurrentPinballGame->currentSpecies == SPECIES_WURMPLE)
     {
-        gCurrentPinballGame->evoItemGfxIndex = 0;
+        gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_XP;
     }
     else if (gCurrentPinballGame->currentSpecies == SPECIES_GLOOM)
     {
         if (gMain.selectedField == FIELD_RUBY)
-            gCurrentPinballGame->evoItemGfxIndex = 1;
+            gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_LEAF;
         else
-            gCurrentPinballGame->evoItemGfxIndex = 7;
+            gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_SUN;
     }
     else if (gCurrentPinballGame->currentSpecies == SPECIES_CLAMPERL)
     {
-        gCurrentPinballGame->evoItemGfxIndex = 3;
+        gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_LINK;
     }
     else
     {
         gCurrentPinballGame->evoItemGfxIndex = gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionMethod - 1;
-        if (gCurrentPinballGame->evoItemGfxIndex < 0)
-            gCurrentPinballGame->evoItemGfxIndex = 0;
+        if (gCurrentPinballGame->evoItemGfxIndex < EVO_ITEM_IX_XP)
+            gCurrentPinballGame->evoItemGfxIndex = EVO_ITEM_IX_XP;
     }
 
     DmaCopy16(3, gTimer_Default_Pal, BG_PLTT_SLOT(PAL_IX_HUD), PLTT_SLOT_SIZE);
@@ -260,7 +261,7 @@ void UpdateEvolutionMode(void)
                     for (i = 0; i <= var0; i++)
                     {
                         for (j = 2; j < 12; j++)
-                            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((j + 15),i)] = 0xC100;
+                            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((j + 15),i)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
                     }
 
                     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
@@ -272,7 +273,7 @@ void UpdateEvolutionMode(void)
                     for (i = 0; i <= var0; i ++)
                     {
                         for (j = 2; j < 12; j++)
-                            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((j + 15),i)] = 0x1FF;
+                            gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((j + 15),i)] = TILEMAP_BLANK_TILE;
                     }
 
                     DmaCopy16(3, gBG0TilemapBuffer, BG_VRAM_ADDR_WAS_CAUGHT_BACKDROP_TILEMAP, SIZE_OF_VRAM_WAS_CAUGHT_BACKDROP_TILEMAP);
@@ -316,12 +317,12 @@ void UpdateEvolutionMode(void)
                 if (gCurrentPinballGame->bonusMonEvoCount < 99)
                     gCurrentPinballGame->bonusMonEvoCount++;
 
-                if (gCurrentPinballGame->caughtMonCount == 15)
+                if (gCurrentPinballGame->caughtMonCount == FREE_LIFE_AT_CAUGHT_COUNT)
                     gCurrentPinballGame->oneUpAnimTimer = 92;
             }
 
             gCurrentPinballGame->caughtMonCount++;
-            if (gCurrentPinballGame->caughtMonCount == 15)
+            if (gCurrentPinballGame->caughtMonCount == FREE_LIFE_AT_CAUGHT_COUNT)
                 gCurrentPinballGame->oneUpAnimTimer = 92;
 
             if (gCurrentPinballGame->bonusMonEvoCount < 99)
@@ -384,7 +385,7 @@ void UpdateEvolutionItemAnimation(void)
     int squaredDistance;
     s16 index;
 
-    index = (gMain.systemFrameCount % 75) / 3;
+    index = CyclePhase(25,3,gMain.systemFrameCount);
     group = gMain.fieldSpriteGroups[FIELD_SG_EVO_ITEM];
     if (gCurrentPinballGame->evoItemAppearTimer)
     {

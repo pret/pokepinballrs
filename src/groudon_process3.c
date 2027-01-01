@@ -1022,7 +1022,7 @@ void UpdateGroudonFieldEntities(void)
         }
         else if (gCurrentPinballGame->ballGrabTimer >= 6)
         {
-            varSL = (gCurrentPinballGame->ballGrabTimer % 15) / 5 + 1;
+            varSL = CyclePhase(3,5,gCurrentPinballGame->ballGrabTimer) + 1;
             if (gCurrentPinballGame->ballGrabShakeTimer > 0)
             {
                 if (gCurrentPinballGame->ballGrabShakeTimer == 7)
@@ -1107,7 +1107,7 @@ void UpdateGroudonFieldEntities(void)
             gCurrentPinballGame->projectileFlightTimer--;
             if (gCurrentPinballGame->projectileFlightTimer >= 10)
             {
-                varSL = (gCurrentPinballGame->projectileFlightTimer % 8) / 4 + gCurrentPinballGame->projectileDirection * 2;
+                varSL = ToggleEvery(4, gCurrentPinballGame->projectileFlightTimer) + gCurrentPinballGame->projectileDirection * 2;
                 if (squaredDistance <= 240
                     && !gCurrentPinballGame->ballRespawnState
                     && gCurrentPinballGame->ballGrabTimer < 600)
@@ -1703,13 +1703,13 @@ void AnimateGroudonBackground(void)
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
 
-    var0 = gGroudonLavaPaletteAnimIndices[(gMain.systemFrameCount % 144) / 24];
+    var0 = gGroudonLavaPaletteAnimIndices[CyclePhase(6,24,gMain.systemFrameCount)];
 
     //Steps at half palette stride?
     DmaCopy16(3, &gGroudonLavaPaletteCycleData[var0 * 0x10], BG_PLTT_SLOT(PAL_IX_0), PLTT_SLOT_SIZE);
     DmaCopy16(3, &gGroudonLavaPaletteCycleData[(var0 + 4) * 0x10], BG_PLTT_SLOT(PAL_IX_4), PLTT_SLOT_SIZE);
 
-    var0 = gGroudonBgTileAnimIndices[(gMain.systemFrameCount % 96) / 24];
+    var0 = gGroudonBgTileAnimIndices[CyclePhase(4,24,gMain.systemFrameCount)];
     for (i = 0; i < 4; i++)
     {
         group = &gMain.spriteGroups[SG_GROUDON_CRYSTAL_BASE + i];
