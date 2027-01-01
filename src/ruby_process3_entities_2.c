@@ -47,7 +47,7 @@ void UpdateNuzleafEntity(void)
     switch (gCurrentPinballGame->nuzleafEntityState)
     {
     case NUZLEAF_STATE_IDLE_CYCLE:
-        nextTileIx = (gMain.systemFrameCount % 36) / 18;
+        nextTileIx = ToggleEvery(18,gMain.systemFrameCount);
         oamIx = nextTileIx;
         break;
     case NUZLEAF_STATE_HIT_ON_RAMP:
@@ -324,7 +324,7 @@ void RubyPond_EntityLogic(void)
             break;
         case WHISCASH_STATE_SITTING:
             // Alternates between frame 4 and 5
-            gCurrentPinballGame->whiscashFrameIx = (gCurrentPinballGame->whiscashStateTimer % 44) / 22 + 4;
+            gCurrentPinballGame->whiscashFrameIx = ToggleEvery(22,gCurrentPinballGame->whiscashStateTimer) + 4;
             gCurrentPinballGame->whiscashStateTimer++;
             break;
         case WHISCASH_STATE_ABSORB_ZONE_HIT:
@@ -491,10 +491,10 @@ void RubyPond_EntityLogic(void)
             if (gCurrentPinballGame->whiscashFrameIx == WHISCASH_FRAME_GONE_AFTER_HIT)
             {
                 gCurrentPinballGame->screenShakeX = gWhiscashShakeOffsets[gCurrentPinballGame->whiscashStateTimer % 8];
-                if (gCurrentPinballGame->whiscashStateTimer % 4 == 0)
+                if (TriggerEvery(4,gCurrentPinballGame->whiscashStateTimer))
                     MPlayStart(&gMPlayInfo_SE3, &se_whiscash_splashdown);
 
-                if (gCurrentPinballGame->whiscashStateTimer % 10 == 0)
+                if (TriggerEvery(10,gCurrentPinballGame->whiscashStateTimer))
                     PlayRumble(12);
             }
             break;
@@ -544,7 +544,7 @@ void RubyPond_EntityLogic(void)
 
             if (gCurrentPinballGame->pondBumperStates[0] == 10)
             {
-                if (gCurrentPinballGame->rubyPondChangeTimer % 8 == 0 && gCurrentPinballGame->rubyPondChangeTimer / 8 == 8)
+                if (TriggerEvery(8,gCurrentPinballGame->rubyPondChangeTimer) && gCurrentPinballGame->rubyPondChangeTimer / 8 == 8)
                 {
                     // Can't switch to Whiscash if in a catch/hatch/etc state, or if it hasn't yet hit a threshold
                     // of pond states first.
@@ -680,11 +680,11 @@ void RubyPond_EntityLogic(void)
         break;
     case RUBY_POND_STATE_LOTAD:
         gCurrentPinballGame->rubyBumperLogicPosition[0].x = 1210;
-        gCurrentPinballGame->rubyBumperLogicPosition[0].y = gLotadBobOffsets[(gCurrentPinballGame->globalAnimFrameCounter % 60) / 10] + 1300;
+        gCurrentPinballGame->rubyBumperLogicPosition[0].y = gLotadBobOffsets[CyclePhase(6,10,gCurrentPinballGame->globalAnimFrameCounter)] + 1300;
         gCurrentPinballGame->rubyBumperLogicPosition[1].x = 1600;
-        gCurrentPinballGame->rubyBumperLogicPosition[1].y = gLotadBobOffsets[((gCurrentPinballGame->globalAnimFrameCounter + 20) % 60) / 10] + 1410;
+        gCurrentPinballGame->rubyBumperLogicPosition[1].y = gLotadBobOffsets[CyclePhase(6,10,(gCurrentPinballGame->globalAnimFrameCounter + 20))] + 1410;
         gCurrentPinballGame->rubyBumperLogicPosition[2].x = 1370;
-        gCurrentPinballGame->rubyBumperLogicPosition[2].y = gLotadBobOffsets[((gCurrentPinballGame->globalAnimFrameCounter + 40) % 60) / 10] + 1660;
+        gCurrentPinballGame->rubyBumperLogicPosition[2].y = gLotadBobOffsets[CyclePhase(6,10,(gCurrentPinballGame->globalAnimFrameCounter + 40))] + 1660;
         break;
     case RUBY_POND_STATE_CHINCHOU_SINGLE_CLOCKWISE:
         tempVec.x = gChinchouWaypointPositions[gCurrentPinballGame->chinchouWaypointTarget].x * 10 - gCurrentPinballGame->rubyBumperLogicPosition[0].x;
@@ -818,7 +818,7 @@ void RubyPondTriBumperHandleHitAndDraw(void)
             }
             else
             {
-                var0 = (gCurrentPinballGame->globalAnimFrameCounter % 50) / 25;
+                var0 = ToggleEvery(25,gCurrentPinballGame->globalAnimFrameCounter);
             }
 
             DmaCopy16(3, gLotadBumper_Gfx[var0], OBJ_VRAM_ADDR_RUBY_BUMPER(i), SIZE_OF_VRAM_RUBY_BUMPER_TILES);
@@ -846,7 +846,7 @@ void RubyPondTriBumperHandleHitAndDraw(void)
             }
             else
             {
-                var0 = (gCurrentPinballGame->globalAnimFrameCounter % 50) / 25;
+                var0 = ToggleEvery(25,gCurrentPinballGame->globalAnimFrameCounter);
             }
 
             DmaCopy16(3, gChinchouBumper_Gfx[var0], OBJ_VRAM_ADDR_RUBY_BUMPER(i), SIZE_OF_VRAM_RUBY_BUMPER_TILES);
@@ -885,7 +885,7 @@ void AnimateSharpedoEntity(void)
     s16 index;
     s16 oamIx;
 
-    index = (gMain.systemFrameCount % 55) / 11;
+    index = CyclePhase(5,11,gMain.systemFrameCount);
     group = &gMain.spriteGroups[SG_RUBY_SHARPEDO];
     DmaCopy16(3, gRubyBoardSharpedo_Gfx[gCurrentPinballGame->sharpedoNextTileIx], OBJ_VRAM_ADDR_SHARPEDO_TILES, SIZE_OF_VRAM_SHARPEDO_TILES);
     if (gCurrentPinballGame->catchHoleAnimFrame)

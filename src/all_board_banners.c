@@ -11,7 +11,7 @@ extern void RenderBannerSlideAnimation(void);
 extern const struct SongHeader se_catch_evo_banner;
 
 // Rom_2 data
-extern const u16 gModeBannerOamAttributes[14][45];
+extern const u16 gModeBannerOamAttributes[7][15*3];
 
 void ProcessBannerCameraTransition(void)
 {
@@ -128,7 +128,7 @@ void RenderBannerSlideAnimation(void)
     spriteGroup = gMain.fieldSpriteGroups[FIELD_SG_MAIN_MODE_START_BANNER];
 
     //Alternates between 2 banner graphics every 4 frames
-    frameCount = ((gMain.systemFrameCount & 7) / 4);
+    frameCount = ToggleEvery(4,gMain.systemFrameCount);
 
     if (spriteGroup->active)
     {

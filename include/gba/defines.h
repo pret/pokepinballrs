@@ -98,4 +98,12 @@ Board wrapping starts with the top of the board offset a few rows, as part of th
 // Coordinates are given as if looking into the output of the BG0's layer
 #define TILEMAP_U16_OUTPUT_ADDR_IX(y,x)  y * 0x20 + x
 
+// Value for the tilemapBuffer
+// Note: TileIx used in code is positioned from BGVram CharBlock 1, rather than 0.
+// This index takes in the 0 based index, and adjusts for you.
+#define TILEMAP_BUFFER_VALUE(paletteIx, tileIx) (paletteIx * 0x1000 + (tileIx-0x200))
+
+// Tile 1023; Last tile on CharBlock1 (base = 0x200), used for hud blank for tilemapBuffer. No Palette
+#define TILEMAP_BLANK_TILE 0X1FF
+
 #endif // GUARD_GBA_DEFINES

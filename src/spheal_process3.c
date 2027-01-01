@@ -131,7 +131,7 @@ void InitFrameProcess3_BoardLogic_SphealBoard(void)
     AnimateSphealBackground();
 
     for (i = 0; i < TILEMAP_U16_OUTPUT_ADDR_IX(64,0); i++)
-        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,i)] = 0x200;
+        gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,i)] = TILEMAP_BUFFER_VALUE(PAL_IX_0, 1024);
 
     DmaCopy16(3, &gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(32,0)], BG_VRAM_ADDR_SPHEAL_LAYER_1_TILEMAP, MEM_SIZE_OF_TILEMAP_256_BY_512);
 
@@ -141,7 +141,7 @@ void InitFrameProcess3_BoardLogic_SphealBoard(void)
     {
         u16 tilemapXPos = i % 32 - 2;
         if (tilemapXPos < 28)
-           gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64,i)] = 0x9000;
+           gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64,i)] = TILEMAP_BUFFER_VALUE(PAL_IX_9, 512);
     }
 
     gMain.bgOffsets[1].yOffset = 126;
@@ -767,21 +767,21 @@ void UpdateSphealEntityLogic(void)
                     }
                 }
 
-                gCurrentPinballGame->sphealFramesetIndex[i] = ((gCurrentPinballGame->sphealAnimTimer[i] % 32) / 4) + 30;
+                gCurrentPinballGame->sphealFramesetIndex[i] = CyclePhase(8,4,gCurrentPinballGame->sphealAnimTimer[i]) + 30;
                 gCurrentPinballGame->sphealAnimTimer[i]++;
                 gCurrentPinballGame->sphealEntityCollisionType[i] = SPHEAL_COLLISION_TYPE_INACTIVE;
                 break;
             case SPHEAL_ENTITY_STATE_AWAIT_BOUNCE:
                 gCurrentPinballGame->sphealPositionQ8[i].x += gCurrentPinballGame->sphealVelocity[i].x;
                 gCurrentPinballGame->sphealPositionQ8[i].y += gCurrentPinballGame->sphealVelocity[i].y;
-                gCurrentPinballGame->sphealFramesetIndex[i] = ((gCurrentPinballGame->sphealAnimTimer[i] % 32) / 4) + 30;
+                gCurrentPinballGame->sphealFramesetIndex[i] = CyclePhase(8,4,gCurrentPinballGame->sphealAnimTimer[i]) + 30;
                 gCurrentPinballGame->sphealAnimTimer[i]++;
                 gCurrentPinballGame->sphealEntityCollisionType[i] = SPHEAL_COLLISION_TYPE_INACTIVE;
                 break;
             case SPHEAL_ENTITY_STATE_BOUNCING:
                 gCurrentPinballGame->sphealPositionQ8[i].x += gCurrentPinballGame->sphealVelocity[i].x;
                 gCurrentPinballGame->sphealPositionQ8[i].y += gCurrentPinballGame->sphealVelocity[i].y;
-                gCurrentPinballGame->sphealFramesetIndex[i] = ((gCurrentPinballGame->sphealAnimTimer[i] % 32) / 8) + 26;
+                gCurrentPinballGame->sphealFramesetIndex[i] = CyclePhase(4,8,gCurrentPinballGame->sphealAnimTimer[i]) + 26;
                 gCurrentPinballGame->sphealAnimTimer[i]++;
                 gCurrentPinballGame->sphealEntityCollisionType[i] = SPHEAL_COLLISION_TYPE_INACTIVE;
                 break;
@@ -1119,7 +1119,7 @@ void SphealBoard_PelipperDeliversBall(void)
     }
     else
     {
-        gCurrentPinballGame->deliveryAnimFrameIndex = (gCurrentPinballGame->pelipperFrameTimer % 24) / 6 + 13;
+        gCurrentPinballGame->deliveryAnimFrameIndex = CyclePhase(4,6,gCurrentPinballGame->pelipperFrameTimer) + 13;
         gCurrentPinballGame->pelipperYBobOffset = MulSin(240, gCurrentPinballGame->pelipperFrameTimer * 0x400);
         if (gCurrentPinballGame->pelipperFrameTimer == 0)
             m4aSongNumStart(SE_PELIPPER_SWOOSH);
@@ -1474,7 +1474,7 @@ void AnimateSphealBackground(void)
     s16 i;
     s16 var0;
 
-    var0 = gWaterTilePaletteCycle[(gMain.systemFrameCount % 96) / 24];
+    var0 = gWaterTilePaletteCycle[CyclePhase(4,24,gMain.systemFrameCount)];
     for (i = TILEMAP_U16_OUTPUT_ADDR_IX(8,0); i < TILEMAP_U16_OUTPUT_ADDR_IX(32,0); i++)
         gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(64,i)] = gSphealWaterBackgroundTilemap[i] + var0 * 4;
 
@@ -1530,7 +1530,7 @@ void UpdateSphealResultsScreen(void)
     {
         if (gCurrentPinballGame->sphealKnockdownDisplayCount[0] != gCurrentPinballGame->sphealKnockdownCount[0])
         {
-            if ((gCurrentPinballGame->resultsAnimTimer % 3) == 0)
+            if (TriggerEvery(3,gCurrentPinballGame->resultsAnimTimer))
             {
                 gCurrentPinballGame->sphealKnockdownDisplayCount[0]++;
                 m4aSongNumStart(SE_BONUS_SCORE_TALLIED);
@@ -1546,7 +1546,7 @@ void UpdateSphealResultsScreen(void)
     {
         if (gCurrentPinballGame->sphealKnockdownDisplayCount[1] != gCurrentPinballGame->sphealKnockdownCount[1])
         {
-            if ((gCurrentPinballGame->resultsAnimTimer % 3) == 0)
+            if (TriggerEvery(3,gCurrentPinballGame->resultsAnimTimer))
             {
                 gCurrentPinballGame->sphealKnockdownDisplayCount[1]++;
                 m4aSongNumStart(SE_BONUS_SCORE_TALLIED);

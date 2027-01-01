@@ -78,10 +78,10 @@ void UpdateChikoritaAttackAnimation(void)
     {
         if (gCurrentPinballGame->chikoritaProjectileTimer < 120)
         {
-            if (gCurrentPinballGame->chikoritaProjectileTimer % 8 == 0)
+            if (TriggerEvery(8,gCurrentPinballGame->chikoritaProjectileTimer))
                 m4aSongNumStart(SE_CHIKORITA_LEAF_BLADE);
 
-            index = (gCurrentPinballGame->chikoritaProjectileTimer % 16) / 4;
+            index = CyclePhase(4,4,gCurrentPinballGame->chikoritaProjectileTimer);
             DmaCopy16(3, gChikoritaProjectileTiles[index], OBJ_VRAM_ADDR_CHIKORITA_BLADE_TILES, SIZE_OF_VRAM_CHIKORITA_BLADE_TILES);
             var0 = (gCurrentPinballGame->chikoritaProjectileTimer << 0x10) / 90;
             gCurrentPinballGame->chikoritaProjectileVelX -= 2;
@@ -174,7 +174,7 @@ void AnimateChikoritaSprite(void)
     }
     else
     {
-        index = (gMain.systemFrameCount % 50) / 25;
+        index = ToggleEvery(25,gMain.systemFrameCount);
         if (gCurrentPinballGame->randomSpriteVariantSeed == 1)
         {
             DmaCopy16(3, gRubyChikoritaEntity[index], OBJ_VRAM_ADDR_CHIKORITA_TILES, SIZE_OF_VRAM_CHIKORITA_TILES);

@@ -1466,7 +1466,7 @@ void UpdateLightningGrabEntity(void)
     s16 i;
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
-    s16 var0;
+    s16 grabFrameIx;
     u16 *dst;
     const u16 *src;
 
@@ -1477,7 +1477,7 @@ void UpdateLightningGrabEntity(void)
     gCurrentPinballGame->ballGrabTimer--;
     if (gCurrentPinballGame->ballGrabTimer > 5)
     {
-        var0 = gLightningGrabAnimFrameIndices[(gCurrentPinballGame->ballGrabTimer % 33) / 3];
+        grabFrameIx = gLightningGrabAnimFrameIndices[CyclePhase(11,3,gCurrentPinballGame->ballGrabTimer)];
         if (gCurrentPinballGame->ballGrabShakeTimer > 0)
         {
             if (gCurrentPinballGame->ballGrabShakeTimer == 7)
@@ -1507,9 +1507,9 @@ void UpdateLightningGrabEntity(void)
         {
             gCurrentPinballGame->ballGrabFlashTimer--;
             if (gCurrentPinballGame->ballGrabFlashTimer > 52)
-                var0 = 8;
+                grabFrameIx = 8;
             else if (gCurrentPinballGame->ballGrabFlashTimer > 42)
-                var0 = 9;
+                grabFrameIx = 9;
         }
         else
         {
@@ -1521,7 +1521,7 @@ void UpdateLightningGrabEntity(void)
     }
     else
     {
-        var0 = 8;
+        grabFrameIx = 8;
     }
 
     if (gCurrentPinballGame->ballGrabTimer == 0)
@@ -1544,7 +1544,7 @@ void UpdateLightningGrabEntity(void)
     {
         oamSimple = &group->oam[i];
         dst = (u16*)&gOamBuffer[oamSimple->oamId];
-        src = gRayquazaWhirlwindGrabOamData[var0][i];
+        src = gRayquazaWhirlwindGrabOamData[grabFrameIx][i];
         *dst++ = *src++;
         *dst++ = *src++;
         *dst++ = *src++;
@@ -1997,7 +1997,7 @@ void UpdateRayquazaIntroSequence(void)
                 if (gCurrentPinballGame->introFrameCounter >= 195 && gCurrentPinballGame->introFrameCounter < 205)
                     var0 = gRayquazaCloudScrollPositions[(gCurrentPinballGame->introFrameCounter - 195) / 2];
                 else
-                    var0 = (gCurrentPinballGame->introFrameCounter % 4) / 2;
+                    var0 = ToggleEvery(2,gCurrentPinballGame->introFrameCounter);
 
                 group->baseX = gCurrentPinballGame->orbCollisionPosition.x / 10;
                 group->baseY = gCurrentPinballGame->orbCollisionPosition.y / 10;
@@ -2095,7 +2095,7 @@ void UpdateRayquazaIntroSequence(void)
             if (gCurrentPinballGame->introFrameCounter >= 190 && gCurrentPinballGame->introFrameCounter < 200)
                 var0 = gRayquazaCloudScrollPositions[(gCurrentPinballGame->introFrameCounter - 190) / 2];
             else
-                var0 = (gCurrentPinballGame->introFrameCounter % 4) / 2;
+                var0 = ToggleEvery(2,gCurrentPinballGame->introFrameCounter);
 
             group->baseX = gCurrentPinballGame->orbCollisionPosition.x / 10;
             group->baseY = gCurrentPinballGame->orbCollisionPosition.y / 10;

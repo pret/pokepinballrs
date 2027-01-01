@@ -226,7 +226,7 @@ void Ereader_Communicating(void)
         }
         if (gEReaderStatusAnimSpriteGroup == SG_EREADER_TRANSMITTING) {
             gEReaderGeneralTimer++;
-            if (gEReaderGeneralTimer % 8 == 0) {
+            if (TriggerEvery(8,gEReaderGeneralTimer)) {
                 gEReaderHeaderAnimSpriteGroup = SG_21 - gEReaderHeaderAnimSpriteGroup;
             }
             if (((gLinkStatusResult & 0x7f0000) != 0) &&

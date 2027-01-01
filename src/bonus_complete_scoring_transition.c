@@ -92,28 +92,28 @@ void ProcessBonusBannerAndScoring(void)
     case FIELD_DUSCLOPS:
         if (gCurrentPinballGame->boardState == DUSCLOPS_BOARD_STATE_SCORE_PHASE
             && gCurrentPinballGame->stageTimer < 180)
-            var0 = (gCurrentPinballGame->stageTimer % 24) / 12 + 8;
+            var0 = ToggleEvery(12, gCurrentPinballGame->stageTimer) + 8;
         bonusScore = SCORE_DUSCLOPS_BONUS_COMPLETE;
         break;
     case FIELD_KECLEON:
         if (gCurrentPinballGame->boardState == KECLEON_BOARD_STATE_SCORING && gCurrentPinballGame->stageTimer < 180)
-            var0 = (gCurrentPinballGame->stageTimer % 24) / 12 + 8;
+            var0 = ToggleEvery(12, gCurrentPinballGame->stageTimer) + 8;
         bonusScore = SCORE_KECLEON_BONUS_COMPLETE;
         break;
     case FIELD_KYOGRE:
         if (gCurrentPinballGame->boardState == LEGENDARY_BOARD_STATE_SUCCESS_SCORING && gCurrentPinballGame->stageTimer < 180)
-            var0 = (gCurrentPinballGame->stageTimer % 24) / 12 + 8;
+            var0 = ToggleEvery(12, gCurrentPinballGame->stageTimer) + 8;
         bonusScore = SCORE_KYOGRE_BONUS_COMPLETE;
         break;
     case FIELD_GROUDON:
         if (gCurrentPinballGame->boardState == LEGENDARY_BOARD_STATE_SUCCESS_SCORING
             && gCurrentPinballGame->stageTimer < 180)
-            var0 = (gCurrentPinballGame->stageTimer % 24) / 12 + 8;
+            var0 = ToggleEvery(12, gCurrentPinballGame->stageTimer) + 8;
         bonusScore = SCORE_GROUDON_BONUS_COMPLETE;
         break;
     case FIELD_RAYQUAZA:
         if (gCurrentPinballGame->boardState == LEGENDARY_BOARD_STATE_SUCCESS_SCORING && gCurrentPinballGame->stageTimer < 180)
-            var0 = (gCurrentPinballGame->stageTimer % 24) / 12 + 8;
+            var0 = ToggleEvery(12, gCurrentPinballGame->stageTimer) + 8;
         bonusScore = SCORE_RAYQUAZA_BONUS_COMPLETE;
         break;
     }

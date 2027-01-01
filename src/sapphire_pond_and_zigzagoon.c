@@ -54,12 +54,12 @@ void UpdatePelipperPondEntity(void)
     {
     case PELIPPER_STATE_NORMAL:
         gCurrentPinballGame->pelipperYBobOffset = 0;
-        frameId = (gCurrentPinballGame->globalAnimFrameCounter % 50) / 25;
+        frameId = ToggleEvery(25,gCurrentPinballGame->globalAnimFrameCounter);
         gCurrentPinballGame->pelipperPosX = 0;
         gCurrentPinballGame->pelipperPosY = 0;
         break;
     case PELIPPER_STATE_WATCHING_RAMP:
-        frameId = gPelipperIdleFrameIndices[(gCurrentPinballGame->globalAnimFrameCounter % 40) / 10];
+        frameId = gPelipperIdleFrameIndices[CyclePhase(4,10,gCurrentPinballGame->globalAnimFrameCounter)];
         gCurrentPinballGame->pelipperPosX = 0;
         gCurrentPinballGame->pelipperPosY = 0;
         gCurrentPinballGame->pelipperSwallowAnimIndex = 0;
@@ -145,7 +145,7 @@ void UpdatePelipperPondEntity(void)
             gCurrentPinballGame->pelipperPosY = -200;
         }
 
-        index = (gCurrentPinballGame->pelipperFrameTimer % 26) / 2;
+        index = CyclePhase(13,2,gCurrentPinballGame->pelipperFrameTimer);
         frameId = gPelipperFlyAnimTable[index][0];
         gCurrentPinballGame->pelipperYBobOffset = gPelipperFlyAnimTable[index][1] * 10;
         gCurrentPinballGame->pelipperFlyVelX = -12;
@@ -212,7 +212,7 @@ void UpdatePelipperPondEntity(void)
         framesetIx = 9;
         break;
     case PELIPPER_STATE_SWOOP:
-        frameId = (gCurrentPinballGame->pelipperFrameTimer % 24) / 6 + 13;
+        frameId = CyclePhase(4,6,gCurrentPinballGame->pelipperFrameTimer) + 13;
         gCurrentPinballGame->pelipperYBobOffset = MulSin(240, gCurrentPinballGame->pelipperFrameTimer * 0x400);
         if (gCurrentPinballGame->pelipperFrameTimer == 0)
             m4aSongNumStart(SE_PELIPPER_SWOOSH);
@@ -284,7 +284,7 @@ void UpdatePelipperPondEntity(void)
         gCurrentPinballGame->pelipperFrameTimer++;
         break;
     case PELIPPER_STATE_FLY_IN_FROM_RIGHT:
-        index = (gCurrentPinballGame->pelipperFrameTimer % 26) / 2;
+        index = CyclePhase(13,2,gCurrentPinballGame->pelipperFrameTimer);
         frameId = gPelipperFlyAnimTable[index][0] + 4;
         gCurrentPinballGame->pelipperYBobOffset = gPelipperFlyAnimTable[index][1];
         gCurrentPinballGame->pelipperFlyVelX = -12;
@@ -344,7 +344,7 @@ void AnimateWailmerEntity(void)
     s16 index;
     s16 oamIx;
 
-    index = (gCurrentPinballGame->globalAnimFrameCounter % 32) / 16;
+    index = ToggleEvery(16,gCurrentPinballGame->globalAnimFrameCounter);
     group = &gMain.spriteGroups[SG_SAPPHIRE_WAILMER];
     if (gCurrentPinballGame->catchHoleAnimFrame)
         index = gCurrentPinballGame->catchHoleAnimFrame;
@@ -375,7 +375,7 @@ void UpdateZigzagoonEntity(void)
     switch (gCurrentPinballGame->zigzagoonState)
     {
     case ZIGZAGOON_STATE_SITTING:
-        gCurrentPinballGame->zigzagoonGfxFrame = (gCurrentPinballGame->globalAnimFrameCounter % 50) / 25 + 2;
+        gCurrentPinballGame->zigzagoonGfxFrame = ToggleEvery(25,gCurrentPinballGame->globalAnimFrameCounter) + 2;
         gCurrentPinballGame->zigzagoonOamFrame = gCurrentPinballGame->zigzagoonGfxFrame + 1;
         gCurrentPinballGame->zigzagoonShockWallActive = FALSE;
         break;
@@ -506,7 +506,7 @@ void DrawZigzagoonAndRouletteStopPrompt(void)
         if (gCurrentPinballGame->zigzagoonShockWallActive)
         {
             group->baseY = 260 - gCurrentPinballGame->cameraYOffset;
-            index = (gCurrentPinballGame->globalAnimFrameCounter % 50) / 25;
+            index = ToggleEvery(25,gCurrentPinballGame->globalAnimFrameCounter);
             DmaCopy16(3, &gZigzagoonShockWallIndicator_Gfx[index], OBJ_VRAM_ADDR_ZIGZAGOON_SPEECH_BUBBLE_TILES, SIZE_OF_ZIGZAGOON_SPEECH_BUBBLE_TILES);
         }
         else

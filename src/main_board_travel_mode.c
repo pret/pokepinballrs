@@ -86,7 +86,7 @@ void UpdateTravelMode(void)
             gCurrentPinballGame->travelTrackerExitSequenceTimer = 0;
         }
 
-        var0 = (gCurrentPinballGame->stageTimer % 40) / 10;
+        var0 = CyclePhase(4,10,gCurrentPinballGame->stageTimer);
         gCurrentPinballGame->stageTimer++;
         if (var0 == 0)
         {

@@ -269,10 +269,10 @@ void GivePrize(void)
 
             if (gCurrentPinballGame->outcomeFrameCounter == 4)
             {
-                gCurrentPinballGame->pikaChargeTarget = 168;
-                gCurrentPinballGame->pikaChargeProgress = 168;
-                gCurrentPinballGame->prevChargeFillValue = 13;
-                gCurrentPinballGame->chargeFillValue = 13;
+                gCurrentPinballGame->pikaChargeTarget = PIKA_CHARGE_MAX;
+                gCurrentPinballGame->pikaChargeProgress = PIKA_CHARGE_MAX;
+                gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+                gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
                 gCurrentPinballGame->fullChargeSlideAnimTimer = 0;
                 gCurrentPinballGame->chargeIndicatorYOffset = 120;
                 gCurrentPinballGame->fullChargeIndicatorBlinkTimer = 60;
@@ -298,10 +298,10 @@ void GivePrize(void)
                 gCurrentPinballGame->pichuWalkMode = 1;
                 gCurrentPinballGame->pichuEntranceTimer = 800;
                 gCurrentPinballGame->outLanePikaPosition = PIKA_LEFT_SIDE;
-                gCurrentPinballGame->pikaChargeTarget = 168;
-                gCurrentPinballGame->pikaChargeProgress = 168;
-                gCurrentPinballGame->prevChargeFillValue = 13;
-                gCurrentPinballGame->chargeFillValue = 13;
+                gCurrentPinballGame->pikaChargeTarget = PIKA_CHARGE_MAX;
+                gCurrentPinballGame->pikaChargeProgress = PIKA_CHARGE_MAX;
+                gCurrentPinballGame->prevChargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
+                gCurrentPinballGame->chargeFillStage = PIKA_CHARGE_STAGE_FULL_REPORTED;
                 gCurrentPinballGame->fullChargeSlideAnimTimer = 0;
                 gCurrentPinballGame->chargeIndicatorYOffset = 120;
                 gCurrentPinballGame->fullChargeIndicatorBlinkTimer = 60;
@@ -522,7 +522,7 @@ void RunMonCaptureSequence(void)
     u16 *dst;
     const u16 *src;
 
-    if (gCurrentPinballGame->gravityStrengthIndex != 0)
+    if (gCurrentPinballGame->physicsPass != 0)
         return;
 
     // Handle counter increment logic
@@ -1154,7 +1154,7 @@ void RunMonCaptureSequence(void)
             {
                 for (i = 1; i <= 10; i++)
                 {
-                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = 0xC100;
+                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 768);
                 }
             }
 
@@ -1169,7 +1169,7 @@ void RunMonCaptureSequence(void)
             {
                 for (i = 1; i <= 10; i++)
                 {
-                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = 511;
+                    gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX((i + 15), j)] = TILEMAP_BLANK_TILE;
                 }
             }
 
@@ -1288,7 +1288,7 @@ void RunMonCaptureSequence(void)
 
             gCurrentPinballGame->caughtMonCount++;
 
-            if (gCurrentPinballGame->caughtMonCount == 15)
+            if (gCurrentPinballGame->caughtMonCount == FREE_LIFE_AT_CAUGHT_COUNT)
                 gCurrentPinballGame->oneUpAnimTimer = 90;
 
             if (gCurrentPinballGame->bonusCatchCount <= 98)
@@ -1313,7 +1313,7 @@ void RunMonCaptureSequence(void)
             gCurrentPinballGame->boardState = LEGENDARY_BOARD_STATE_CATCH_BANNER;
             gCurrentPinballGame->caughtMonCount++;
 
-            if (gCurrentPinballGame->caughtMonCount == 15)
+            if (gCurrentPinballGame->caughtMonCount == FREE_LIFE_AT_CAUGHT_COUNT)
                 gCurrentPinballGame->oneUpAnimTimer = 91;
         }
         RegisterCaptureOrEvolution(0);

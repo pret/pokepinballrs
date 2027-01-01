@@ -5,6 +5,7 @@
 #include "constants/fields.h"
 #include "constants/species.h"
 #include "constants/pinball_game.h"
+#include "constants/evo_method.h"
 
 // Rom_1 data
 extern const u16 gWildMonLocations[AREA_COUNT][2][WILD_MON_LOCATION_COUNT];
@@ -27,7 +28,7 @@ void RegisterCaptureOrEvolution(s16 evolved)
         if (gMain.mainState != STATE_GAME_IDLE)
             SaveFile_SetPokedexFlags(gCurrentPinballGame->currentSpecies, SPECIES_DEX_CAUGHT);
 
-        if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionMethod != 0)
+        if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionMethod != EVO_TYPE_NONE)
         {
             if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionTarget < SPECIES_NONE)
             {
@@ -57,7 +58,7 @@ void RegisterCaptureOrEvolution(s16 evolved)
 
         if (gCurrentPinballGame->currentSpecies == SPECIES_WURMPLE)
         {
-            if ((gMain.systemFrameCount & 1) == 0)
+            if ((gMain.systemFrameCount % 2) == 0)
             {
                 if (gMain_saveData.pokedexFlags[SPECIES_SILCOON] < SPECIES_DEX_CAUGHT)
                     gCurrentPinballGame->currentSpecies = SPECIES_SILCOON;
@@ -81,7 +82,7 @@ void RegisterCaptureOrEvolution(s16 evolved)
         }
         else if (gCurrentPinballGame->currentSpecies == SPECIES_CLAMPERL)
         {
-            if ((gMain.systemFrameCount & 1) == 0)
+            if ((gMain.systemFrameCount % 2) == 0)
             {
                 if (gMain_saveData.pokedexFlags[SPECIES_HUNTAIL] < SPECIES_DEX_CAUGHT)
                     gCurrentPinballGame->currentSpecies = SPECIES_HUNTAIL;
@@ -113,7 +114,7 @@ void RegisterCaptureOrEvolution(s16 evolved)
         if (gMain.mainState != STATE_GAME_IDLE)
             SaveFile_SetPokedexFlags(gCurrentPinballGame->currentSpecies, SPECIES_DEX_CAUGHT);
 
-        if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionMethod != 0)
+        if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionMethod != EVO_TYPE_NONE)
         {
             if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].evolutionTarget < SPECIES_NONE)
             {
@@ -284,7 +285,8 @@ void PickSpeciesForCatchEmMode(void)
         if (gBoardConfig.caughtSpeciesCount < 100)
             rand = 1;
 
-        if ((rand == 0 && gCurrentPinballGame->caughtMonCount >= 5) || gCurrentPinballGame->forceSpecialMons)
+        if ((rand == 0 && gCurrentPinballGame->caughtMonCount >= MIN_CAUGHT_FOR_SPECIAL_MONS)
+            || gCurrentPinballGame->forceSpecialMons)
         {
             s16 numSpecialMons = 0;
             gCurrentPinballGame->currentSpecies = 0;
@@ -429,7 +431,8 @@ void PickSpeciesForEggMode(void)
     if (gCurrentPinballGame->lastEggSpecies == SPECIES_PICHU)
         rand = 1;
 
-    if ((rand == 0 && gCurrentPinballGame->caughtMonCount >= 5) || gCurrentPinballGame->forcePichuEgg)
+    if ((rand == 0 && gCurrentPinballGame->caughtMonCount >= MIN_CAUGHT_FOR_SPECIAL_MONS)
+        || gCurrentPinballGame->forcePichuEgg)
     {
         gCurrentPinballGame->currentSpecies = SPECIES_PICHU;
     }

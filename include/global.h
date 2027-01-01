@@ -117,6 +117,14 @@
 #define SIDE_COLLISION_LEFT 1
 #define SIDE_COLLISION_RIGHT 2
 
+#define PHYSICS_PASSES_PER_FRAME 4
+
+#define MAX_LIVES 9
+#define MAX_COINS 99
+#define MAX_CAUGHT_MON_TRACKED 999
+#define FREE_LIFE_AT_CAUGHT_COUNT 15
+#define MIN_CAUGHT_FOR_SPECIAL_MONS 5
+
 struct BgOffsets
 {
     u16 xOffset;
@@ -151,7 +159,7 @@ struct FlipperState
 {
     /*0x00*/ s8 position;
     /*0x01*/ s8 prevPosition;
-    /*0x02*/ s8 collisionFrameIndex;
+    /*0x02*/ s8 collisionFrameIndex; // 0 (still at bottom position), 1-5 (rising), 6 (top position), 7-11 (falling)
     /*0x03*/ s8 movementDirection; //-1 (down) / 0 (still) / 1 (up)
     /*0x04*/ s8 bounceApplied;
     /*0x05*/ s8 collisionMapFrame;
@@ -190,7 +198,7 @@ struct PinballGame
     /*0x01B*/ u8 unk1B;
     /*0x01C*/ bool8 scoreCounterAnimationEnabled;
     /*0x01D*/ u8 fadeSubState;
-    /*0x01E*/ u8 gravityStrengthIndex; // Range: 0-3
+    /*0x01E*/ u8 physicsPass; // Range: 0-3
     /*0x01F*/ u8 ballPhysicsState;
     /*0x020*/ u8 ballInLaunchChute;
     /*0x021*/ u8 launcherCharging;
@@ -224,7 +232,7 @@ struct PinballGame
     /*0x05E*/ u8 filler5E[0x2];
     /*0x060*/ struct Vector16 flipperLaunchVelocity;
     /*0x064*/ s16 prevScrollYTileIx;
-    /*0x066*/ u16 activeBallIndex;
+    /*0x066*/ u16 unk66; // Always 0. Set in each physics processing pass. Possibly a ballState index?
     /*0x068*/ s16 cameraYViewport;
     /*0x06A*/ s16 hudSpriteBaseY;
     /*0x06C*/ u16 timerBonus; //Additional time to be added to next timed event (Only for bonus fields or all timers?)
@@ -348,8 +356,8 @@ struct PinballGame
     /*0x1C4*/ u16 pikaKickbackTimer;
     /*0x1C6*/ s16 pikaChargeTarget;
     /*0x1C8*/ s16 pikaChargeProgress;
-    /*0x1CA*/ s16 chargeFillValue;
-    /*0x1CC*/ s16 prevChargeFillValue;
+    /*0x1CA*/ s16 chargeFillStage;
+    /*0x1CC*/ s16 prevChargeFillStage;
     /*0x1CE*/ u16 chargeFillAnimTimer;
     /*0x1D0*/ u16 fullChargeSlideAnimTimer;
     /*0x1D2*/ u16 unk1D2;
@@ -737,7 +745,7 @@ struct PinballGame
     /*0x5A6*/ u16 captureSequenceFrame;
     /*0x5A8*/ s8 captureSequenceTimer;
     /*0x5A9*/ u8 captureFlashTimer;
-    /*0x5AA*/ u16 creatureHitCooldown;
+    /*0x5AA*/ u16 catchMonInvulnFrames;
     /*0x5AC*/ s32 trapSpinRadius;
     /*0x5B0*/ u16 trapAngleQ16;
     /*0x5B2*/ s8 ballInLowerHalf;

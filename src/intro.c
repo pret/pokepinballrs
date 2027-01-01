@@ -432,10 +432,7 @@ void IntroScene1Torchic_04_LargeSparkle(void)
 
 void IntroScene1Torchic_05_SpeedLineFadeIn(void)
 {
-    int remainder;
-
-    remainder = gIntroFrameCounter % 3;
-    if (remainder == 0)
+    if (TriggerEvery(3,gIntroFrameCounter))
     {
         if (gIntroOverlayFadeStep < 8)
         {
@@ -468,12 +465,12 @@ void IntroScene1Torchic_06_BrightenPokeballFlyTowardsScreen(void)
         DarkenPalette(gIntroScene1TorchicSprites_Pals, (void*)OBJ_PLTT, 0x20, gIntroPalFadeLevel);
     }
 
-    if (gIntroFrameCounter % 3 == 0)
+    if (TriggerEvery(3,gIntroFrameCounter))
         gIntroSpriteEntities[1].animFrame = 1 - gIntroSpriteEntities[1].animFrame;
 
     gIntroBGParams[0].posX--;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
         gIntroBGParams[0].posY--;
 
     gMain.bgOffsets[0].xOffset = gIntroBGParams[0].posX;
@@ -508,7 +505,7 @@ void IntroScene1Torchic_07_TorchicRiseAndBGSplit(void)
     gIntroSpriteEntities[4].posX += 0xB;
     gIntroSpriteEntities[4].posY -= 0x2;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroBGParams[0].posX--;
         gIntroBGParams[0].posY--;
@@ -548,7 +545,7 @@ void IntroScene1Torchic_09_OrangeTextScrolls(void)
 {
     gIntroBGParams[2].posX++;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroSpriteEntities[3].posX--;
         gIntroSpriteEntities[3].posY--;
@@ -793,7 +790,7 @@ void IntroScene2Pikas_16_PikaPairRising(void)
     gIntroBGParams[0].posX--;
     gIntroBGParams[1].posX++;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroBGParams[0].velY--;
         gIntroBGParams[1].velY--;
@@ -829,7 +826,7 @@ void IntroScene2Pikas_18_FlashWhite(void)
     gIntroBGParams[1].posX++;
 
     // TODO same as IntroScene2Pikas_16_PikaPairRising - possible inline function?
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroBGParams[0].velY--;
         gIntroBGParams[1].velY--;
@@ -946,14 +943,15 @@ void IntroScene3Treecko_22_FlipperHitTextScroll(void)
 {
     gIntroBGParams[3].posX--;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroBGParams[0].posX--;
         gIntroBGParams[0].posY++;
         gIntroSpriteEntities[0].posX += 2;
         gIntroSpriteEntities[0].posY -= 2;
     }
-    if (gIntroFrameCounter % 3 == 0)
+
+    if (TriggerEvery(3,gIntroFrameCounter))
     {
         DmaCopy16(3, BG_PLTT_SLOT(PAL_IX_0), gIntroPalSwapBuffer, PLTT_SLOT_SIZE);
         DmaCopy16(3, BG_PLTT_SLOT(PAL_IX_2), PLTT, PLTT_SLOT_SIZE);
@@ -1099,7 +1097,7 @@ void IntroScene4PlusleMinun_28_PlusleMinunTextScroll(void)
     gIntroBGParams[0].posX--;
     gIntroBGParams[1].posX++;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroBGParams[0].velY--;
         gIntroBGParams[1].velY++;
@@ -1132,7 +1130,7 @@ void IntroScene4PlusleMinun_30_FlashWhite(void)
     gIntroBGParams[0].posX--;
     gIntroBGParams[1].posX++;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroBGParams[0].velY--;
         gIntroBGParams[1].velY++;
@@ -1276,7 +1274,8 @@ void IntroScene5Mudkip_34_MoveMudkipBallTextScroll(void)
 
     IntroScene5Mudkip_RenderAllSprites();
     gIntroBGParams[3].posX++;
-    if (gIntroFrameCounter % 2 == 0)
+
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroSpriteEntities[1].posX--;
         gIntroSpriteEntities[1].posY++;
@@ -1686,7 +1685,8 @@ void IntroScene7Parade_44_MoveMakuhita(void)
 {
     gIntroBGParams[2].posX += 2;
     gIntroBGParams[2].posY -= gIntroBGParams[2].velY;
-    if (gIntroFrameCounter % 3 == 0)
+
+    if (TriggerEvery(3,gIntroFrameCounter))
     {
         if (++gIntroBGParams[2].velY > 4)
             gIntroBGParams[2].velY = -3;
@@ -1708,7 +1708,7 @@ void IntroScene7Parade_45_MoveMakuhitaAndSpoink(void)
 {
     gIntroBGParams[2].posX += 2;
     gIntroBGParams[2].posY -= gIntroBGParams[2].velY;
-    if (gIntroFrameCounter % 3 == 0)
+    if (TriggerEvery(3,gIntroFrameCounter))
     {
         if (++gIntroBGParams[2].velY > 4)
             gIntroBGParams[2].velY = -3;
@@ -1716,7 +1716,7 @@ void IntroScene7Parade_45_MoveMakuhitaAndSpoink(void)
 
     gIntroBGParams[1].posX += 3;
     gIntroBGParams[1].posY -= gIntroBGParams[1].velY;
-    if (gIntroFrameCounter % 5 == 0)
+    if (TriggerEvery(5,gIntroFrameCounter))
     {
         if (++gIntroBGParams[1].velY > 7)
             gIntroBGParams[1].velY = -6;
@@ -1741,7 +1741,7 @@ void IntroScene7Parade_46_MoveMakuhitaPelipperAndSpoink(void)
 {
     gIntroBGParams[2].posX += 2;
     gIntroBGParams[2].posY -= gIntroBGParams[2].velY;
-    if (gIntroFrameCounter % 3 == 0)
+    if (TriggerEvery(3,gIntroFrameCounter))
     {
         if (++gIntroBGParams[2].velY > 4)
             gIntroBGParams[2].velY = -3;
@@ -1749,7 +1749,7 @@ void IntroScene7Parade_46_MoveMakuhitaPelipperAndSpoink(void)
 
     gIntroBGParams[1].posX += 3;
     gIntroBGParams[1].posY -= gIntroBGParams[1].velY;
-    if (gIntroFrameCounter % 5 == 0)
+    if (TriggerEvery(5,gIntroFrameCounter))
     {
         if (++gIntroBGParams[1].velY > 7)
             gIntroBGParams[1].velY = -6;
@@ -1757,7 +1757,7 @@ void IntroScene7Parade_46_MoveMakuhitaPelipperAndSpoink(void)
 
     gIntroBGParams[0].posX += 4;
     gIntroBGParams[0].posY -= gIntroBGParams[0].velY;
-    if (gIntroFrameCounter % 4 == 0)
+    if (TriggerEvery(4,gIntroFrameCounter))
     {
         if (++gIntroBGParams[0].velY > 7)
             gIntroBGParams[0].velY = -3;
@@ -1783,7 +1783,7 @@ void IntroScene7Parade_47_MoveMakuhitaPelipperWailmerAndSpoink(void)
 {
     gIntroBGParams[2].posX += 2;
     gIntroBGParams[2].posY -= gIntroBGParams[2].velY;
-    if (gIntroFrameCounter % 3 == 0)
+    if (TriggerEvery(3,gIntroFrameCounter))
     {
         if (++gIntroBGParams[2].velY > 4)
             gIntroBGParams[2].velY = -3;
@@ -1791,7 +1791,7 @@ void IntroScene7Parade_47_MoveMakuhitaPelipperWailmerAndSpoink(void)
 
     gIntroBGParams[1].posX += 3;
     gIntroBGParams[1].posY -= gIntroBGParams[1].velY;
-    if (gIntroFrameCounter % 5 == 0)
+    if (TriggerEvery(5,gIntroFrameCounter))
     {
         if (++gIntroBGParams[1].velY > 7)
             gIntroBGParams[1].velY = -6;
@@ -1799,7 +1799,7 @@ void IntroScene7Parade_47_MoveMakuhitaPelipperWailmerAndSpoink(void)
 
     gIntroBGParams[0].posX += 4;
     gIntroBGParams[0].posY -= gIntroBGParams[0].velY;
-    if (gIntroFrameCounter % 4 == 0)
+    if (TriggerEvery(4,gIntroFrameCounter))
     {
         if (++gIntroBGParams[0].velY > 7)
             gIntroBGParams[0].velY = -3;
@@ -1807,7 +1807,7 @@ void IntroScene7Parade_47_MoveMakuhitaPelipperWailmerAndSpoink(void)
 
     gIntroSpriteEntities[0].posX -= 2;
     gIntroSpriteEntities[0].posY += gIntroSpriteEntities[0].velY;
-    if (gIntroFrameCounter % 4 == 0)
+    if (TriggerEvery(4,gIntroFrameCounter))
     {
         if (++gIntroSpriteEntities[0].velY > 4)
             gIntroSpriteEntities[0].velY = -4;
@@ -1994,7 +1994,7 @@ void IntroScene8WailmerLaunch_53_MoveBallStarsAndWailmer(void)
         gIntroSpriteEntities[1].velX--;
         gIntroSpriteEntities[1].velY--;
     }
-    else if (gIntroFrameCounter % 2 == 0)
+    else if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroSpriteEntities[1].posX++;
         gIntroSpriteEntities[1].posY++;
@@ -2009,7 +2009,7 @@ void IntroScene8WailmerLaunch_54_MoveStarsAndWailmer(void)
 {
     IntroScene8WailmerLaunch_RenderAllSprites();
 
-    if ((gIntroFrameCounter % 2) == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroSpriteEntities[1].posX++;
         gIntroSpriteEntities[1].posY++;
@@ -2242,7 +2242,7 @@ void IntroScene9BallFlight_60_MoveBallAndSky(void)
     gIntroSpriteEntities[0].posX -= gIntroScene9BallFlight_BallXFrameAdjustTable[gIntroAnimStep];
     gIntroAnimStep++;
 
-    if (gIntroFrameCounter % 5 == 0)
+    if (TriggerEvery(5,gIntroFrameCounter))
     {
         if (++gIntroSpriteEntities[0].animFrame > 10)
             gIntroSpriteEntities[0].animFrame = 1;
@@ -2255,7 +2255,7 @@ void IntroScene9BallFlight_60_MoveBallAndSky(void)
     {
         gIntroWailmerScaleX += 6;
         gIntroWailmerScaleY += 6;
-        if (gIntroFrameCounter % 2 == 0)
+        if (TriggerEvery(2,gIntroFrameCounter))
             gIntroSpriteEntities[0].posY++;
     }
 
@@ -2282,7 +2282,7 @@ void IntroScene9BallFlight_62_MoveBallSkyFadeWhite(void)
     else
         gIntroSpriteEntities[1].posX--;
 
-    if (gIntroFrameCounter % 2 == 0)
+    if (TriggerEvery(2,gIntroFrameCounter))
     {
         gIntroObjWhiteFlash += 3;
         if (gIntroObjWhiteFlash > 32)
@@ -2317,7 +2317,7 @@ void nullsub_14(void)
 
 void IntroSceneX_64_HoldWhitescreen(void)
 {
-    if (gIntroFrameCounter % 10 == 0)
+    if (TriggerEvery(10,gIntroFrameCounter))
     {
         gIntroAnimStep++;
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, (0x100 / gIntroAnimStep));
