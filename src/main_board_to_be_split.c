@@ -1779,7 +1779,7 @@ void UpdateEggMode(void)
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 24) / 8;
                 tempVec2.x = MulCos(7, angle);
                 tempVec2.y = MulSin(-7, angle);
             }
@@ -1847,11 +1847,11 @@ void UpdateEggMode(void)
         {
             if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].specialEggFlag)
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 24) / 8;
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 32) / 8 - ((gMain.systemFrameCount % 32) / 24) * 2;
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 32) / 8 - ((gMain.systemFrameCount % 32) / 24) * 2;
             }
 
             gCurrentPinballGame->walkMonXPos += tempVec2.x;

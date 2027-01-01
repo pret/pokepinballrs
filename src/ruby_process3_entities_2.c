@@ -637,7 +637,7 @@ void RubyPond_EntityLogic(void)
     case RUBY_POND_STATE_CHINCHOU_CLOCKWISE:
         for (i = 0; i < 3; i++)
         {
-            angle = (gCurrentPinballGame->globalAnimFrameCounter & 0x7F) * 0x200 + i * 0x5555;
+            angle = (gCurrentPinballGame->globalAnimFrameCounter & 0x7F) * 0x200 + i * BAM_THIRD_TURN;
             var1 = (gCurrentPinballGame->globalAnimFrameCounter % 60) - 30;
             if (var1 < 0)
                 var1 = -var1;
@@ -650,7 +650,7 @@ void RubyPond_EntityLogic(void)
     case RUBY_POND_STATE_CHINCHOU_COUNTERCLOCKWISE:
         for (i = 0; i < 3; i++)
         {
-            angle = 10000 - ((gCurrentPinballGame->globalAnimFrameCounter & 0x7F) * 0x200 + i * 0x5555);
+            angle = 10000 - ((gCurrentPinballGame->globalAnimFrameCounter & 0x7F) * 0x200 + i * BAM_THIRD_TURN);
             var1 = (gCurrentPinballGame->globalAnimFrameCounter % 60) - 30;
             if (var1 < 0)
                 var1 = -var1;

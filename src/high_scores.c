@@ -1895,14 +1895,14 @@ void ResetScoreTilemapPalette(u32 boardIx, u32 scoreRowIx, s16 palAnimPhase)
 s8 CheckAllPokemonCaught(void)
 {
     int i;
-    s16 sp0[NUM_SPECIES];
+    s16 dexFlags[NUM_SPECIES];
 
     for(i = 0; i < NUM_SPECIES; i++)
-        sp0[i] = gMain_saveData.pokedexFlags[i];
+        dexFlags[i] = gMain_saveData.pokedexFlags[i];
 
     for(i = 0; i < BONUS_SPECIES_START; i++) // TODO: add a proper count for non bonus
     {
-        if(sp0[i] != 4)
+        if(dexFlags[i] != SPECIES_DEX_CAUGHT)
             return 0;
     }
     return 1;

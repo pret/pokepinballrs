@@ -310,11 +310,11 @@ void FieldSelect_State2_8F64(void)
 
 static void RenderFieldSelectSprites(void)
 {
-    struct SpriteGroup *r6;
-    struct SpriteGroup *r9;
-    struct SpriteGroup *sp0;
-    struct SpriteGroup *r10;
-    struct SpriteGroup *r8;
+    struct SpriteGroup *rubyBoardNameSG;
+    struct SpriteGroup *sapphireBoardNameSG;
+    struct SpriteGroup *rubyBoardSG;
+    struct SpriteGroup *sapphireBoardSG;
+    struct SpriteGroup *ballSpeedSG;
     const struct SpriteSet *spriteSet;
     int i;
 
@@ -323,75 +323,75 @@ static void RenderFieldSelectSprites(void)
     REG_BLDCNT = gMain.blendControl;
     REG_BLDALPHA = gMain.blendAlpha;
 
-    r6 = &gMain.spriteGroups[SG_FIELD_SELECT_RUBY_BOARD_NAME_HIGHLIGHT];
-    r9 = &gMain.spriteGroups[SG_FIELD_SELECT_SAPPHIRE_BOARD_NAME_HIGHLIGHT];
-    sp0 = &gMain.spriteGroups[gFieldSelectData.rubyFieldSpriteGroup];
-    r10 = &gMain.spriteGroups[gFieldSelectData.sapphireFieldSpriteGroup];
-    r8 = &gMain.spriteGroups[SG_FIELD_SELECT_BALL_SPEED_SELECT_BASE + gFieldSelectData.ballSpeed * 2 + gFieldSelectData.speedBlinkToggle];
+    rubyBoardNameSG = &gMain.spriteGroups[SG_FIELD_SELECT_RUBY_BOARD_NAME_HIGHLIGHT];
+    sapphireBoardNameSG = &gMain.spriteGroups[SG_FIELD_SELECT_SAPPHIRE_BOARD_NAME_HIGHLIGHT];
+    rubyBoardSG = &gMain.spriteGroups[gFieldSelectData.rubyFieldSpriteGroup];
+    sapphireBoardSG = &gMain.spriteGroups[gFieldSelectData.sapphireFieldSpriteGroup];
+    ballSpeedSG = &gMain.spriteGroups[SG_FIELD_SELECT_BALL_SPEED_SELECT_BASE + gFieldSelectData.ballSpeed * 2 + gFieldSelectData.speedBlinkToggle];
 
-    r6->active = gFieldSelectData.rubyHighlightVisible;
-    r9->active = gFieldSelectData.sapphireHighlightVisible;
-    sp0->active = TRUE;
-    r10->active = TRUE;
-    r8->active = gFieldSelectData.ballSpeedVisible;
+    rubyBoardNameSG->active = gFieldSelectData.rubyHighlightVisible;
+    sapphireBoardNameSG->active = gFieldSelectData.sapphireHighlightVisible;
+    rubyBoardSG->active = TRUE;
+    sapphireBoardSG->active = TRUE;
+    ballSpeedSG->active = gFieldSelectData.ballSpeedVisible;
 
-    LoadSpriteSets(gFieldSelectSpriteSets, 16, r6);
+    LoadSpriteSets(gFieldSelectSpriteSets, 16, rubyBoardNameSG);
 
     if (gFieldSelectData.rubyHighlightVisible == TRUE)
     {
-        r6->baseX = 0x25;
-        r6->baseY = 0x18;
+        rubyBoardNameSG->baseX = 0x25;
+        rubyBoardNameSG->baseY = 0x18;
         for (i = 0; i < 2; i++)
         {
-            gOamBuffer[r6->oam[i].oamId].x = r6->oam[i].xOffset + r6->baseX;
-            gOamBuffer[r6->oam[i].oamId].y = r6->oam[i].yOffset + r6->baseY;
+            gOamBuffer[rubyBoardNameSG->oam[i].oamId].x = rubyBoardNameSG->oam[i].xOffset + rubyBoardNameSG->baseX;
+            gOamBuffer[rubyBoardNameSG->oam[i].oamId].y = rubyBoardNameSG->oam[i].yOffset + rubyBoardNameSG->baseY;
         }
     }
 
     if (gFieldSelectData.sapphireHighlightVisible == TRUE)
     {
-        r9->baseX = 0x8D;
-        r9->baseY = 0x18;
+        sapphireBoardNameSG->baseX = 0x8D;
+        sapphireBoardNameSG->baseY = 0x18;
         for (i = 0; i < 2; i++)
         {
-            gOamBuffer[r9->oam[i].oamId].x = r9->oam[i].xOffset + r9->baseX;
-            gOamBuffer[r9->oam[i].oamId].y = r9->oam[i].yOffset + r9->baseY;
+            gOamBuffer[sapphireBoardNameSG->oam[i].oamId].x = sapphireBoardNameSG->oam[i].xOffset + sapphireBoardNameSG->baseX;
+            gOamBuffer[sapphireBoardNameSG->oam[i].oamId].y = sapphireBoardNameSG->oam[i].yOffset + sapphireBoardNameSG->baseY;
         }
     }
 
-    sp0->baseX = 32;
-    sp0->baseY = 32;
+    rubyBoardSG->baseX = 32;
+    rubyBoardSG->baseY = 32;
     spriteSet = gFieldSelectSpriteSets[gFieldSelectData.rubyFieldSpriteGroup];
     for (i = 0; i < spriteSet->count; i++)
     {
-        gOamBuffer[sp0->oam[i].oamId].objMode = ST_OAM_OBJ_BLEND;
-        gOamBuffer[sp0->oam[i].oamId].x = sp0->oam[i].xOffset + sp0->baseX;
-        gOamBuffer[sp0->oam[i].oamId].y = sp0->oam[i].yOffset + sp0->baseY;
+        gOamBuffer[rubyBoardSG->oam[i].oamId].objMode = ST_OAM_OBJ_BLEND;
+        gOamBuffer[rubyBoardSG->oam[i].oamId].x = rubyBoardSG->oam[i].xOffset + rubyBoardSG->baseX;
+        gOamBuffer[rubyBoardSG->oam[i].oamId].y = rubyBoardSG->oam[i].yOffset + rubyBoardSG->baseY;
     }
 
-    r10->baseX = 0x88;
-    r10->baseY = 32;
+    sapphireBoardSG->baseX = 0x88;
+    sapphireBoardSG->baseY = 32;
     spriteSet = gFieldSelectSpriteSets[gFieldSelectData.sapphireFieldSpriteGroup];
     for (i = 0; i < spriteSet->count; i++)
     {
-        gOamBuffer[r10->oam[i].oamId].objMode = ST_OAM_OBJ_BLEND;
-        gOamBuffer[r10->oam[i].oamId].x = r10->oam[i].xOffset + r10->baseX;
-        gOamBuffer[r10->oam[i].oamId].y = r10->oam[i].yOffset + r10->baseY;
+        gOamBuffer[sapphireBoardSG->oam[i].oamId].objMode = ST_OAM_OBJ_BLEND;
+        gOamBuffer[sapphireBoardSG->oam[i].oamId].x = sapphireBoardSG->oam[i].xOffset + sapphireBoardSG->baseX;
+        gOamBuffer[sapphireBoardSG->oam[i].oamId].y = sapphireBoardSG->oam[i].yOffset + sapphireBoardSG->baseY;
     }
 
-    if (r8->active == TRUE)
+    if (ballSpeedSG->active == TRUE)
     {
-        r8->baseX = gFieldSelectBallSpeedPositions[gFieldSelectData.selectedField].x;
-        r8->baseY = gFieldSelectBallSpeedPositions[gFieldSelectData.selectedField].y;
+        ballSpeedSG->baseX = gFieldSelectBallSpeedPositions[gFieldSelectData.selectedField].x;
+        ballSpeedSG->baseY = gFieldSelectBallSpeedPositions[gFieldSelectData.selectedField].y;
         for (i = 0; i < 5; i++)
         {
-            gOamBuffer[r8->oam[i].oamId].objMode = ST_OAM_OBJ_NORMAL;
-            gOamBuffer[r8->oam[i].oamId].x = r8->oam[i].xOffset + r8->baseX;
-            gOamBuffer[r8->oam[i].oamId].y = r8->oam[i].yOffset + r8->baseY;
+            gOamBuffer[ballSpeedSG->oam[i].oamId].objMode = ST_OAM_OBJ_NORMAL;
+            gOamBuffer[ballSpeedSG->oam[i].oamId].x = ballSpeedSG->oam[i].xOffset + ballSpeedSG->baseX;
+            gOamBuffer[ballSpeedSG->oam[i].oamId].y = ballSpeedSG->oam[i].yOffset + ballSpeedSG->baseY;
         }
     }
 
-    sp0->active = FALSE;
-    r10->active = FALSE;
-    r8->active = FALSE;
+    rubyBoardSG->active = FALSE;
+    sapphireBoardSG->active = FALSE;
+    ballSpeedSG->active = FALSE;
 }

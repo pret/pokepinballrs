@@ -13,6 +13,7 @@
 #include "constants/numbers.h"
 #include "constants/palette_mappings.h"
 #include "constants/mem_layout/shared.h"
+#include "constants/board/groudon_states.h"
 
 // Prevent cross-jump optimization.
 #define BLOCK_CROSS_JUMP asm("");
@@ -638,7 +639,7 @@ struct PinballGame
     /*0x464*/ struct Vector16 vortexOrbitCenter[2]; // kyogre whirlpool, rayquaza tornado
     /*0x46C*/ struct Vector16 shockwaveQuadrantOffset[4];
     /*0x47C*/ s8 projectileAttackCount;
-    /*0x47D*/ s8 projectileDirection;
+    /*0x47D*/ s8 projectileDirection; // 0=Down, 1 =down left, 2=down right
     /*0x47E*/ s8 projectileAttackAnimTimer;
     /*0x47F*/ s8 ballGrabShakeTimer;
     /*0x480*/ u16 ballGrabFlashTimer;
@@ -646,31 +647,31 @@ struct PinballGame
     /*0x484*/ u16 projectileAngle;
     /*0x486*/ s16 ballGrabTimer;
     /*0x488*/ struct Vector16 projectilePosition;
-    /*0x48C*/ s8 firePillarState[4];
-    /*0x490*/ s8 firePillarAnimEndFrame[4];
-    /*0x494*/ s8 firePillarNextState[4];
-    /*0x498*/ s8 firePillarAnimFrame[4];
-    /*0x49C*/ s8 firePillarAnimStartFrame[4];
-    /*0x4A0*/ s8 firePillarAnimLoopCount[4];
-    /*0x4A4*/ s8 firePillarHitTimer[4];
-    /*0x4A8*/ s8 firePillarExtraHitCount[4];
-    /*0x4AC*/ u16 firePillarFrameTimer[4];
-    /*0x4B4*/ struct Vector16 firePillarCollisionPos[4];
+    /*0x48C*/ s8 firePillarState[MAX_FIRE_PILLAR_COUNT];
+    /*0x490*/ s8 firePillarAnimEndFrame[MAX_FIRE_PILLAR_COUNT];
+    /*0x494*/ s8 firePillarNextState[MAX_FIRE_PILLAR_COUNT];
+    /*0x498*/ s8 firePillarAnimFrame[MAX_FIRE_PILLAR_COUNT];
+    /*0x49C*/ s8 firePillarAnimStartFrame[MAX_FIRE_PILLAR_COUNT];
+    /*0x4A0*/ s8 firePillarAnimLoopCount[MAX_FIRE_PILLAR_COUNT];
+    /*0x4A4*/ s8 firePillarHitTimer[MAX_FIRE_PILLAR_COUNT];
+    /*0x4A8*/ s8 firePillarExtraHitCount[MAX_FIRE_PILLAR_COUNT];
+    /*0x4AC*/ u16 firePillarFrameTimer[MAX_FIRE_PILLAR_COUNT];
+    /*0x4B4*/ struct Vector16 firePillarCollisionPos[MAX_FIRE_PILLAR_COUNT];
     /*0x4C4*/ u16 firePillarSpawnSfxTimer;
     /*0x4C6*/ u16 bossDropVelocity;
     /*0x4C8*/ s8 impactShakeTimer;
     /*0x4C9*/ u8 footstepShakePattern;
     /*0x4CA*/ u16 footstepShakeTimer;
-    /*0x4CC*/ s8 boulderPositionIndex[3];
-    /*0x4CF*/ s8 boulderState[3];
-    /*0x4D2*/ s8 boulderSpriteFrame[3];
-    /*0x4D5*/ s8 boulderHitFlag[3];
-    /*0x4D8*/ u16 boulderAnimTimer[3];
-    /*0x4DE*/ s16 boulderFallVelocity[3];
-    /*0x4E4*/ s16 boulderFallHeight[3];
+    /*0x4CC*/ s8 boulderPositionIndex[MAX_BOULDER_COUNT]; //Values = 0 - 15
+    /*0x4CF*/ s8 boulderState[MAX_BOULDER_COUNT];
+    /*0x4D2*/ s8 boulderSpriteFrame[MAX_BOULDER_COUNT];
+    /*0x4D5*/ s8 boulderHitFlag[MAX_BOULDER_COUNT];
+    /*0x4D8*/ u16 boulderAnimTimer[MAX_BOULDER_COUNT];
+    /*0x4DE*/ s16 boulderFallVelocity[MAX_BOULDER_COUNT];
+    /*0x4E4*/ s16 boulderFallHeight[MAX_BOULDER_COUNT];
     /*0x4EA*/ u8 filler4EA[0x2];
-    /*0x4EC*/ struct Vector16 boulderGroundPosition[3];
-    /*0x4F8*/ struct Vector16 boulderCollisionPos[3];
+    /*0x4EC*/ struct Vector16 boulderGroundPosition[MAX_BOULDER_COUNT];
+    /*0x4F8*/ struct Vector16 boulderCollisionPos[MAX_BOULDER_COUNT];
     /*0x504*/ u8 windAttackCount;
     /*0x505*/ s8 whirlwindHitIndex;
     /*0x506*/ s8 introSequencePhase;

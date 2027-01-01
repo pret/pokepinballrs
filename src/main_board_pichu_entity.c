@@ -380,7 +380,7 @@ void PichuArrivalSequence(void)
         angle = ArcTan2(tempVec.x, -tempVec.y);
         tempVec2.x = MulCos(7, angle);
         tempVec2.y = MulSin(-7, angle);
-        monWalkDirectionFrameIx = gAngleToDirectionTable[angle / ANGLE_45] + (gMain.systemFrameCount % 24) / 8;
+        monWalkDirectionFrameIx = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + (gMain.systemFrameCount % 24) / 8;
         gCurrentPinballGame->walkMonXPos += tempVec2.x;
         gCurrentPinballGame->walkMonYPos += tempVec2.y;
         if (group->active)

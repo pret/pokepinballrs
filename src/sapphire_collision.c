@@ -316,7 +316,7 @@ void ProcessSapphireCollisionEvent(u8 triggerType, u16* hasCollisionImpact, u16*
                     // Intended to adjust the angle for the left ramp, but may also (Possible bug)
                     // affect this trigger type when used in the lower board, when firing out of
                     // the left pika kickback, or trying to hop out from the lower outlane.
-					angle = 0xDA00;
+					angle = BAM_256THS(218);
                 	squaredSpeed =
                     	gCurrentPinballGame->ball->velocity.x * gCurrentPinballGame->ball->velocity.x +
                     	gCurrentPinballGame->ball->velocity.y * gCurrentPinballGame->ball->velocity.y;
@@ -338,7 +338,7 @@ void ProcessSapphireCollisionEvent(u8 triggerType, u16* hasCollisionImpact, u16*
                 gCurrentPinballGame->shockWallHitTimer = 17;
                 gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
                 gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-                *collisionAngle = 0xD800;
+                *collisionAngle = BAM_256THS(216);
                 *hasCollisionImpact = TRUE;
             }
             break;

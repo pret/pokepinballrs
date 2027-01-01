@@ -55,9 +55,9 @@ void InitFrameProcess3_BoardLogic_KyogreBoard(void)
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + KYOGRE_MODE_TIME;
     gCurrentPinballGame->timerBonus = 0;
     if (gCurrentPinballGame->numCompletedBonusStages % BONUS_STAGE_LOOP_COUNT == BONUS_STAGE_LOOP_SECOND_SIMPLE_CLEARED)
-        gCurrentPinballGame->legendaryHitsRequired = 18;
+        gCurrentPinballGame->legendaryHitsRequired = LEGENDARY_HITS_NEEDED_CATCH_VISIT;
     else
-        gCurrentPinballGame->legendaryHitsRequired = 15;
+        gCurrentPinballGame->legendaryHitsRequired = LEGENDARY_HITS_NEEDED_FIRST_VISIT;
 
     gCurrentPinballGame->bossRoarTimer = 0;
     gCurrentPinballGame->legendaryFlashState = 0;
@@ -1122,8 +1122,8 @@ void UpdateKyogreFieldEntities(void)
                 if (var4 < 10)
                     var4 = 10;
 
-                gCurrentPinballGame->trapAngleQ16 -= ((ANGLE_45 - (var4 * ANGLE_45) / 30) * 2) / 5;
-                gCurrentPinballGame->ball->spinAngle -= ANGLE_45;
+                gCurrentPinballGame->trapAngleQ16 -= ((ANGLE_45 - (var4 * BAM_EIGHTH_TURN) / 30) * 2) / 5;
+                gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
                 var5 = (gCurrentPinballGame->trapSpinRadius * var4) / 30;
                 tempVector2.x = gCurrentPinballGame->vortexScreenPosition[i].x / 10 + 120;
                 tempVector2.y = gCurrentPinballGame->vortexScreenPosition[i].y / 10 + 144;
@@ -1152,8 +1152,8 @@ void UpdateKyogreFieldEntities(void)
             case KYOGRE_WHIRLPOOL_PHASE_SHRINKING_CAUGHT_BALL:
                 frameId = 5 - gCurrentPinballGame->vortexAnimTimer[i] / 8;
                 var4 = 47 - gCurrentPinballGame->vortexAnimTimer[i];
-                gCurrentPinballGame->trapAngleQ16 -= ((ANGLE_45 - (var4 * 0x1000) / 47) * 2) / 5;
-                gCurrentPinballGame->ball->spinAngle -= ANGLE_45;
+                gCurrentPinballGame->trapAngleQ16 -= ((ANGLE_45 - (var4 * BAM_SIXTEENTH_TURN) / 47) * 2) / 5;
+                gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
                 var5 = (gCurrentPinballGame->trapSpinRadius * var4) / 47;
                 tempVector2.x = gCurrentPinballGame->vortexScreenPosition[i].x / 10 + 120;
                 tempVector2.y = gCurrentPinballGame->vortexScreenPosition[i].y / 10 + 144;
