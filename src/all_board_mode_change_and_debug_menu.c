@@ -690,7 +690,7 @@ void EndOfBallBonusSummary(void)
 
                 for (i = 0; i <= lineRevealSegment; i++)
                 {
-                    j = ((textRevealTimer - i * 24) % 40) / 2;
+                    j = CyclePhase(20,2,(textRevealTimer - i * 24));
                     if (gCurrentPinballGame->bonusSummaryPhase == EOB_BONUS_PHASE_MONS_CAUGHT || i != 2)
                     {
                         if (!gCurrentPinballGame->bonusTextRevealMask[i][j]
@@ -712,7 +712,7 @@ void EndOfBallBonusSummary(void)
 
                 for (i = 0; i <= lineRevealSegment; i++)
                 {
-                    j = ((textRevealTimer - i * 24) % 40) / 2;
+                    j = CyclePhase(20,2,(textRevealTimer - i * 24));
                     gCurrentPinballGame->bonusTextRevealMask[i][j] = FALSE;
                 }
             }
@@ -761,7 +761,7 @@ void EndOfBallBonusSummary(void)
 
                 for (i = 0; i <= lineRevealSegment; i++)
                 {
-                    j = ((textRevealTimer - i * 24) % 40) / 2;
+                    j = CyclePhase(20,2,(textRevealTimer - i * 24));
                     if (i != 0)
                     {
                         if (!gCurrentPinballGame->bonusTextRevealMask[i][j]

@@ -28,7 +28,7 @@ extern const u16 gBallUpgradeFx_TileIndicies[];
 
 void UpdateRubyBoardAnimations(void)
 {
-    gCurrentPinballGame->hudBlinkPhase = (gCurrentPinballGame->hudAnimFrameCounter % 40) / 20;
+    gCurrentPinballGame->hudBlinkPhase = ToggleEvery(20,gCurrentPinballGame->hudAnimFrameCounter);
     gCurrentPinballGame->hudAnimFrameCounter++;
     DrawRubyProgressDigits();
     if (gCurrentPinballGame->hudSpriteBaseY < 232)
@@ -214,7 +214,7 @@ void DrawRubyModeTimerDisplay(void)
             if (gCurrentPinballGame->ballCatchState)
                 gCurrentPinballGame->saverLit = TRUE;
             else
-                gCurrentPinballGame->saverLit = (gMain.fieldFrameCount % 16) / 8;
+                gCurrentPinballGame->saverLit = ToggleEvery(8,gMain.fieldFrameCount);
         }
         else
         {
@@ -367,7 +367,7 @@ void AnimateRubyBallPowerUpSequence(void)
     {
         if (!gCurrentPinballGame->ballPowerUpOverride)
         {
-            gCurrentPinballGame->ballPowerUpLight[0] = (gMain.fieldFrameCount % 20) / 10;
+            gCurrentPinballGame->ballPowerUpLight[0] = ToggleEvery(10,gMain.fieldFrameCount);
             gCurrentPinballGame->ballPowerUpLight[1] = gCurrentPinballGame->ballPowerUpLight[0];
             gCurrentPinballGame->ballPowerUpLight[2] = gCurrentPinballGame->ballPowerUpLight[0];
         }

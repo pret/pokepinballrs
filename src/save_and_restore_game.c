@@ -644,7 +644,7 @@ void RestoreRubyBoardTileGraphics(void)
 
     var0 = gEggAnimationFrameData[gCurrentPinballGame->eggAnimFrameIndex][2];
     DmaCopy16(3, gRubyBoardHatchCave_Gfx[var0], OBJ_VRAM_ADDR_HATCH_CAVE_TILES, SIZE_OF_VRAM_HATCH_CAVE_TILES);
-    var0 = (gMain.systemFrameCount % 50) / 25;
+    var0 = ToggleEvery(25,gMain.systemFrameCount);
     DmaCopy16(3, gRubyChikoritaEntity[var0], OBJ_VRAM_ADDR_CHIKORITA_TILES, SIZE_OF_VRAM_CHIKORITA_TILES);
     DmaCopy16(3, gRubyBoardSharpedo_Gfx[gCurrentPinballGame->sharpedoNextTileIx], OBJ_VRAM_ADDR_SHARPEDO_TILES, SIZE_OF_VRAM_SHARPEDO_TILES);
     for (i = 0; i < 2; i++)

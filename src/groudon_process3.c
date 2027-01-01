@@ -1701,13 +1701,13 @@ void AnimateGroudonBackground(void)
     struct SpriteGroup *group;
     struct OamDataSimple *oamSimple;
 
-    var0 = gGroudonLavaPaletteAnimIndices[(gMain.systemFrameCount % 144) / 24];
+    var0 = gGroudonLavaPaletteAnimIndices[CyclePhase(6,24,gMain.systemFrameCount)];
 
     //Steps at half palette stride?
     DmaCopy16(3, &gGroudonLavaPaletteCycleData[var0 * 0x10], BG_PLTT_SLOT(PAL_IX_0), PLTT_SLOT_SIZE);
     DmaCopy16(3, &gGroudonLavaPaletteCycleData[(var0 + 4) * 0x10], BG_PLTT_SLOT(PAL_IX_4), PLTT_SLOT_SIZE);
 
-    var0 = gGroudonBgTileAnimIndices[(gMain.systemFrameCount % 96) / 24];
+    var0 = gGroudonBgTileAnimIndices[CyclePhase(4,24,gMain.systemFrameCount)];
     for (i = 0; i < 4; i++)
     {
         group = &gMain.spriteGroups[SG_GROUDON_CRYSTAL_BASE + i];
