@@ -2738,6 +2738,8 @@ gGroudonFirePillarAnimFrameset:: @ 0x086AF2DC
 	.2byte 28,  2
 
 gGroudonBoulderPositionTable:: @ 0x086AF34C
+    @ 16 positions the boulder can be.
+    @ {xPos, yPos, breakAtShockwaveTime}
 	.2byte 145, 113,   9
 	.2byte  23,  86,  18
 	.2byte  54, 113,   8

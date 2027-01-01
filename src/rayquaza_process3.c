@@ -43,9 +43,9 @@ void InitFrameProcess3_BoardLogic_RayquazaBoard(void)
     gCurrentPinballGame->boardSubState = BONUS_BOARD_SUBSTATE_ACTIVE;
     gCurrentPinballGame->boardState = LEGENDARY_BOARD_STATE_INTRO;
     if (RayquazaCatchChanceTrip)
-        gCurrentPinballGame->legendaryHitsRequired = 18;
+        gCurrentPinballGame->legendaryHitsRequired = LEGENDARY_HITS_NEEDED_CATCH_VISIT;
     else
-        gCurrentPinballGame->legendaryHitsRequired = 15;
+        gCurrentPinballGame->legendaryHitsRequired = LEGENDARY_HITS_NEEDED_FIRST_VISIT;
 
     gCurrentPinballGame->eventTimerType = EVENT_TIMER_MODE_NONE;
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + RAYQUAZA_MODE_TIME;
@@ -421,6 +421,7 @@ void UpdateRayquazaEntityLogic(void)
                 }
                 else if (gCurrentPinballGame->bossNextAttackState == RAYQUAZA_ENTITY_STATE_LIGHTNING_ATTACK)
                 {
+                    // When Rayquaza only has one hit left, he flies up, rather than using lightning. (harder cath)
                     if (gCurrentPinballGame->bonusModeHitCount >= gCurrentPinballGame->legendaryHitsRequired - 1)
                     {
                         gCurrentPinballGame->bossFramesetIndex = 13;
@@ -1336,8 +1337,8 @@ void UpdateRayquazaMinionsAndEffects(void)
             if (var4 < 10)
                 var4 = 10;
 
-            gCurrentPinballGame->trapAngleQ16 -= ((ANGLE_45 - (var4 * ANGLE_45) / 30) * 2) / 5;
-            gCurrentPinballGame->ball->spinAngle -= ANGLE_45;
+            gCurrentPinballGame->trapAngleQ16 -= ((ANGLE_45 - (var4 * BAM_EIGHTH_TURN) / 30) * 2) / 5;
+            gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
             var5 = (gCurrentPinballGame->trapSpinRadius * var4) / 30;
             tempVector2.x = gCurrentPinballGame->vortexScreenPosition[i].x / 10 + 16;
             tempVector2.y = gCurrentPinballGame->vortexScreenPosition[i].y / 10 + 32;

@@ -309,9 +309,9 @@ void ComputeFlipperBounce(struct Vector16* ballPosition, struct Vector16* collis
         {
             // If flipper isn't currently falling
             if (gCurrentPinballGame->flipper[flipperIx].collisionFrameIndex < 7)
-                flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame - 1][0] +  ANGLE_90;
+                flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame - 1][0] +  BAM_QUARTER_TURN;
             else
-                flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame + 1][1] + -ANGLE_90; // The 'plus negative' changes compilation, apparently
+                flipperCollisionAngle = gFlipperCollisionAngles[gCurrentPinballGame->flipper[flipperIx].collisionMapFrame + 1][1] + -BAM_QUARTER_TURN; // The 'plus negative' changes compilation, apparently
         }
         else
         {
@@ -533,13 +533,13 @@ void ApplyBounceBackForce(u16 collisionAngle, struct Vector32 *outputVelocity, u
         {
             s32 value = -0x2A1C;
             var0 = value + incomingVelocityAngle;
-            collisionAngle = 0x6a1c;
+            collisionAngle = 0x6a1c; //Roughly 149.2 degrees; or just over 30 'up' from 'left'
         }
         else
         {
             s32 value = 0x55e4;
             var0 = value - incomingVelocityAngle;
-            collisionAngle = 0x15e4;
+            collisionAngle = 0x15e4; //Roughly 30.8 degrees
         }
 
         if (var0 >= 0 && var0 <= 0x1200 && squaredSpeed < 0x4000)
@@ -579,12 +579,12 @@ void ApplyBounceBackForce(u16 collisionAngle, struct Vector32 *outputVelocity, u
             outputVelocity->x = outputVelocity->x / 5;
             outputVelocity->y = outputVelocity->y / 5;
 
-            if (collisionAngle > 0xA000 && collisionAngle < 0xE000)
+            if (collisionAngle > BAM_16THS(10) && collisionAngle < BAM_16THS(14))
             {
                 tempVec.x = MulCos(60, collisionAngle);
                 tempVec.y = MulSin(-60, collisionAngle);
             }
-            else if (collisionAngle >= 0x1000 && collisionAngle <= 0x7000)
+            else if (collisionAngle >= BAM_16THS(1) && collisionAngle <= BAM_16THS(7))
             {
                 tempVec.x = MulCos(240, collisionAngle);
                 tempVec.y = MulSin(-240, collisionAngle);
@@ -996,7 +996,7 @@ void ComputeFlipperLaunchVelocity(s32 flipperRelativeBallDistance, s16 flipperIx
             }
 
             if (flipperIx != SIDE_IX_LEFT)
-                var0 = 0x8000 - var0;
+                var0 = ANGLE_180 - var0;
 
             angle = (gCurrentPinballGame->ball->velocity.x * -0x600) / 0x80 +
                     (gCurrentPinballGame->ball->prevSpinSpeed * -0x180) / 0x100 +

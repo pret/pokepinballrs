@@ -29,7 +29,7 @@ extern const s16 gGroudonCryShakePattern[];
 extern const u16 gGroudonAnimFramesetTable[][2];
 extern const struct Vector16 gGroudonFirePillarBasePositions[];
 extern const u16 gGroudonFirePillarAnimFrameset[][2];
-extern const s16 gGroudonBoulderPositionTable[][3];
+extern const s16 gGroudonBoulderPositionTable[MAX_BOULDER_POSITIONS][3]; //16 sets of [xPos, yPos, breakAtShockwaveTime]
 extern const s16 gGroudonBoulderBaseSpriteIndices[];
 extern const s16 gGroudonLavaPaletteAnimIndices[];
 extern const s16 gGroudonBgTileAnimIndices[];
@@ -49,9 +49,9 @@ void InitFrameProcess3_BoardLogic_GroudonBoard(void)
     gCurrentPinballGame->boardSubState = BONUS_BOARD_SUBSTATE_ACTIVE;
     gCurrentPinballGame->boardState = LEGENDARY_BOARD_STATE_INTRO;
     if (gCurrentPinballGame->numCompletedBonusStages % BONUS_STAGE_LOOP_COUNT == BONUS_STAGE_LOOP_SECOND_SIMPLE_CLEARED)
-        gCurrentPinballGame->legendaryHitsRequired = 18;
+        gCurrentPinballGame->legendaryHitsRequired = LEGENDARY_HITS_NEEDED_CATCH_VISIT;
     else
-        gCurrentPinballGame->legendaryHitsRequired = 15;
+        gCurrentPinballGame->legendaryHitsRequired = LEGENDARY_HITS_NEEDED_FIRST_VISIT;
 
     gCurrentPinballGame->eventTimerType = EVENT_TIMER_MODE_NONE;
     gCurrentPinballGame->eventTimer = gCurrentPinballGame->timerBonus + GROUDON_MODE_TIME;
@@ -87,7 +87,7 @@ void InitFrameProcess3_BoardLogic_GroudonBoard(void)
     gCurrentPinballGame->bossHitFlashTimer = 0;
     gCurrentPinballGame->shockwaveAnimTimer = 0;
     gCurrentPinballGame->projectileAttackCount = 0;
-    gCurrentPinballGame->projectileDirection = 0;
+    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN;
     gCurrentPinballGame->projectileAttackAnimTimer = 0;
     gCurrentPinballGame->ballGrabShakeTimer = 0;
     gCurrentPinballGame->ballGrabFlashTimer = 0;
@@ -102,7 +102,7 @@ void InitFrameProcess3_BoardLogic_GroudonBoard(void)
     gCurrentPinballGame->footstepShakeTimer = 0;
     gCurrentPinballGame->footstepShakePattern = 0;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MAX_FIRE_PILLAR_COUNT; i++)
     {
         gCurrentPinballGame->shockwaveQuadrantOffset[i].x = 0;
         gCurrentPinballGame->shockwaveQuadrantOffset[i].y = 0;
@@ -118,7 +118,7 @@ void InitFrameProcess3_BoardLogic_GroudonBoard(void)
         gCurrentPinballGame->firePillarCollisionPos[i].y = 0;
     }
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < MAX_BOULDER_COUNT; i++)
     {
         gCurrentPinballGame->boulderPositionIndex[i] = 0;
         gCurrentPinballGame->boulderState[i] = GROUDON_BOULDER_STATE_SPAWN;
@@ -263,7 +263,7 @@ void UpdateFrameProcess3_BoardLogic_GroudonBoard(void)
     RenderGroudonSprites();
     AnimateGroudonBackground();
 
-    if (gCurrentPinballGame->eventTimerType 
+    if (gCurrentPinballGame->eventTimerType
         && gCurrentPinballGame->eventTimer < 2
         && gMain.modeChangeFlags == MODE_CHANGE_NONE)
     {
@@ -423,7 +423,7 @@ void UpdateGroudonEntityLogic(void)
                     if (gCurrentPinballGame->bossMovementPhase == 12
                         && gCurrentPinballGame->bossNextAttackState == GROUDON_ENTITY_STATE_SHOCKWAVE)
                     {
-                        for (i = 0; i < 4; i++)
+                        for (i = 0; i < MAX_FIRE_PILLAR_COUNT; i++)
                         {
                             if (gCurrentPinballGame->firePillarState[i] < GROUDON_FIRE_PILLAR_STATE_DESTROYED)
                                 gCurrentPinballGame->firePillarState[i] = GROUDON_FIRE_PILLAR_STATE_DESTROYED;
@@ -498,38 +498,38 @@ void UpdateGroudonEntityLogic(void)
                 tempVector.y = gCurrentPinballGame->projectilePosition.y / 10 - gCurrentPinballGame->ball->positionQ0.y;
                 gCurrentPinballGame->projectileAngle = ArcTan2(-tempVector.x, tempVector.y);
                 if (gCurrentPinballGame->ballRespawnState)
-                    gCurrentPinballGame->projectileAngle = (((Random() * gMain.systemFrameCount) % 100) * 0x5000) / 100 + 0x9800;
+                    gCurrentPinballGame->projectileAngle = (((Random() * gMain.systemFrameCount) % 100) * 0x5000) / 100 + BAM_256THS(152);
 
-                if (gCurrentPinballGame->projectileAngle < 0x4000)
+                if (gCurrentPinballGame->projectileAngle < DIRECTION_ANGLE_UP)
                 {
-                    gCurrentPinballGame->projectileAngle = 0xE800;
-                    gCurrentPinballGame->projectileDirection = 2;
+                    gCurrentPinballGame->projectileAngle = BAM_256THS(232);
+                    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN_RIGHT;
                     gCurrentPinballGame->projectilePosition.x = 1340;
                 }
-                else if (gCurrentPinballGame->projectileAngle < 0x9800)
+                else if (gCurrentPinballGame->projectileAngle < BAM_256THS(152))
                 {
-                    gCurrentPinballGame->projectileAngle = 0x9800;
-                    gCurrentPinballGame->projectileDirection = 1;
+                    gCurrentPinballGame->projectileAngle = BAM_256THS(152);
+                    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN_LEFT;
                     gCurrentPinballGame->projectilePosition.x = 1060;
                 }
-                else if (gCurrentPinballGame->projectileAngle < 0xB000)
+                else if (gCurrentPinballGame->projectileAngle < BAM_16THS(11))
                 {
-                    gCurrentPinballGame->projectileDirection = 1;
+                    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN_LEFT;
                     gCurrentPinballGame->projectilePosition.x = 1060;
                 }
-                else if (gCurrentPinballGame->projectileAngle < 0xD000)
+                else if (gCurrentPinballGame->projectileAngle < BAM_16THS(13))
                 {
-                    gCurrentPinballGame->projectileDirection = 0;
+                    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN;
                 }
-                else if (gCurrentPinballGame->projectileAngle < 0xE800)
+                else if (gCurrentPinballGame->projectileAngle < BAM_256THS(232))
                 {
-                    gCurrentPinballGame->projectileDirection = 2;
+                    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN_RIGHT;
                     gCurrentPinballGame->projectilePosition.x = 1340;
                 }
                 else
                 {
-                    gCurrentPinballGame->projectileAngle = 0xE800;
-                    gCurrentPinballGame->projectileDirection = 2;
+                    gCurrentPinballGame->projectileAngle = BAM_256THS(232);
+                    gCurrentPinballGame->projectileDirection = GROUDON_FIREBALL_DIRECTION_DOWN_RIGHT;
                     gCurrentPinballGame->projectilePosition.x = 1340;
                 }
 
@@ -1182,7 +1182,7 @@ void UpdateGroudonFieldEntities(void)
         }
     }
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < MAX_BOULDER_COUNT; i++)
     {
         group = &gMain.spriteGroups[SG_GROUDON_BOULDER_BASE + i];
         if (group->active)
@@ -1192,12 +1192,14 @@ void UpdateGroudonFieldEntities(void)
             case GROUDON_BOULDER_STATE_SPAWN:
                 gCurrentPinballGame->boulderSpriteFrame[i] = gGroudonBoulderBaseSpriteIndices[i];
                 gCurrentPinballGame->boulderGroundPosition[i].x = (((Random() % 101) * 145) / 100 + 30) * 10;
-                gCurrentPinballGame->boulderPositionIndex[i] = Random() % 16;
-                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 1) % 3])
-                    gCurrentPinballGame->boulderPositionIndex[i] = (gCurrentPinballGame->boulderPositionIndex[i] + 1) % 16;
+                gCurrentPinballGame->boulderPositionIndex[i] = Random() % MAX_BOULDER_POSITIONS;
 
-                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 2) % 3])
-                    gCurrentPinballGame->boulderPositionIndex[i] = (gCurrentPinballGame->boulderPositionIndex[i] + 1) % 16;
+                //If the randomly selected position is in use already, use the values from the next available position.
+                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 1) % MAX_BOULDER_COUNT])
+                    gCurrentPinballGame->boulderPositionIndex[i] = (gCurrentPinballGame->boulderPositionIndex[i] + 1) % MAX_BOULDER_POSITIONS;
+
+                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 2) % MAX_BOULDER_COUNT])
+                    gCurrentPinballGame->boulderPositionIndex[i] = (gCurrentPinballGame->boulderPositionIndex[i] + 1) % MAX_BOULDER_POSITIONS;
 
                 gCurrentPinballGame->boulderGroundPosition[i].x = gGroudonBoulderPositionTable[gCurrentPinballGame->boulderPositionIndex[i]][0] * 10;
                 gCurrentPinballGame->boulderGroundPosition[i].y = gGroudonBoulderPositionTable[gCurrentPinballGame->boulderPositionIndex[i]][1] * 10;
@@ -1383,7 +1385,7 @@ void UpdateGroudonFieldEntities(void)
         This uses an extra 'setup' state between each hittable check, to set the animation frame
         boundaries and loop information for the next scheduled shrinkage.
     */
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < MAX_FIRE_PILLAR_COUNT; i++)
     {
         group = &gMain.spriteGroups[SG_GROUDON_FILE_PILLAR_BASE + i];
         if (group->active)

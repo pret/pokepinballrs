@@ -25,7 +25,7 @@ struct HighScoreEntry
 // This is probably permanently saved data like pokedex and high scores.
 struct SaveData
 {
-    /*0x74*/ u8 pokedexFlags[NUM_SPECIES];
+    /*0x74*/ u8 pokedexFlags[NUM_SPECIES]; // See SpeciesDexFlagEnum
     /*0x141*/ bool8 rumbleEnabled;
     /*0x142*/ u8 ballSpeed;
     /*0x143*/ u8 buttonConfigType;
@@ -49,8 +49,8 @@ struct Main
     /*0x0D*/ u8 continueFromSave;
     /*0x0E*/ u8 gameExitState;
 
-    // UnkF hold a Bitmask for the following:
-    // x1 mode start banner Evo/Catch/Travel, 
+    // Bitmask for the following:
+    // x1 mode start banner Evo/Catch/Travel,
     // x2 paused,
     // x4 debug mode,
     // x8 Reset Ball (ball saver)
@@ -59,7 +59,7 @@ struct Main
     // x40 End of bonus with expired timer,
     // x80 Bonus Score banner
     // Most cause a board state transition once conditions are met.
-    /*0x0F*/ u8 modeChangeFlags;   
+    /*0x0F*/ u8 modeChangeFlags;
     /*0x10*/ u8 debugMenuCursorIndex;
     /*0x11*/ u8 pendingModeChangeType;
     /*0x12*/ u16 animationTimer;

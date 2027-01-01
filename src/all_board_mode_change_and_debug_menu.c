@@ -147,7 +147,7 @@ void GameOverAnimation(void)
         }
     }
 
-    var0 = gMain.systemFrameCount * 0x1000;
+    var0 = gMain.systemFrameCount * BAM_16THS(1);
     for (i = 0; i < 8; i++)
     {
         gGameOverLetterYOffsets[i] = (gGameOverLetterAmplitudes[i] * Cos(var0)) / 200;

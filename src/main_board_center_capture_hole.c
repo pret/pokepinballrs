@@ -725,8 +725,8 @@ void RunMonCaptureSequence(void)
         break;
     case 12:
         temp_r0 = 99 - gCurrentPinballGame->captureSequenceFrame;
-        gCurrentPinballGame->trapAngleQ16 -= (temp_r0 * ANGLE_45) / 100 - ANGLE_45;
-        gCurrentPinballGame->ball->spinAngle -= DEG_TO_BAM(45);
+        gCurrentPinballGame->trapAngleQ16 -= (temp_r0 * BAM_EIGHTH_TURN) / 100 - BAM_EIGHTH_TURN;
+        gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
 
         temp_r0 -= 20;
 
@@ -749,17 +749,17 @@ void RunMonCaptureSequence(void)
     case 13:
         gCurrentPinballGame->ball->spinSpeed = 0;
         gCurrentPinballGame->ballTrailEnabled = FALSE;
-        gCurrentPinballGame->ball->spinAngle -= ANGLE_45;
+        gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
         break;
 
     case 14:
         DmaCopy16(3, gBall_Pals[gCurrentPinballGame->ballUpgradeType], OBJ_PLTT_SLOT(PAL_IX_BALL), PLTT_SLOT_SIZE);
-        gCurrentPinballGame->ball->spinAngle -= ANGLE_45;
+        gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
         break;
 
     case 15:
         DmaCopy16(3, gBall_Pals[(s16)(gCurrentPinballGame->ballUpgradeType + 4)], OBJ_PLTT_SLOT(PAL_IX_BALL), PLTT_SLOT_SIZE);
-        gCurrentPinballGame->ball->spinAngle -= ANGLE_45;
+        gCurrentPinballGame->ball->spinAngle -= BAM_EIGHTH_TURN;
         break;
 
     case 16:
@@ -767,7 +767,7 @@ void RunMonCaptureSequence(void)
             m4aSongNumStart(SE_MON_CATCH_ENERGY_BEAM);
 
         DmaCopy16(3, gBall_Pals[gCurrentPinballGame->ballUpgradeType], OBJ_PLTT_SLOT(PAL_IX_BALL), PLTT_SLOT_SIZE);
-        gCurrentPinballGame->ball->spinAngle = 0x7000;
+        gCurrentPinballGame->ball->spinAngle = BAM_16THS(7);
         break;
 
     case 17:

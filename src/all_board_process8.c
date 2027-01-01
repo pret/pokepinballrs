@@ -7,6 +7,7 @@
 
 #define TIMER_TEXT_YELLOW_UNDER_TIME TICKS_FOR_TIME(0,30)
 #define TIMER_TEXT_RED_UNDER_TIME TICKS_FOR_TIME(0,15)
+#define TIMER_CHAR_COUNT 4
 
 #define HUD_BASE_TILE 864
 
@@ -22,14 +23,17 @@ void InitFrameProcess8_HudUpdate_AllBoards(void)
     UpdateFrameProcess8_HudUpdate_AllBoards();
 }
 
+#define DIGIT_TILE_BASE_IX 5
+#define DIGIT_TILE_WITH_COMMA_OFFSET (14 + DIGIT_TILE_BASE_IX)
+
+#define HUD_BASE_TILE 864
+#define TILEMAP_BUFFER_DIGIT_TILE(tileIx) TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_BASE_TILE + (tileIx + DIGIT_TILE_BASE_IX) * 2)
+
 void UpdateFrameProcess8_HudUpdate_AllBoards(void)
 {
     s16 i, j;
     s16 displayDigit[12];
     u32 value;
-
-    const int DIGIT_TILE_BASE_IX = 5;
-    const u8 DIGIT_TILE_WITH_COMMA_OFFSET = 14 + DIGIT_TILE_BASE_IX;
 
     #define TILEMAP_BUFFER_DIGIT_TILE(tileIx) TILEMAP_BUFFER_VALUE(PAL_IX_HUD, HUD_BASE_TILE + (tileIx + DIGIT_TILE_BASE_IX) * 2)
 
@@ -178,7 +182,7 @@ void UpdateFrameProcess8_HudUpdate_AllBoards(void)
 void ProcessEventTimer(void)
 {
     s16 i;
-    s16 timerDisplayChar[4];
+    s16 timerDisplayChar[TIMER_CHAR_COUNT];
     s16 var2;
 
     if (gCurrentPinballGame->eventTimerType == EVENT_TIMER_MODE_NONE)
@@ -191,15 +195,18 @@ void ProcessEventTimer(void)
         && gMain.modeChangeFlags == MODE_CHANGE_NONE)
         gCurrentPinballGame->eventTimer--;
 
+    //Timer minutes
     timerDisplayChar[0] = gCurrentPinballGame->eventTimer / TICKS_FOR_TIME(1,0);
     var2 = gCurrentPinballGame->eventTimer % TICKS_FOR_TIME(1,0);
+    //Timer colon
     timerDisplayChar[1] = 10;
+    //Timer Secs
     timerDisplayChar[2] = var2 / TICKS_FOR_TIME(0,10);
     var2 %= TICKS_FOR_TIME(0,10);
     timerDisplayChar[3] = var2 / TICKS_FOR_TIME(0,1);
     if (gCurrentPinballGame->eventTimerType == EVENT_TIMER_MODE_COMPLETED)
     {
-        for (i = 0; i < 4; i++)
+        for (i = 0; i < TIMER_CHAR_COUNT; i++)
         {
             gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = TILEMAP_BLANK_TILE;
             gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = TILEMAP_BLANK_TILE;
@@ -217,7 +224,8 @@ void ProcessEventTimer(void)
         }
         else
         {
-            for (i = 0; i < 4; i++)
+            //Record timer tile data into the tilemap buffer
+            for (i = 0; i < TIMER_CHAR_COUNT; i++)
             {
                 gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 832 + timerDisplayChar[i] * 2);
                 gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = TILEMAP_BUFFER_VALUE(PAL_IX_HUD, 832 + timerDisplayChar[i] * 2 + 1);
@@ -259,7 +267,7 @@ void ResetEventState(void)
 
     gCurrentPinballGame->eventTimerType = EVENT_TIMER_MODE_NONE;
     gCurrentPinballGame->eventTimer = 0;
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < TIMER_CHAR_COUNT; i++)
     {
         gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(11,25) + i] = TILEMAP_BLANK_TILE;
         gBG0TilemapBuffer[TILEMAP_U16_OUTPUT_ADDR_IX(12,25) + i] = TILEMAP_BLANK_TILE;

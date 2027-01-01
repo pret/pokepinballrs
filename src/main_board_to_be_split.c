@@ -1779,7 +1779,7 @@ void UpdateEggMode(void)
             }
             else
             {
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(3,8,gMain.systemFrameCount);
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + CyclePhase(3,8,gMain.systemFrameCount);
                 tempVec2.x = MulCos(7, angle);
                 tempVec2.y = MulSin(-7, angle);
             }
@@ -1848,12 +1848,12 @@ void UpdateEggMode(void)
             if (gSpeciesInfo[gCurrentPinballGame->currentSpecies].hatchWalk3FrameCycleFlag)
             {
                 //3 frame cycle: x,x+1,x+2 :: Used for hoppers/floaters
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(3,8,gMain.systemFrameCount);
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + CyclePhase(3,8,gMain.systemFrameCount);
             }
             else
             {
                 //4 frame cycle: x,x+1,x+2,x+1 :: Used for walkers
-                var0 = gAngleToDirectionTable[angle / ANGLE_45] + CyclePhase(4,8,gMain.systemFrameCount) - ((gMain.systemFrameCount % (4*8)) / (3*8)) * 2;
+                var0 = gAngleToDirectionTable[angle / BAM_EIGHTH_TURN] + CyclePhase(4,8,gMain.systemFrameCount) - ((gMain.systemFrameCount % (4*8)) / (3*8)) * 2;
             }
 
             gCurrentPinballGame->walkMonXPos += tempVec2.x;

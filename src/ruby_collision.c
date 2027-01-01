@@ -386,7 +386,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
                 gCurrentPinballGame->nuzleafEntityState = NUZLEAF_STATE_HIT_ON_RAMP;
                 gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
                 gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-                *collisionAngle = 0xB000;
+                *collisionAngle = BAM_16THS(11);
                 *hasCollisionImpact = TRUE;
             }
         }
@@ -396,7 +396,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
             gCurrentPinballGame->nuzleafEntityState = NUZLEAF_STATE_HIT_AT_EDGE;
             gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
             gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-            *collisionAngle = 0xA000;
+            *collisionAngle = BAM_16THS(10);
             *hasCollisionImpact = TRUE;
             gCurrentPinballGame->ball->velocity.x = 0;
             gCurrentPinballGame->ball->velocity.y = 0;
@@ -693,7 +693,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
 
                 gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
                 gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-                *collisionAngle = 0xB000;
+                *collisionAngle = BAM_16THS(11);
                 *hasCollisionImpact = TRUE;
 
                 if (BoardNotInActivityMode
@@ -712,7 +712,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
                 {
                     gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
                     gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-                    *collisionAngle = 0xF800;
+                    *collisionAngle = BAM_256THS(248);
                     *hasCollisionImpact = TRUE;
                 }
 
@@ -791,7 +791,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
         gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
         gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
 
-        *collisionAngle = 0xD000;
+        *collisionAngle = BAM_16THS(13);
         *hasCollisionImpact = TRUE;
         gCurrentPinballGame->scoreAddedInFrame = SCORE_CYNDAQUIL_HIT;
         m4aSongNumStart(SE_CYNDAQUIL_EGG_GUARD_HIT);
@@ -811,7 +811,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
         gCurrentPinballGame->cyndaquilCollisionEnabled = FALSE;
         gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
         gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-        *collisionAngle = 0xCC00;
+        *collisionAngle = BAM_256THS(204);
         *hasCollisionImpact = TRUE;
 
         m4aSongNumStart(SE_CYNDAQUIL_EGG_GUARD_HIT);
@@ -828,7 +828,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
                 {
                     gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
                     gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-                    *collisionAngle = 0xC800;
+                    *collisionAngle = BAM_256THS(200);
                     *hasCollisionImpact = TRUE;
                     gCurrentPinballGame->cyndaquilPosition++;
 
@@ -841,7 +841,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
                 {
                     gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
                     gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-                    *collisionAngle = 0xC800;
+                    *collisionAngle = BAM_256THS(200);
                     *hasCollisionImpact = TRUE;
 
                     m4aSongNumStart(SE_CYNDAQUIL_EGG_GUARD_HIT);
@@ -857,7 +857,7 @@ void ProcessRubyCollisionEvent(u8 triggerType, s16* hasCollisionImpact, u16* col
             gCurrentPinballGame->cyndaquilCollisionEnabled = FALSE;
             gCurrentPinballGame->collisionBounceBehaviorType = COLLISION_BOUNCE_BEHAVIOR_TYPE_NORMAL;
             gCurrentPinballGame->collisionResolutionState = COLLISION_RESOLUTION_STATE_PIXEL_WALK_ONE_STEP;
-            *collisionAngle = 0xC800;
+            *collisionAngle = BAM_256THS(200);
             *hasCollisionImpact = TRUE;
 
             m4aSongNumStart(SE_CYNDAQUIL_EGG_GUARD_HIT);

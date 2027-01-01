@@ -339,7 +339,7 @@ void UpdateKecleonEntityLogic(void)
         deltaVec.x = gCurrentPinballGame->bossTargetXPosition - gCurrentPinballGame->bossPositionX;
         deltaVec.y = gCurrentPinballGame->bossTargetYPosition - gCurrentPinballGame->bossPositionY;
         angle = ArcTan2(deltaVec.x, -deltaVec.y);
-        gCurrentPinballGame->kecleonFramesetBase = gKecleonVisibleWalkDirectionMap[angle / ANGLE_45];
+        gCurrentPinballGame->kecleonFramesetBase = gKecleonVisibleWalkDirectionMap[angle / BAM_EIGHTH_TURN];
         gCurrentPinballGame->bossFramesetIndex = gCurrentPinballGame->kecleonFramesetBase;
         gCurrentPinballGame->bossFrameTimer = 0;
         gCurrentPinballGame->bossEntityState = KECLEON_ENTITY_STATE_WALK_TO_TARGET;
@@ -405,7 +405,7 @@ void UpdateKecleonEntityLogic(void)
             deltaVec.x = gCurrentPinballGame->bossTargetXPosition - gCurrentPinballGame->bossPositionX;
             deltaVec.y = gCurrentPinballGame->bossTargetYPosition - gCurrentPinballGame->bossPositionY;
             angle = ArcTan2(deltaVec.x, -deltaVec.y);
-            gCurrentPinballGame->kecleonFramesetBase = gKecleonInvisibleDashDirectionMap[angle / ANGLE_45];
+            gCurrentPinballGame->kecleonFramesetBase = gKecleonInvisibleDashDirectionMap[angle / BAM_EIGHTH_TURN];
             gCurrentPinballGame->bossFramesetIndex = gCurrentPinballGame->kecleonFramesetBase;
             gCurrentPinballGame->bossEntityState = KECLEON_ENTITY_STATE_RUN_TO_TARGET;
         }

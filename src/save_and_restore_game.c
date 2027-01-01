@@ -509,7 +509,7 @@ void RestoreMainFieldDynamicGraphics(void)
         DmaCopy16(3, gFlipper_Gfx[var0], OBJ_VRAM_ADDR_FLIPPER_LEFT_TILES + i * SIZE_OF_VRAM_FLIPPER_TILES, SIZE_OF_VRAM_FLIPPER_TILES);
     }
 
-    var0 = gCurrentPinballGame->ball->spinAngle / 0x1000;
+    var0 = gCurrentPinballGame->ball->spinAngle / BAM_16THS(1);
     DmaCopy16(3, gBallRotationTileGraphics[var0], OBJ_VRAM_ADDR_BALL_TILES, SIZE_OF_VRAM_BALL_TILES);
 
     for (i = 0; i <= 1; i++)
