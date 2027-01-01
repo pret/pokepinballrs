@@ -1195,10 +1195,10 @@ void UpdateGroudonFieldEntities(void)
                 gCurrentPinballGame->boulderPositionIndex[i] = Random() % MAX_BOULDER_POSITIONS;
 
                 //If the randomly selected position is in use already, use the values from the next available position.
-                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 1) % 3])
+                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 1) % MAX_BOULDER_COUNT])
                     gCurrentPinballGame->boulderPositionIndex[i] = (gCurrentPinballGame->boulderPositionIndex[i] + 1) % MAX_BOULDER_POSITIONS;
 
-                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 2) % 3])
+                if (gCurrentPinballGame->boulderPositionIndex[i] == gCurrentPinballGame->boulderPositionIndex[(i + 2) % MAX_BOULDER_COUNT])
                     gCurrentPinballGame->boulderPositionIndex[i] = (gCurrentPinballGame->boulderPositionIndex[i] + 1) % MAX_BOULDER_POSITIONS;
 
                 gCurrentPinballGame->boulderGroundPosition[i].x = gGroudonBoulderPositionTable[gCurrentPinballGame->boulderPositionIndex[i]][0] * 10;
